@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时空穿越图解 · 爱因斯坦相对论</title>
+<style>
+:root{
+  --ink:#1a1a1a; --gray:#8a8a8a; --lgray:#c9c9c9;
+  --blue:#3b6fd4; --red:#d4573b; --purple:#8a5bd4; --yellow:#e0a422;
+  --lblue:#f2f6ff; --lred:#fdf1ec; --lyellow:#fdf6e3;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#fff;line-height:1.7;}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+.hero{padding:72px 20px 40px;text-align:center;border-bottom:1px solid var(--lgray);}
+.hero h1{font-size:32px;font-weight:700;}
+.hero p{color:var(--gray);margin-top:10px;font-size:15px;}
+.hero .icons{display:flex;justify-content:center;gap:48px;margin-top:28px;flex-wrap:wrap;}
+.hero .icons div{font-size:12px;color:var(--gray);}
+nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--lgray);z-index:50;}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 20px;}
+nav a{flex:0 0 auto;font-size:12px;color:var(--gray);text-decoration:none;padding:4px 10px;border-radius:12px;border:1px solid transparent;}
+nav a.on{color:#fff;background:var(--ink);}
+section{padding:44px 0 36px;border-bottom:1px solid #eee;}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);margin-bottom:8px;}
+.kicker b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:13px;}
+h2{font-size:20px;font-weight:700;margin-bottom:14px;}
+.card{background:#fff;border:1px solid var(--lgray);border-radius:14px;padding:20px;margin:14px 0;}
+.card.blue{border-color:var(--blue);background:var(--lblue);}
+.card.red{border-color:var(--red);background:var(--lred);}
+.card.yellow{border-color:var(--yellow);background:var(--lyellow);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:560px){.grid2{grid-template-columns:1fr;}}
+.muted{color:var(--gray);font-size:14px;}
+.key{display:inline-block;font-size:13px;background:var(--lblue);border-radius:6px;padding:2px 10px;margin-top:12px;}
+.key.red{background:var(--lred);}
+.figure{margin:6px auto;max-width:420px;}
+.figure svg{width:100%;height:auto;display:block;}
+.cap{font-size:12px;color:var(--gray);text-align:center;margin-top:6px;}
+table.mini{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;}
+table.mini th{color:var(--gray);font-weight:500;text-align:left;padding:6px 4px;border-bottom:1.5px solid var(--lgray);}
+table.mini td{padding:6px 4px;border-bottom:1px solid #eee;}
+table.mini td.hl{color:var(--red);font-weight:700;}
+input[type=range]{width:100%;accent-color:var(--ink);}
+.big{font-size:38px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;}
+.clockbox{border:1.5px solid var(--lgray);border-radius:12px;padding:14px;text-align:center;}
+.clockbox .num{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px;}
+/* ---- animations (paused until in view) ---- */
+.an .play{animation-play-state:paused!important;}
+.in .play{animation-play-state:running!important;}
+@keyframes bounceV{0%,100%{top:6px}50%{top:122px}}
+@keyframes bounceD{0%{top:6px;left:10px}50%{top:122px;left:84px}100%{top:6px;left:10px}}
+@keyframes slideBox{0%{transform:translateX(0)}50%{transform:translateX(40px)}100%{transform:translateX(0)}}
+@keyframes chase{0%{offset-distance:0%}50%{offset-distance:50%}100%{offset-distance:100%}}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drop{0%{transform:translateY(0)}45%{transform:translateY(128px)}70%{transform:translateY(96px)}100%{transform:translateY(112px)}}
+@keyframes dimpleIn{from{opacity:0}to{opacity:1}}
+.in .fadeUp{animation:fadeUp .6s both;}
+.in .fadeUp.d1{animation-delay:.05s}.in .fadeUp.d2{animation-delay:.18s}
+.in .fadeUp.d3{animation-delay:.31s}.in .fadeUp.d4{animation-delay:.44s}
+.in .fadeUp.d5{animation-delay:.57s}
+.lcd{position:absolute;width:12px;height:12px;border-radius:50%;}
+footer{padding:32px 20px 48px;text-align:center;color:var(--gray);font-size:12px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>时空穿越图解</h1>
+  <p>爱因斯坦相对论 · 给中小学生的闯关读本 · 往下滚动，动画自动播放</p>
+  <div class="icons">
+    <div><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><path d="M22 22 L22 11 M22 22 L29 26" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/></svg><br>光速不变</div>
+    <div><svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 6 Q32 16 31 27 Q30 34 22 38 Q14 34 13 27 Q12 16 22 6" fill="#d4573b"/><circle cx="22" cy="20" r="4" fill="#fff"/></svg><br>时间膨胀</div>
+    <div><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="13" fill="none" stroke="#3b6fd4" stroke-width="2.5"/><ellipse cx="22" cy="22" rx="20" ry="6" fill="none" stroke="#3b6fd4" stroke-width="2"/></svg><br>时空弯曲</div>
+  </div>
+</div>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<!-- 1 -->
+<section id="s1" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>1</b> 光速不变</div>
+  <h2>一件怪事：光的速度永远不变</h2>
+  <div class="figure inview">
+    <svg viewBox="0 0 420 220">
+      <rect x="10" y="180" width="400" height="6" rx="3" fill="#c9c9c9"/>
+      <g class="play" style="animation:slideBox 5s ease-in-out infinite;">
+        <rect x="60" y="130" width="200" height="52" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+        <rect x="80" y="144" width="36" height="22" rx="3" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="128" y="144" width="36" height="22" rx="3" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="100" cy="186" r="10" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+        <circle cx="220" cy="186" r="10" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+      </g>
+      <text x="330" y="150" font-size="13" fill="#8a8a8a">火车飞驰 →</text>
+      <line x1="160" y1="128" x2="160" y2="60" stroke="#3b6fd4" stroke-width="4" class="play" style="animation:fadeUp 1.2s infinite alternate;"/>
+      <polygon points="160,46 153,62 167,62" fill="#3b6fd4"/>
+      <text x="174" y="66" font-size="13" fill="#3b6fd4" font-weight="bold">光 ↑</text>
+    </svg>
+    <div class="cap">你在飞驰的火车里打开手电筒，光朝上飞</div>
+  </div>
+  <p class="muted">按常理，火车越快，光应该"叠上"火车的速度变得更快。<b style="color:var(--ink)">但爱因斯坦说：不对。</b>不管火车多快，光永远是 30 万千米/秒，一秒也不多。</p>
+  <span class="key">记住：光速不变</span>
+ </div>
+</section>
+
+<!-- 2 -->
+<section id="s2" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>2</b> 时间膨胀</div>
+  <h2>斜线比直线长，时间就得变慢</h2>
+  <div class="grid2">
+    <div class="clockbox">
+      <div class="muted" style="margin-bottom:8px;">车上的人看：直上直下，跳 1 下 = 1 秒</div>
+      <div style="position:relative;width:110px;height:140px;border:2.5px solid #1a1a1a;border-radius:8px;margin:0 auto;">
+        <div style="position:absolute;top:0;left:0;right:0;height:5px;background:#c9c9c9;border-radius:3px;"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:5px;background:#c9c9c9;border-radius:3px;"></div>
+        <div class="lcd play" style="top:6px;left:50%;transform:translateX(-50%);background:#3b6fd4;animation:bounceV 0.65s ease-in-out infinite alternate;"></div>
+      </div>
+    </div>
+    <div class="clockbox">
+      <div class="muted" style="margin-bottom:8px;">站台上的人看：光走斜线，路程更长！</div>
+      <div style="position:relative;width:110px;height:140px;border:2.5px solid #1a1a1a;border-radius:8px;margin:0 auto;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:5px;background:#c9c9c9;border-radius:3px;"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:5px;background:#c9c9c9;border-radius:3px;"></div>
+        <div style="position:absolute;top:0;bottom:0;left:50%;border-left:1.5px dashed #c9c9c9;"></div>
+        <div class="lcd play" style="top:6px;left:10px;background:#d4573b;animation:bounceD 1.15s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:14px;">想象一个"光钟"：光在两面镜子之间上下跳。光钟跟火车跑时，站台上的人看到光走<b style="color:var(--ink)">斜线</b>——比直线长；光速又不能变快，走更长的路要花<b style="color:var(--ink)">更多时间</b>：车上过了 1 秒，站台上已经过了 1 秒多。</p>
+  <div class="card red" style="text-align:center;"><b>光速不变 + 斜线更长 = 车上的时间更慢</b><br>跑得越快，你的时间过得越慢（时间膨胀）</div>
+  <span class="key red">记住：跑得越快，你的时间越慢</span>
+ </div>
+</section>
+
+<!-- 3 -->
+<section id="s3" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>3</b> 你问过的问题</div>
+  <h2>为什么地球上的人看到光走斜线？</h2>
+  <div class="figure">
+    <svg viewBox="0 0 340 240">
+      <rect x="0" y="222" width="340" height="6" rx="3" fill="#c9c9c9"/>
+      <text x="10" y="214" font-size="11" fill="#8a8a8a">站台视角：光钟随火车向右移动</text>
+      <g class="play" style="animation:slideBox 4s ease-in-out infinite;">
+        <rect x="30" y="50" width="110" height="150" rx="8" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <rect x="30" y="50" width="110" height="6" rx="3" fill="#c9c9c9"/>
+        <rect x="30" y="194" width="110" height="6" rx="3" fill="#c9c9c9"/>
+        <text x="85" y="40" font-size="11" text-anchor="middle" fill="#8a8a8a">两面镜子（固定在火车上）</text>
+      </g>
+      <line x1="85" y1="198" x2="85" y2="58" stroke="#c9c9c9" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="85" y="238" font-size="10" text-anchor="middle" fill="#8a8a8a">出发时顶镜的位置</text>
+      <circle r="6" fill="#d4573b" class="play" style="offset-path:path('M85 198 L123 58 L159 198');offset-distance:0%;animation:chase 4s linear infinite;"/>
+    </svg>
+    <div class="cap">光斜着飞去追正在移动的镜子</div>
+  </div>
+  <div class="grid2">
+    <div class="card fadeUp d1"><b>① 镜子在动。</b><br><span class="muted">镜子固定在火车上，光从底镜出发向上飞的那一瞬间，顶镜已经跟着火车挪到了右前方。</span></div>
+    <div class="card fadeUp d2"><b>② 光不"搭便车"。</b><br><span class="muted">光不能叠上火车的速度（光速不变），要保持原速、又必须打中镜子，只能斜着飞过去。</span></div>
+  </div>
+  <span class="key red">关键：镜子在动 + 光不搭便车 = 斜线</span>
+ </div>
+</section>
+
+<!-- 4 -->
+<section id="s4" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>4</b> 你问过的问题</div>
+  <h2>镜子为什么会向右挪动？</h2>
+  <p class="muted">因为<b style="color:var(--ink)">镜子固定在火车上</b>，火车跑，镜子当然跟着跑。但"谁动、谁静"没有绝对答案，取决于你站在哪看：</p>
+  <div class="grid2" style="margin-top:14px;">
+    <div class="card blue fadeUp d1"><b style="color:var(--blue)">站台上的人看：</b><br>镜子在动，光在追镜子。</div>
+    <div class="card red fadeUp d2"><b style="color:var(--red)">车上的人看：</b><br>镜子没动，是站台和整个地球在向后退。</div>
+  </div>
+  <p class="muted" style="margin-top:14px;">这叫<b style="color:var(--ink)">运动是相对的</b>。爱因斯坦只是多加了一条铁规矩：<b style="color:var(--ink)">不管谁看，光速都一样</b>。</p>
+  <div class="card red" style="text-align:center;margin-top:14px;"><b style="color:var(--red)">运动是相对的 + 光速不变 = 各有各的时间</b></div>
+  <span class="key">记住：没有绝对静止，只有相对运动</span>
+ </div>
+</section>
+
+<!-- 5 -->
+<section id="s5" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>5</b> 你问过的问题</div>
+  <h2>哥哥为什么比弟弟年轻这么多？</h2>
+  <div class="figure">
+    <svg viewBox="0 0 460 240">
+      <circle cx="70" cy="150" r="44" fill="none" stroke="#3b6fd4" stroke-width="3"/>
+      <path d="M42 140 Q70 162 98 140" fill="none" stroke="#3b6fd4" stroke-width="1.5"/>
+      <text x="70" y="156" font-size="15" text-anchor="middle">弟弟</text>
+      <text x="70" y="212" font-size="12" text-anchor="middle" fill="#8a8a8a">地球</text>
+      <path d="M128 168 Q250 60 380 76" fill="none" stroke="#c9c9c9" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M380 76 Q350 180 220 196" fill="none" stroke="#c9c9c9" stroke-width="2" stroke-dasharray="7 6"/>
+      <circle r="9" fill="#d4573b" class="play" style="offset-path:path('M128 168 Q250 60 380 76 Q350 180 220 196');offset-distance:0%;animation:chase 6s linear infinite;"/>
+      <text x="254" y="40" font-size="12" text-anchor="middle" fill="#8a8a8a">去太空玩 1 年</text>
+      <text x="330" y="140" font-size="22" fill="#d4573b" font-weight="bold">哥哥：<tspan class="cnt" data-to="21">20</tspan> 岁</text>
+      <text x="330" y="176" font-size="22" fill="#1a1a1a" font-weight="bold">弟弟：<tspan class="cnt" data-to="35">20</tspan> 岁</text>
+    </svg>
+    <div class="cap">慢的不只是钟——飞船上心跳、细胞分裂、头发变长全都变慢，哥哥实实在在只过了 1 年</div>
+  </div>
+  <p class="muted">第二，差多少取决于飞多快：</p>
+  <table class="mini">
+    <tr><th>飞船速度</th><th>哥哥过了</th><th>弟弟过了</th></tr>
+    <tr><td>50% 光速</td><td>1 年</td><td>1.2 年</td></tr>
+    <tr><td>90% 光速</td><td>1 年</td><td>2.3 年</td></tr>
+    <tr><td>99% 光速</td><td>1 年</td><td>7.1 年</td></tr>
+    <tr><td>99.9% 光速</td><td>1 年</td><td class="hl">22.4 年</td></tr>
+  </table>
+  <span class="key red">记住：飞得越快，哥哥越年轻</span>
+ </div>
+</section>
+
+<!-- 6 -->
+<section id="s6" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>6</b> 孪生兄弟续</div>
+  <h2>哥哥看弟弟也慢，凭什么还能分出谁年轻？</h2>
+  <p class="muted">匀速直飞时，哥哥看弟弟也觉得变慢——这没错。关键是哥哥必须<b style="color:var(--ink)">掉头回来</b>：减速、转身、再加速，只有哥哥经历了这一下，弟弟一直待在地球上。经历不对称，就不能互相抵消——<b style="color:var(--ink)">哥哥真的年轻了</b>。</p>
+  <div class="figure">
+    <svg viewBox="0 0 560 170">
+      <line x1="30" y1="130" x2="530" y2="130" stroke="#c9c9c9" stroke-width="2"/>
+      <text x="40" y="152" font-size="12" fill="#8a8a8a">弟弟：一直待在地球（没动过）</text>
+      <path id="flypath" d="M60 130 Q200 40 330 50 Q300 130 200 130" fill="none" stroke="#d4573b" stroke-width="3"
+        stroke-dasharray="620" stroke-dashoffset="620" class="play" style="animation:drawPath 3.2s ease-in-out forwards;"/>
+      <circle cx="60" cy="130" r="6" fill="#3b6fd4"/>
+      <text x="60" y="114" font-size="12" text-anchor="middle" fill="#3b6fd4">出发</text>
+      <circle cx="330" cy="50" r="14" fill="none" stroke="#e0a422" stroke-width="2.5"/>
+      <text x="330" y="55" font-size="11" text-anchor="middle" fill="#e0a422">掉头</text>
+      <text x="330" y="22" font-size="11" text-anchor="middle" fill="#e0a422">踩刹车+踩油门（只有哥哥经历）</text>
+      <circle r="7" fill="#d4573b" class="play" style="offset-path:path('M60 130 Q200 40 330 50 Q300 130 200 130');offset-distance:0%;animation:chase 3.2s ease-in-out forwards;"/>
+    </svg>
+  </div>
+  <p class="muted">真事作证：GPS 卫星的钟每天快约 38 微秒，不校准导航就会偏；宇宙射线里的 μ 子因为时间变慢，能活着穿过整个大气层落到地面。</p>
+  <span class="key red">关键：谁经历加速、谁走"弯路"，谁就过得慢</span>
+ </div>
+</section>
+
+<!-- 7 -->
+<section id="s7" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>7</b> 广义相对论</div>
+  <h2>大东西会把时间压弯</h2>
+  <div class="figure">
+    <svg viewBox="0 0 340 220">
+      <g stroke="#c9c9c9" stroke-width="1.5" fill="none">
+        <path d="M20 50 Q170 50 320 50"/><path d="M20 82 Q130 78 320 82"/>
+        <path d="M20 114 Q120 118 220 118 Q300 118 320 114"/>
+        <path d="M20 146 Q125 162 215 162 Q300 162 320 146"/>
+        <path d="M20 178 Q170 192 320 178"/>
+        <path d="M70 50 L60 178"/><path d="M120 50 L108 184"/><path d="M170 50 L170 192"/>
+        <path d="M220 50 L232 184"/><path d="M275 50 L284 178"/>
+      </g>
+      <circle cx="170" cy="118" r="20" fill="#1a1a1a"/>
+      <text x="170" y="32" font-size="12" text-anchor="middle" fill="#8a8a8a">大质量星球落下，把时空压出坑</text>
+      <text x="290" y="74" font-size="11" fill="#d4573b" font-weight="bold">黑洞边上</text>
+      <text x="290" y="90" font-size="11" fill="#d4573b" font-weight="bold">时间几乎停住</text>
+    </svg>
+    <div class="cap">太阳、地球这样的大星球，会把周围时空像蹦床一样压弯，连时间一起压弯</div>
+  </div>
+  <p class="muted">越靠近大星球、越靠近黑洞，时间走得越慢——这已经被实验反复证实。</p>
+  <span class="key">记住：时空弯曲</span>
+ </div>
+</section>
+
+<!-- 8 -->
+<section id="s8" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>8</b> 玩一玩</div>
+  <h2>速度越快，时间差越多</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--gray);"><span>你飞船的速度</span><span id="v8" style="color:var(--ink);font-variant-numeric:tabular-nums;">50% 光速</span></div>
+    <input type="range" id="r8" min="0" max="9999" value="5000">
+    <div style="margin-top:14px;font-size:14px;color:var(--gray);">你在飞船上过 1 年，地球上却过了</div>
+    <div class="big" id="y8">1.2 年</div>
+  </div>
+  <span class="key red">把滑块推到最右：飞船 1 年 ≈ 地球 22 年——这就是"穿越到未来"</span>
+ </div>
+</section>
+
+<!-- 9 -->
+<section id="s9" class="an">
+ <div class="wrap">
+  <div class="kicker"><b>9</b> 总结</div>
+  <h2>能穿越到哪里？</h2>
+  <div class="card fadeUp d1"><b>① 光速不变</b><br><span class="muted">不管跑多快，光的速度永远一样。</span></div>
+  <div class="card fadeUp d2"><b>② 运动是相对的 + 光速不变</b><br><span class="muted">各有各的时间，"1 秒"不再人人相同。</span></div>
+  <div class="card fadeUp d3"><b>③ 时间膨胀</b><br><span class="muted">跑得越快时间越慢——去未来是可行的，GPS 每天都在做。</span></div>
+  <div class="card fadeUp d4"><b>④ 时空弯曲</b><br><span class="muted">大星球压弯时间，黑洞边上时间几乎停。</span></div>
+  <div class="card fadeUp d5"><b>⑤ 回到过去</b><br><span class="muted">理论上有人想象过"虫洞"，但至今没有任何证据。</span></div>
+  <div class="card yellow" style="margin-top:14px;"><b>想一想</b><br>哥哥见到老了的弟弟，第一句话你会让他怎么说？如果是你坐上飞船，你敢去未来看看吗？</div>
+ </div>
+</section>
+
+<footer>时空穿越图解 · 爱因斯坦相对论 · 给中小学生的闯关读本</footer>
+
+<script>
+// nav
+var titles=['光速不变','时间膨胀','斜线之谜','运动相对','孪生兄弟','掉头之谜','时空弯曲','玩一玩','总结'];
+var nav=document.getElementById('nav');
+titles.forEach(function(t,i){
+  var a=document.createElement('a');a.href='#s'+(i+1);a.textContent=(i+1)+' '+t;nav.appendChild(a);
+});
+var links=[].slice.call(nav.children);
+// in-view trigger
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    e.target.classList.toggle('in',e.isIntersecting);
+    var idx=+e.target.id.slice(1)-1;
+    links.forEach(function(l,j){l.classList.toggle('on',j===idx&&e.isIntersecting);});
+  });
+},{threshold:0.35});
+document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+// counters
+var io2=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var el=e.target,to=+el.dataset.to,t0=performance.now();
+    (function tick(){
+      var p=Math.min(1,(performance.now()-t0)/1600);
+      el.textContent=Math.round(20+(to-20)*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(tick);
+    })();
+    io2.unobserve(el);
+  });
+},{threshold:0.5});
+document.querySelectorAll('.cnt').forEach(function(el){io2.observe(el);});
+// slider
+var r=document.getElementById('r8'),v=document.getElementById('v8'),y=document.getElementById('y8');
+function upd(){var b=r.value/10000,g=1/Math.sqrt(1-b*b);
+  v.textContent=Math.round(b*10000)/100+'% 光速';
+  y.textContent=(g>=100?Math.round(g):g.toFixed(1))+' 年';}
+r.addEventListener('input',upd);upd();
+</script>
+</body>
+</html>

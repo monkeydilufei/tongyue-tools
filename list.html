@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>英文学习清单 · 中考每日学习</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f6fa;color:#1c2b3a;}
+header{background:linear-gradient(135deg,#1a56b8,#0d3c8f);color:#fff;padding:22px 18px 24px;}
+header h1{margin:0 0 6px;font-size:1.3rem;}
+header p{margin:2px 0;font-size:.85rem;opacity:.92;}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 60px;}
+.sec{font-size:.8rem;color:#5a7a94;font-weight:700;margin:20px 4px 8px;letter-spacing:.05em;}
+.sec:first-child{margin-top:4px;}
+.u{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dfe7ef;border-radius:12px;padding:18px;margin:10px 0;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(20,60,100,.05);}
+.u:active{background:#e3f0fb;}
+.feature{background:linear-gradient(135deg,#fff,#f0f6ff);border:1.5px solid #b3cff2;}
+.un{background:#1a56b8;color:#fff;min-width:66px;text-align:center;border-radius:8px;padding:5px 0;font-weight:700;font-size:.85rem;flex:none;}
+.ut{font-size:1rem;flex:1;}
+.ud{display:block;font-size:.74rem;color:#5a7a94;margin-top:3px;line-height:1.5;}
+.tag{font-size:.72rem;color:#b3341f;background:#fdeae4;border-radius:6px;padding:3px 8px;flex:none;}
+.stat{display:flex;gap:8px;margin-top:12px;}
+.stat div{flex:1;background:#eef4fb;border-radius:8px;text-align:center;padding:10px 0;}
+.stat b{display:block;font-size:1.15rem;color:#0d3c8f;}
+.stat span{font-size:.68rem;color:#5a7a94;}
+footer{text-align:center;font-size:.72rem;color:#9db4c8;padding:20px;line-height:1.8;}
+
+:root{--blue:#1976d2;--blue2:#e3f0fb;--ink:#1c2b3a;--gray:#6b7a8d;--line:#dfe7ef;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f6fa;color:var(--ink);line-height:1.65;}
+header{background:linear-gradient(135deg,#1976d2,#0d47a1);color:#fff;padding:22px 18px 26px;}
+header h1{margin:0 0 6px;font-size:1.35rem;}
+header p{margin:2px 0;font-size:.85rem;opacity:.92;}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 60px;}
+.prep{position:sticky;top:0;z-index:10;background:#fff8e1;color:#8a5a00;font-size:.8rem;text-align:center;padding:6px;border-bottom:1px solid var(--line);min-height:30px;}
+.tools{position:sticky;top:30px;z-index:9;background:#f2f6fa;padding:10px 2px;display:flex;gap:8px;flex-wrap:wrap;}
+.tools button{flex:1;min-width:90px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-size:.85rem;color:var(--blue);font-weight:600;}
+.tools button.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;margin:14px 0;box-shadow:0 2px 8px rgba(20,60,100,.05);overflow:hidden;}
+.card-h{display:flex;align-items:center;gap:10px;padding:14px 14px 6px;}
+.num{background:var(--blue);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex:none;}
+.card-h h2{margin:0;font-size:1.05rem;}
+.dur{font-size:.75rem;color:var(--gray);}
+.note{margin:6px 14px 10px;font-size:.8rem;color:var(--gray);background:var(--blue2);border-radius:8px;padding:8px 10px;}
+.player{padding:0 14px 6px;}
+audio{width:100%;height:42px;display:block;}
+.loading{font-size:.75rem;color:var(--gray);padding:2px 0 6px;}
+.rates{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap;}
+.rates button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-size:.78rem;color:var(--gray);}
+.rates button.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.rates button.loop.on{background:#f57c00;color:#fff;border-color:#f57c00;}
+details{border-top:1px solid var(--line);}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:.92rem;color:var(--blue);list-style:none;display:flex;align-items:center;gap:8px;user-select:none;}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"▸";margin-left:auto;color:#9db4c8;transition:transform .2s;}
+details[open]>summary::after{transform:rotate(90deg);}
+.sum2{font-weight:500;color:var(--ink);font-size:.88rem;padding:10px 14px;border-top:1px dashed var(--line);}
+.sum2::after{color:#b7c7d6;}
+.line{cursor:pointer;padding:8px 14px;border-top:1px dashed #edf1f5;display:flex;gap:8px;align-items:flex-start;}
+.spk{flex:none;border:none;background:none;font-size:1rem;padding:2px;cursor:pointer;}
+.sp{font-size:.72rem;font-weight:700;color:var(--blue);min-width:64px;padding-top:2px;}
+.en{font-size:.95rem;}
+.zh{font-size:.82rem;color:var(--gray);margin-top:1px;}
+.sep{background:#f7fafc;text-align:center;font-size:.78rem;color:var(--gray);padding:5px;border-top:1px dashed var(--line);}
+.pw{border-top:1px dashed var(--line);}
+.pw summary{font-weight:600;color:var(--ink);font-size:.9rem;}
+.ipa{color:#8a5a00;font-size:.82rem;font-family:Georgia,serif;}
+.mean{color:var(--gray);font-size:.82rem;}
+.tip{padding:2px 14px 12px 40px;font-size:.83rem;color:#3d4f63;background:#f7fafc;}
+.pgroup{padding:10px 14px;border-top:1px dashed var(--line);}
+.bigipa{font-size:1.5rem;font-weight:700;color:var(--blue);font-family:Georgia,serif;}
+.gtip{font-size:.8rem;color:var(--gray);margin:2px 0 8px;}
+.gwords{display:flex;flex-wrap:wrap;gap:8px;}
+.gword{background:#f2f6fa;border-radius:10px;padding:6px 10px;font-size:.85rem;}
+.gword .ipa{display:block;font-size:.75rem;}
+.gword .zh2{color:var(--gray);font-size:.75rem;}
+.q{padding:10px 14px;border-top:1px dashed var(--line);}
+.qtext{font-size:.9rem;white-space:pre-line;font-weight:600;}
+.opts{margin:6px 0;font-size:.88rem;color:#3d4f63;}
+.opts div{margin:2px 0;}
+.ans{margin:6px 0 4px;padding:8px 10px;background:#eef7ee;border-radius:8px;font-size:.82rem;}
+.src{float:right;font-size:.68rem;color:#a8b8c6;font-weight:400;}
+footer{text-align:center;font-size:.72rem;color:#9db4c8;padding:20px;}
+
+</style>
+</head>
+<body>
+<header>
+<h1>英文学习清单</h1>
+<p>中考每日学习 · 单词记忆 + 默写 + 语法 + 真题</p>
+</header>
+<div class="wrap">
+
+<div class="sec">🎯 每日学习</div>
+<a class="u feature" href="中考英语每日学习.html">
+<span class="un">中考</span>
+<span class="ut">中考英语每日学习<span class="ud">991 个初中核心词 · 记忆曲线+强制默写+听写 · 24 个语法点 · 10 组固定搭配 · 9 篇中考真题原卷</span></span>
+<span class="tag">每日必练</span>
+</a>
+<div class="stat">
+<div><b id="zkLearned">–</b><span>已学单词</span></div>
+<div><b id="zkMastered">–</b><span>已掌握</span></div>
+<div><b id="zkDue">–</b><span>今日待复习</span></div>
+</div>
+
+<div class="sec">🎧 单元听力原文精讲（七上）</div>
+
+<div class="sec">🎯 Unit 5 听力内嵌版（Fun Clubs · 音频 + 原文 + 精讲）</div>
+<div id="prepTip" class="prep"></div>
+<div id="list"></div>
+<div class="card" id="exam"><div class="card-h"><span class="num">测</span><h2>Unit 5 考点自测</h2><span class="dur">点击题目看答案</span></div><div id="examList"></div></div>
+<footer>单词进度保存在本机浏览器，换设备请在工具“统计”页导出备份</footer>
+</div>
+<script>
+try{
+var S=JSON.parse(localStorage.getItem("zk_english_v1")||"{}"),st=S.st||{};
+var now=Date.now(),learned=0,due=0,mastered=0;
+Object.keys(st).forEach(function(k){var s=st[k];if(!s)return;learned++;if(s.seen&&s.due<=now)due++;if(s.iv>=7)mastered++;});
+document.getElementById("zkLearned").textContent=learned;
+document.getElementById("zkMastered").textContent=mastered;
+document.getElementById("zkDue").textContent=due;}catch(e){}
+</script>
+<script>
+const AUDIO_DATA = {"u5_1b": "assets/audio/list_u5_1b.mp3","u5_1c": "assets/audio/list_u5_1c.mp3","u5_pr1": "assets/audio/list_u5_pr1.mp3","u5_pr2": "assets/audio/list_u5_pr2.mp3","u5_2a": "assets/audio/list_u5_2a.mp3","u5_2c": "assets/audio/list_u5_2c.mp3","u5_b1b": "assets/audio/list_u5_b1b.mp3","u5_vocab": "assets/audio/list_u5_vocab.mp3"};
+const LESSONS = [{"id": "u5_1b", "title": "Section A · 1b", "dur": "94秒", "note": "课本任务：听三段对话，选出每名学生想加入的社团。", "kind": "dialog", "script": [["— 对话 1 · 滕飞报乒乓球社 —", "", ""], ["滕飞", "Hello, my name is Tongfei, and I want to join the ping pong club.", "你好，我叫滕飞，我想加入乒乓球社团。"], ["社团老师", "Great! Can you play ping pong?", "太好了！你会打乒乓球吗？"], ["滕飞", "Yes, I can.", "是的，我会。"], ["社团老师", "We meet at 5:00 every Tuesday. Can you come?", "我们每周二五点活动。你能来吗？"], ["滕飞", "Oh, I have drum class on Tuesday afternoons. I'm sorry, you can't make it.", "哦，我周二下午有鼓课。抱歉，我来不了。"], ["— 对话 2 · Sam 报象棋社 —", "", ""], ["Sam", "Hello, my name is Sam. I want to join the chess club.", "你好，我叫萨姆。我想加入象棋社。"], ["社团老师", "Can you play Chinese chess?", "你会下中国象棋吗？"], ["Sam", "No, I can't.", "不会。"], ["社团老师", "It's OK, you can learn it here. Can I learn to play weiqi too?", "没关系，你可以在这里学。我也能学下围棋吗？"], ["Sam", "Sure you can.", "当然可以。"], ["— 对话 3 · 林华报戏剧社 —", "", ""], ["林华", "Morning, my name is Lin Hua, and I want to join the drama club.", "早上好，我叫林华，我想加入戏剧社。"], ["社团老师", "Can you read these words with feeling?", "你能有感情地朗读这些词吗？"], ["林华", "Let me have a try. To be or not to be, that is the question.", "让我试试。生存还是毁灭，这是个问题。"], ["社团老师", "Great, come to room 11 at 12:00 every Thursday.", "很好，每周四 12 点来 11 房间。"]], "points": [{"w": "want to join the club", "ipa": "/wɒnt tuː dʒɔɪn/", "mean": "想加入社团", "tip": "want to + 动词原形；join + 社团/组织表示加入并成为一员。报名时自我介绍用 I want to join the ... club."}, {"w": "can't make it", "ipa": "/kɑːnt meɪk ɪt/", "mean": "来不了；做不到", "tip": "口语高频表达：因故无法到场。滕飞因周二有鼓课去不了——听力选择题常考谁因为什么不能参加。"}, {"w": "learn it here", "ipa": "/lɜːn ɪt hɪə/", "mean": "在这里学", "tip": "learn + 学科/技能，it 指代 Chinese chess。不会不要紧，社团招新看重兴趣：It's OK, you can learn it here."}, {"w": "read these words with feeling", "ipa": "/wɪð ˈfiːlɪŋ/", "mean": "有感情地朗读这些词", "tip": "with feeling 带感情地。戏剧社面试读的是《哈姆雷特》名句 To be or not to be。drama club 戏剧社。"}, {"w": "have a try", "ipa": "/hæv ə traɪ/", "mean": "试一试", "tip": "= give it a try。口语鼓励用语：Let me have a try. 让我试试。"}]}, {"id": "u5_1c", "title": "Section A · 1c", "dur": "92秒", "note": "与 1b 同三段对话再听一遍，课本任务：用 can 或 can't 补全句子。", "kind": "dialog", "script": "@u5_1b", "points": [{"w": "听辨：can 与 can't 的区分", "ipa": "/kæn/ vs /kɑːnt/", "mean": "会 / 不会", "tip": "can 弱读 /kən/，can't 中的元音拉长且重读 /kɑːnt/。1c 填空全考这对：Can you play...? Yes, I can. / No, I can't. 听音时抓住 n't 的明显长音。"}]}, {"id": "u5_pr1", "title": "Pronunciation · 1 听录音跟读", "dur": "89秒", "note": "课本任务：听录音并跟读，注意八对清浊辅音的区别（声带是否振动）。", "kind": "pron", "groups": [{"ipa": "/p/ vs /b/", "tip": "/p/ 清音双唇爆破送气；/b/ 浊音声带振动。", "words": [["park", "/pɑːk/", "公园"], ["cap", "/kæp/", "帽子"], ["apple", "/ˈæpl/", "苹果"], ["bird", "/bɜːd/", "鸟"], ["club", "/klʌb/", "社团"], ["rabbit", "/ˈræbɪt/", "兔子"]]}, {"ipa": "/t/ vs /d/", "tip": "/t/ 清音舌尖爆破；/d/ 浊音振动。", "words": [["talk", "/tɔːk/", "谈话"], ["boat", "/bəʊt/", "船"], ["water", "/ˈwɔːtə/", "水"], ["day", "/deɪ/", "天"], ["food", "/fuːd/", "食物"], ["modern", "/ˈmɒdn/", "现代的"]]}, {"ipa": "/k/ vs /ɡ/", "tip": "/k/ 清音舌根爆破；/ɡ/ 浊音振动。", "words": [["kite", "/kaɪt/", "风筝"], ["cake", "/keɪk/", "蛋糕"], ["black", "/blæk/", "黑色"], ["great", "/ɡreɪt/", "很棒"], ["dog", "/dɒɡ/", "狗"], ["tiger", "/ˈtaɪɡə/", "老虎"]]}, {"ipa": "/f/ vs /v/", "tip": "/f/ 清音咬唇送气；/v/ 同位置振动。", "words": [["fine", "/faɪn/", "好的"], ["safe", "/seɪf/", "安全的"], ["office", "/ˈɒfɪs/", "办公室"], ["very", "/ˈveri/", "非常"], ["love", "/lʌv/", "爱"], ["every", "/ˈevri/", "每个"]]}], "points": [{"w": "自检：手摸喉咙", "ipa": "", "mean": "感受声带振动", "tip": "发 /b d ɡ v/ 时喉部有振动（浊辅音），发 /p t k f/ 不振动（清辅音）。清辅音在词首要送气（嘴前纸条能吹动）。"}]}, {"id": "u5_pr2", "title": "Pronunciation · 2 听录音跟读", "dur": "51秒", "note": "课本任务：听录音并跟读，注意括号中字母的发音（失去爆破）。", "kind": "dialog", "script": [["第1组", "A bla(ck) cat. / An ol(d) kite. / A bla(ck)board. / Si(t) down.", "一只黑猫 / 一只旧风筝 / 一块黑板 / 坐下（括号内字母只做口型不出声）"], ["第2句", "What club do you want to join?", "你想加入什么社团？"], ["第3句", "Here's some good news.", "这儿有个好消息。"], ["第4句", "Our school wants to start a music club.", "我们学校想成立一个音乐社团。"]], "points": [{"w": "失去爆破", "ipa": "bla(ck) cat", "mean": "相邻爆破音，前一个只做口型不出声", "tip": "爆破音 /p b t d k ɡ/ 相邻时前一个失去爆破：black cat 的 k 只合嘴不发音，old kite 的 d 只做口型。这是口语连贯的关键技巧。"}, {"w": "Here's some good news.", "ipa": "/hɪəz səm ɡʊd njuːz/", "mean": "有个好消息。", "tip": "Here's = Here is。news 不可数：一条消息说 a piece of news，不说 a news。good news 好消息（2a 对话中再次出现）。"}]}, {"id": "u5_2a", "title": "Section A · 2a", "dur": "61秒", "note": "课本任务：听对话填空。注：转录未标注说话人姓名，甲、乙为推测，以课本插图为准。", "kind": "dialog", "script": [["甲", "Hi there, what club do you want to join?", "嗨，你想加入什么社团？"], ["乙", "I have no idea. Here's some good news. Our school wants to start a music club. Do you want to join?", "我不知道。有个好消息：我们学校想成立一个音乐社团。你想加入吗？"], ["甲", "Sure, I can play the guitar. What about you, Emma?", "当然，我会弹吉他。你呢，埃玛？"], ["Emma", "I'd love to, but I can't play any musical instruments.", "我很愿意，但我不会演奏任何乐器。"], ["乙", "Oh, but you can sing well.", "哦，但你唱歌很好听。"], ["Emma", "Exactly. How about Ella? She can play the violin, right?", "没错。埃拉呢？她会拉小提琴，对吧？"], ["乙", "Yes, she can. What instruments can you play, Tongfei?", "是的，她会。滕飞，你会演奏什么乐器？"], ["滕飞", "I can play the drums.", "我会打鼓。"], ["乙", "That's great. Let's go to the music room after school.", "太好了。放学后我们去音乐教室吧。"]], "points": [{"w": "What club do you want to join?", "ipa": "/wɒt klʌb duː juː wɒnt tuː dʒɔɪn/", "mean": "你想加入什么社团？", "tip": "本单元核心问句，回答直接说社团：I want to join the music club. / I have no idea.（我还没想好）也是地道回答。"}, {"w": "start a music club", "ipa": "/stɑːt ə ˈmjuːzɪk klʌb/", "mean": "成立一个音乐社团", "tip": "start 在此表示创办、成立（= set up）。start a club/band 成立社团/乐队。"}, {"w": "I'd love to, but I can't play any musical instruments.", "ipa": "/aɪd lʌv tuː/", "mean": "我很愿意，但我不会演奏任何乐器。", "tip": "委婉拒绝的黄金句型：I'd love to, but + 原因。instrument 乐器；musical instruments 乐器（复数）。注意 any 用于否定句。"}, {"w": "play the guitar / the violin / the drums", "ipa": "/ɡɪˈtɑː/ /ˌvaɪəˈlɪn/ /drʌmz/", "mean": "弹吉他 / 拉小提琴 / 打鼓", "tip": "三大乐器全部出现——再次巩固西洋乐器前加 the。球类棋类不加：play ping-pong / Chinese chess。"}, {"w": "That's great. Let's go to the music room after school.", "ipa": "/lets ɡəʊ/", "mean": "太好了。放学后我们去音乐教室吧。", "tip": "Let's + 动词原形（咱们……吧），提议收尾句。after school 放学后（固定短语，school 前不加 the）。"}]}, {"id": "u5_2c", "title": "Section A · 2c", "dur": "61秒", "note": "与 2a 同一段对话再听一遍，课本任务：注意不发音的字母，然后分角色表演。", "kind": "dialog", "script": "@u5_2a", "points": [{"w": "本段的不发音字母", "ipa": "", "mean": "转录未标注，以课本圈注为准", "tip": "课本 2c 要求圈出的具体单词以课本印刷为准，听录音时留意该发的音没发的空白点，如 club 词尾 b 常轻爆破。【推测：具体词以课本为准】"}]}, {"id": "u5_b1b", "title": "Section B · 1b", "dur": "135秒", "note": "课本任务：读三则社团广告，为 1a 的学生选合适社团并说明理由。", "kind": "dialog", "script": [["广告一 · Cooking Club", "We want you! Cooking club, do you love Chinese food? Can you cook? Join our cooking club, let's learn to cook your favorite Chinese food. Mapo Tofu, Beef noodles, Jiaozi, Baozi, you name it! You can soon cook for your family. Join us in Room 303 at 4:30PM on Wednesdays. Email Ma Xiaohui at maxh.food@happymail.com for more information.", "我们需要你！烹饪社：你热爱中餐吗？你会做饭吗？加入我们的烹饪社，一起学做你最喜欢的中国菜：麻婆豆腐、牛肉面、饺子、包子，应有尽有！很快你就能给家人做饭了。每周三下午 4:30 在 303 房间加入我们。想了解更多信息，给马晓慧发邮件：maxh.food@happymail.com。"], ["广告二 · Book Club", "Do you like reading? Join our book club. It's more than reading. We act out stories, talk about books, and make new friends. Books can open your mind and make you think. Come to the library on Tuesdays after school and fall in love with books. Email Bill at BillWhite@happymail.com for more information.", "你喜欢阅读吗？加入我们的读书社。这里不只是阅读：我们表演故事、讨论书籍、结交新朋友。书籍能开阔你的思维、让你思考。每周二放学后来图书馆，爱上书籍吧。想了解更多信息，给比尔发邮件：BillWhite@happymail.com。"], ["广告三 · Nature Club", "Do you love nature? Can you take good photos? Come hiking with us every Sunday afternoon. We watch birds, take photos, and collect plants and insects. We also visit nature parks, discover wildlife right under your nose. Email Jenny at Jenny66@happymail.com for more information.", "你热爱大自然吗？你能拍出好照片吗？每周日下午和我们一起徒步吧。我们观鸟、拍照、采集植物和昆虫，还参观自然公园，发现近在咫尺的野生生物。想了解更多信息，给珍妮发邮件：Jenny66@happymail.com。"]], "points": [{"w": "you name it", "ipa": "/juː neɪm ɪt/", "mean": "应有尽有；凡是你能想到的", "tip": "口语习语，用于列举之后表示诸如此类全都有。广告里列举菜名后用，增强感染力。"}, {"w": "more than", "ipa": "/mɔː ðæn/", "mean": "不只是；超过", "tip": "It's more than reading. 这里不只是阅读。more than + 名词表示不仅仅是，接数字表示超过。"}, {"w": "open your mind", "ipa": "/ˈəʊpən jɔː maɪnd/", "mean": "开阔你的思维", "tip": "open one's mind (to...) 开阔某人的思路。make you think 让你思考。读书社广告金句，写作可仿用。"}, {"w": "fall in love with", "ipa": "/fɔːl ɪn lʌv wɪð/", "mean": "爱上……", "tip": "fall in love with books 爱上书籍；fall in love with sb. 爱上某人。fell 过去式，fallen 过去分词。"}, {"w": "right under your nose", "ipa": "/ʌndə jɔː nəʊz/", "mean": "就在你眼皮底下", "tip": "口语习语：discover wildlife right under your nose 发现近在咫尺的野生生物。under one's nose 字面在某人鼻子底下，即近在眼前。"}, {"w": "come hiking", "ipa": "/kʌm ˈhaɪkɪŋ/", "mean": "来徒步", "tip": "come + V-ing 来做某事：come hiking / come swimming。hike 也可作名词：go on a hike。"}]}, {"id": "u5_vocab", "title": "单元词汇表 · 单词朗读", "dur": "232秒", "note": "配套音频为本单元全部单词朗读（33 词+专名），与课本词汇表顺序一致。", "kind": "vocab", "points": [{"w": "club", "ipa": "/klʌb/", "mean": "社团；俱乐部", "tip": "join the club 加入社团；school clubs 学校社团。"}, {"w": "join", "ipa": "/dʒɔɪn/", "mean": "加入；参加", "tip": "join + 组织（成为一员）；take part in + 活动。"}, {"w": "choose", "ipa": "/tʃuːz/", "mean": "选择", "tip": "choose-chose-chosen；同义词 pick/select。Which club do you choose?"}, {"w": "drama", "ipa": "/ˈdrɑːmə/", "mean": "戏剧", "tip": "drama club 戏剧社；read words with feeling 戏剧社面试环节。"}, {"w": "play Chinese chess", "ipa": "/tʃaɪˈniːz tʃes/", "mean": "下中国象棋", "tip": "棋类不加 the；weiqi 围棋（音译词，教材已收录）。"}, {"w": "feeling", "ipa": "/ˈfiːlɪŋ/", "mean": "感觉；感情", "tip": "with feeling 有感情地（读/演）；feel 动词→feeling 名词。"}, {"w": "news", "ipa": "/njuːz/", "mean": "新闻；消息", "tip": "不可数！a piece of news 一条消息；good news 好消息，动词用单数：The news is good."}, {"w": "even", "ipa": "/ˈiːvn/", "mean": "甚至", "tip": "副词加强语气，位置：实义动词前、be 动词后。"}, {"w": "more", "ipa": "/mɔː/", "mean": "更多", "tip": "more than 不只是/超过；more...than... 比……更……"}, {"w": "act", "ipa": "/ækt/", "mean": "表演；行动", "tip": "act out stories 表演故事；actor 演员；action 行动。"}, {"w": "act out", "ipa": "/ækt aʊt/", "mean": "把……表演出来", "tip": "act out a story/drama 把故事演出来，读书社活动。"}, {"w": "at home", "ipa": "/ət ˈhəʊm/", "mean": "在家", "tip": "在家介词用 at；at school 在学校（同样用 at）。"}, {"w": "interested", "ipa": "/ˈɪntrəstɪd/", "mean": "感兴趣的", "tip": "be interested in + 名词/V-ing；修饰人；修饰事物用 interesting。"}, {"w": "interested in", "ipa": "/ˈɪntrəstɪd ɪn/", "mean": "对……感兴趣", "tip": "Are you interested in nature? in 后接名词或动名词。"}, {"w": "nature", "ipa": "/ˈneɪtʃə/", "mean": "大自然", "tip": "nature club 自然社；in nature 在自然界（不加 the）。"}, {"w": "hike", "ipa": "/haɪk/", "mean": "徒步；远足", "tip": "go hiking / come hiking；hiker 徒步者。"}, {"w": "beef", "ipa": "/biːf/", "mean": "牛肉", "tip": "beef noodles 牛肉面（广告菜单词）；不可数。"}, {"w": "soon", "ipa": "/suːn/", "mean": "很快；不久", "tip": "You can soon cook for your family. soon 常放句末或情态动词后。"}, {"w": "then", "ipa": "/ðen/", "mean": "然后；那么", "tip": "表顺序连接词，承接上文动作。"}, {"w": "more than", "ipa": "/mɔː ðæn/", "mean": "不只是；超过", "tip": "It's more than reading. 不仅仅是阅读（广告高频表达）。"}, {"w": "mind", "ipa": "/maɪnd/", "mean": "头脑；思维", "tip": "open your mind 开阔思维；make up one's mind 下决心。"}, {"w": "fall", "ipa": "/fɔːl/", "mean": "落下；陷入", "tip": "fall-fell-fallen；fall in love with 爱上；autumn=fall（美式秋天）。"}, {"w": "fall in love with", "ipa": "/fɔːl ɪn lʌv wɪð/", "mean": "爱上……", "tip": "fall in love with books 爱上读书（广告收尾句）。"}, {"w": "take photos", "ipa": "/teɪk ˈfəʊtəʊz/", "mean": "拍照", "tip": "photo→photos 直接加 s；take good photos 拍出好照片。"}, {"w": "collect", "ipa": "/kəˈlekt/", "mean": "收集", "tip": "collect plants and insects 采集植物和昆虫；collection 收藏品。"}, {"w": "insect", "ipa": "/ˈɪnsekt/", "mean": "昆虫", "tip": "自然社采集对象：plants and insects。"}, {"w": "discover", "ipa": "/dɪˈskʌvə/", "mean": "发现", "tip": "discover wildlife 发现野生生物；discovery 名词（发现）。"}, {"w": "wildlife", "ipa": "/ˈwaɪldlaɪf/", "mean": "野生生物", "tip": "不可数名词；wild 野生的 + life 生命。"}, {"w": "Linda / Alice / Bill / Jenny", "ipa": "/ˈlɪndə/ /ˈælɪs/ /bɪl/ /ˈdʒeni/", "mean": "琳达 / 艾丽斯 / 比尔 / 珍妮", "tip": "本单元出现的英语人名专名。"}]}];
+const EXAM = [{"src": "2024·核心语法", "q": "—Can you play the piano?\n—______. But I can play the guitar.", "opts": ["A. Yes, I can", "B. No, I can't", "C. Yes, I do", "D. No, I don't"], "ans": "B", "exp": "由后句'但我会弹吉他'转折可知不会弹钢琴；can 问 can 答，否定 No, I can't."}, {"src": "2024·核心语法", "q": "He can ______ the drums very well.", "opts": ["A. plays", "B. play", "C. playing", "D. to play"], "ans": "B", "exp": "can 是情态动词，后接动词原形，没有人称和数的变化：He can play."}, {"src": "2024·核心语法", "q": "—______ club do you want to join?\n—The music club.", "opts": ["A. What", "B. Where", "C. When", "D. Who"], "ans": "A", "exp": "答语是社团名称，问什么社团用 What club。"}, {"src": "2024·核心语法", "q": "I want ______ the art club.", "opts": ["A. join", "B. joins", "C. to join", "D. joining"], "ans": "C", "exp": "want to do sth. 想要做某事，不定式 to join。"}, {"src": "2024·单元卷", "q": "______ about playing basketball with us?", "opts": ["A. Why", "B. What", "C. How", "D. When"], "ans": "B", "exp": "What/How about + V-ing？提建议：和我们打篮球怎么样？"}, {"src": "2024·单元卷", "q": "Are you interested ______ nature?", "opts": ["A. on", "B. at", "C. in", "D. for"], "ans": "C", "exp": "be interested in 对……感兴趣，固定搭配，in 后接名词或动名词。"}, {"src": "2024·单元卷", "q": "We meet every Friday ______ 4:30 p.m.", "opts": ["A. on", "B. in", "C. at", "D. for"], "ans": "C", "exp": "具体时刻前用 at；on 用于具体某一天；in 用于年/月/季节。"}, {"src": "2024·听力高频", "q": "【听问句选答语】听到：Can you play ping pong?", "opts": ["A. Yes, I can.", "B. I like it.", "C. It's easy.", "D. Yes, I do."], "ans": "A", "exp": "can 提问用 can 回答；B/C 答非所问；D 用 do 回答，与问句助动词不一致。"}];
+const urlCache = {};
+let chainPlay = false;
+
+function decodeAudio(key){
+  if(urlCache[key]) return Promise.resolve(urlCache[key]);
+  var u = AUDIO_DATA[key]; urlCache[key]=u;
+  return Promise.resolve(u);
+}
+var KEYS = Object.keys(AUDIO_DATA);
+var prepared = 0;
+function prepTip(msg){ var t=document.getElementById('prepTip'); if(t) t.textContent=msg; }
+function prepareAll(){
+  var i=0;
+  function next(){
+    if(i>=KEYS.length){ prepTip('✓ 全部音频就绪，点击播放条即可播放'); setTimeout(function(){prepTip('');},4000); return; }
+    var k=KEYS[i];
+    var a=document.querySelector('audio[data-k="'+k+'"]');
+    var ld=document.getElementById('ld-'+k);
+    decodeAudio(k).then(function(u){
+      if(a){ a.src=u; a.load(); }
+      if(ld) ld.textContent='';
+      prepared++; prepTip('音频准备中 '+prepared+'/'+KEYS.length+' …');
+      i++; setTimeout(next,30);
+    }).catch(function(){ i++; setTimeout(next,30); });
+  }
+  next();
+}
+/* 音频改为按需加载 */
+document.addEventListener('play', function(e){
+  var a=e.target;
+  if(!(a instanceof HTMLAudioElement) || a.src) return;
+  var key=a.dataset.k, ld=document.getElementById('ld-'+key);
+  a.pause();
+  if(ld) ld.textContent='音频准备中，请稍候再点播放';
+  decodeAudio(key).then(function(u){
+    a.src=u; a.load();
+    if(ld) ld.textContent='';
+    a.play().catch(function(){});
+  }).catch(function(){ if(ld) ld.textContent='解码失败，请刷新页面后重试'; });
+}, true);
+document.addEventListener('ended', function(e){
+  if(!chainPlay) return;
+  var card=e.target.closest('.card');
+  if(!card) return;
+  var n=card.nextElementSibling;
+  while(n){
+    if(n.classList && n.classList.contains('card') && n.querySelector('audio')){ n.querySelector('audio').play().catch(function(){}); return; }
+    n=n.nextElementSibling;
+  }
+}, true);
+function scriptOf(l){
+  if(Array.isArray(l.script)) return l.script;
+  if(typeof l.script==='string'){ var id=l.script.slice(1); var src=LESSONS.find(function(x){return x.id===id;}); return src?src.script:[]; }
+  return [];
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function lineHtml(sp,en,zh){
+  if(!en) return '<div class="sep">'+esc(sp)+'</div>';
+  return '<div class="line"><button class="spk" data-t="'+esc(en)+'" title="朗读">🔊</button><div><div><span class="sp">'+esc(sp)+'</span> <span class="en">'+esc(en)+'</span></div><div class="zh" style="display:none">'+esc(zh)+'</div></div></div>';
+}
+function pointHtml(p){
+  return '<details class="pw"><summary><button class="spk" data-t="'+esc(p.w.replace(/\/.*$/,''))+'" onclick="event.preventDefault();event.stopPropagation();speak(this.dataset.t)" title="朗读">🔊</button>'+esc(p.w)+' <span class="ipa">'+esc(p.ipa)+'</span> <span class="mean">'+esc(p.mean)+'</span></summary><div class="tip">'+esc(p.tip)+'</div></details>';
+}
+function render(){
+  var el=document.getElementById('list');
+  el.innerHTML=LESSONS.map(function(l,i){
+    var inner='';
+    if(l.kind==='pron'){
+      inner+=l.groups.map(function(g){return '<div class="pgroup"><div class="bigipa">'+esc(g.ipa)+'</div><div class="gtip">'+esc(g.tip)+'</div><div class="gwords">'+g.words.map(function(w){return '<span class="gword">'+esc(w[0])+'<span class="ipa">'+esc(w[1])+'</span><span class="zh2">'+esc(w[2])+'</span></span>';}).join('')+'</div></div>';}).join('');
+    }else{
+      inner+='<details><summary>显示原文 / 句子（点击展开 · 点句子显示中文）</summary>'+scriptOf(l).map(function(s){return lineHtml(s[0],s[1],s[2]);}).join('')+'</details>';
+    }
+    inner+='<details><summary>重点精讲（音标·发音·用法·考点）</summary>'+l.points.map(pointHtml).join('')+'</details>';
+    return '<section class="card"><div class="card-h"><span class="num">'+(i+1)+'</span><div><h2>'+esc(l.title)+'</h2><span class="dur">'+esc(l.dur)+'</span></div></div><p class="note">'+esc(l.note)+'</p><div class="player"><div class="loading" id="ld-'+l.id+'">音频准备中…</div><audio controls preload="auto" data-k="'+l.id+'"></audio><div class="rates">'+[0.75,1,1.25].map(function(r){return '<button data-r="'+r+'" class="'+(r===1?'on':'')+'">'+r+'x</button>';}).join('')+'<button class="loop" title="循环播放本段">🔁 循环</button></div></div>'+inner+'</section>';
+  }).join('');
+  document.getElementById('examList').innerHTML=EXAM.map(function(e,i){return '<details class="q"><summary class="sum2"><span class="qtext">'+(i+1)+'. '+esc(e.q)+'</span><span class="src">'+esc(e.src)+'</span></summary><div class="opts">'+e.opts.map(function(o){return '<div>'+esc(o)+'</div>';}).join('')+'</div><div class="ans"><b>答案：'+esc(e.ans)+'</b><br>'+esc(e.exp)+'</div></details>';}).join('');
+}
+function speak(t){
+  try{
+    if(!('speechSynthesis' in window)){ alert('当前浏览器不支持语音朗读'); return; }
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang='en-GB'; u.rate=0.92;
+    var v=speechSynthesis.getVoices().find(function(v){return /en-GB/i.test(v.lang);})||speechSynthesis.getVoices().find(function(v){return /^en/i.test(v.lang);});
+    if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function allD(open){ document.querySelectorAll('details').forEach(function(d){d.open=open;}); }
+function toggleChain(btn){ chainPlay=!chainPlay; btn.classList.toggle('on',chainPlay); }
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.spk');
+  if(b && !b.hasAttribute('onclick')){ speak(b.dataset.t); return; }
+  var ln=e.target.closest('.line');
+  if(ln){ var zh=ln.querySelector('.zh'); if(zh){ zh.style.display=zh.style.display==='none'?'':'none'; } return; }
+  var lp=e.target.closest('.loop');
+  if(lp){
+    var card=lp.closest('.card'); var a=card.querySelector('audio');
+    a.loop=!a.loop; lp.classList.toggle('on',a.loop);
+    return;
+  }
+  var r=e.target.closest('.rates button:not(.loop)');
+  if(r){
+    var card2=r.closest('.card');
+    card2.querySelectorAll('.rates button[data-r]').forEach(function(x){x.classList.remove('on');});
+    r.classList.add('on');
+    var a2=card2.querySelector('audio'); if(a2) a2.playbackRate=parseFloat(r.dataset.r);
+  }
+});
+render();
+</script>
+</body>
+</html>

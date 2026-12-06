@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穿越上下五千年 · 七上历史生存游戏</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",serif;background:#f3ead8;color:#2b2118;line-height:1.9}
+.wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
+header{background:linear-gradient(160deg,#3d2b1f,#6b4a2e);color:#f7ead7;text-align:center;padding:36px 5% 28px;border-radius:0 0 18px 18px}
+header h1{font-size:25px;letter-spacing:4px}
+header p{font-size:13px;opacity:.85;margin-top:8px}
+.hud{position:sticky;top:8px;z-index:9;float:right;background:#a6341f;color:#ffe9c9;border-radius:20px;padding:5px 16px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ep{margin:30px 0}
+.ep>h2{font-size:18px;color:#fff;background:linear-gradient(90deg,#a6341f,#c8912a);display:inline-block;border-radius:6px;padding:4px 16px}
+.story{background:#fffdf6;border:1px solid #e0d2b4;border-radius:12px;padding:14px 18px;margin-top:10px;font-size:15px;box-shadow:0 2px 10px rgba(120,90,40,.08)}
+.story b{color:#a6341f}
+.note{background:#fdf3df;border-left:4px solid #c8912a;border-radius:0 8px 8px 0;padding:8px 14px;margin:10px 0;font-size:13.5px}
+.note b{color:#8a5a12}
+.cold{background:#eaf3fb;border-left:4px solid #2f5d8a;border-radius:0 8px 8px 0;padding:8px 14px;margin:10px 0;font-size:13.5px}
+.life{background:#eef7ef;border-left:4px solid #3a7d5c;border-radius:0 8px 8px 0;padding:8px 14px;margin:10px 0;font-size:13.5px}
+.why-box{display:none;margin-top:6px;background:#eef7ef;border-radius:6px;padding:6px 10px;font-size:12.5px;color:#1f5c3f}
+.opt{display:inline-block;margin:5px 8px 0 0;padding:4px 13px;border:1.4px solid #b89a6a;border-radius:16px;cursor:pointer;background:#fff;font-size:13px}
+.opt:hover{background:#f7ecd6}
+.opt.right{background:#dff3e6;border-color:#3a7d5c;font-weight:700}
+.opt.wrong{background:#f8dede;border-color:#c0392b}
+.stamp{float:right;width:64px;height:64px;border:3px solid #b9a98a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#b9a98a;transform:rotate(-8deg);text-align:center;line-height:1.3}
+.stamp.got{border-color:#a6341f;color:#a6341f;font-weight:700;background:rgba(166,52,31,.08);animation:stampIn .4s ease}
+@keyframes stampIn{from{transform:rotate(-8deg) scale(1.6);opacity:0}to{transform:rotate(-8deg) scale(1)}}
+.qq{font-size:13.5px;margin-top:10px}
+footer{text-align:center;color:#a08c72;font-size:12px;padding:26px}
+@media print{header{background:#6b4a2e!important}}
+</style>
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.toc a{flex:1 1 150px;background:#fffdf6;border:1.4px solid #c9b48a;border-radius:10px;padding:8px 10px;text-decoration:none;color:#4a3826;font-size:12.5px;line-height:1.45;transition:.15s}
+.toc a:hover{background:#a6341f;color:#fff;border-color:#a6341f;transform:translateY(-2px)}
+.toc a b{display:block;font-size:13px;color:#a6341f}
+.toc a:hover b{color:#ffe9c9}
+.toc-h{font-size:15px;color:#6b4a2e;margin:14px 0 4px}
+:target .ep>h2{outline:3px solid #c8912a}
+</style>
+</head>
+<body>
+<header>
+<h1>📜 穿越上下五千年</h1>
+<p>七年级上册历史 · 生存游戏版｜10 集冒险 · 集齐 10 枚通关印章 · 考点都在剧情里</p>
+</header>
+<div class="wrap" id="top">
+<div class="toc-h">📑 剧集目录（点击直接跳转）</div><div class="toc"><a href="#ep1"><b>第1集</b>元谋人·北京人·山顶洞人</a><a href="#ep2"><b>第2集</b>河姆渡 vs 半坡</a><a href="#ep3"><b>第3集</b>夏商周·分封制</a><a href="#ep4"><b>第4集</b>商鞅变法·百家争鸣</a><a href="#ep5"><b>第5集</b>秦统一与速亡</a><a href="#ep6"><b>第6集</b>汉武帝大一统</a><a href="#ep7"><b>第7集</b>张骞与丝绸之路</a><a href="#ep8"><b>第8集</b>东汉·三国鼎立</a><a href="#ep9"><b>第9集</b>江南地区开发</a><a href="#ep10"><b>第10集</b>孝文帝改革</a></div>
+<div class="hud" id="hud">🎯 得分 0｜印章 0/10</div>
+
+<div class="ep" id="ep1"><h2>第 1 集｜你在 170 万年前的云南醒来</h2><div class="stamp" data-ep="1">第1集<br>未通关</div>
+<div class="story">眼前是茂密的丛林，你赤手空拳，肚子咕咕叫——欢迎来到旧石器时代。<br>不远处，几个毛发浓重、还保留着猿的特征的"人"围在一堆<b>火</b>旁烤肉。<b>北京人</b>！他们约 70–20 万年前就生活在北京周口店，会打制石器、<b>使用天然火</b>。而距离你不远的元谋人，早在约 <b>170 万年前</b>就活动在云南——<b>我国境内目前已确认最早的古人类</b>。后来的山顶洞人更厉害：<b>人工取火、磨光钻孔</b>，还会打扮自己。<br>想活下去？先去借个火。</div>
+<div class="note"><b>📌 穿越者笔记：</b>元谋人（最早）→ 北京人（用火、打制）→ 山顶洞人（人工取火、磨制）。判断"人与动物的根本区别"＝会不会制造和使用工具。</div>
+<div class="cold"><b>❄️ 冷知识：</b>北京人遗址的灰烬层最厚处达 6 米——他们把火长期保存在山洞里，相当于家里常年不断烧的灶。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>你现在吃的烧烤、住的暖气房，祖先 70 万年前就靠"火"点了技能树——火，是人类第一次驯服的自然力。</div>
+<div class="qq"><b>剧情选择：</b>你想证明自己比北京人先进，应该展示哪项技能？
+<span class="opt">A. 打制石器</span><span class="opt" data-ok="1">B. 人工取火</span><span class="opt">C. 保留猿的特征</span>
+<div class="why-box">✦ 人工取火是山顶洞人的技能；北京人会使用天然火但不会人工取火。打制石器北京人也会。</div></div>
+</div>
+
+<div class="ep" id="ep2"><h2>第 2 集｜7000 年前的"选房难题"</h2><div class="stamp" data-ep="2">第2集<br>未通关</div>
+<div class="story">你穿越到河姆渡，村支书要给你分房。A 户型：<b>干栏式建筑</b>——木头架空、上层住人下层养猪，通风防潮。B 户型：半地穴式——一半在地下，防寒保暖。<br>选 A 还是 B？<b>要看你在哪！</b>河姆渡在长江流域，湿热多虫，必须干栏式；半坡人在黄河流域，冬天冷，挖个半地穴式才暖和。他们种的也不一样：南方种<b>水稻</b>，北方种<b>粟</b>——<b>南稻北粟</b>的格局就此定型。</div>
+<div class="note"><b>📌 穿越者笔记：</b>河姆渡＝长江＝水稻＝干栏式＝黑陶；半坡＝黄河＝粟＝半地穴式＝彩陶。建筑差异原因必答"气候/自然环境不同"。</div>
+<div class="cold"><b>❄️ 冷知识：</b>半坡人的彩陶上画着人面鱼纹——可能是他们的"表情包"。考古学家至今没完全破译。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>为什么东北房子墙厚窗小、云南吊脚楼悬空？和 7000 年前一模一样——<b>气候决定房子</b>，从来没变过。</div>
+<div class="qq"><b>剧情选择：</b>你在黄河流域过冬，选哪种房子？为什么？
+<span class="opt">A. 干栏式——通风好</span><span class="opt" data-ok="1">B. 半地穴式——防寒保暖</span><span class="opt">C. 竹楼——凉快</span>
+<div class="why-box">✦ 北方寒冷干燥，半地穴式一半入土、防风保暖；干栏式适合南方湿热环境。</div></div>
+</div>
+<div class="ep" id="ep3"><h2>第 3 集｜禅让疑云：大禹的儿子"不厚道"</h2><div class="stamp" data-ep="3">第3集<br>未通关</div>
+<div class="story">部落联盟大会上，老首领大禹本应像尧舜那样把位置让给贤人（<b>禅让制</b>）。结果他儿子<b>启</b>直接继位——"我爸打下的江山，凭什么让给别人？"从此<b>世袭制代替禅让制</b>，"公天下"变"家天下"，约前 2070 年<b>夏朝</b>建立，这是<b>我国历史上第一个王朝</b>。之后商汤灭夏、盘庚迁殷；武王伐纣（<b>牧野之战</b>）建西周。周天子把土地分封给宗亲功臣——<b>分封制</b>上线。</div>
+<div class="note"><b>📌 穿越者笔记：</b>分封制：对象＝宗亲功臣；作用＝保证周王朝对地方的控制、稳定政局、扩大统治范围。答题三件套：目的（巩固疆土）—对象—作用。</div>
+<div class="cold"><b>❄️ 冷知识：</b>山东简称"鲁"、山西简称"晋"、河南简称"豫"——全是西周封国的名字。你今天的车牌，是 3000 年前的分封制遗产。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>分封制像不像"加盟连锁"？总部（周天子）授权加盟商（诸侯）开店，收"品牌费"（贡物），但加盟商做大后就不听总部了——春秋争霸就是这么来的。</div>
+<div class="qq"><b>剧情选择：</b>周天子把土地分给亲戚和功臣，希望他们做什么？
+<span class="opt" data-ok="1">A. 镇守疆土、进献贡物、服从调兵</span><span class="opt">B. 自由建国、自立为王</span><span class="opt">C. 只需每年拜年</span>
+<div class="why-box">✦ 诸侯义务：镇守疆土、进献贡物、服从周天子调兵——义务对上了权利（获得土地和人民）。</div></div>
+</div>
+
+<div class="ep" id="ep4"><h2>第 4 集｜战国求职记：孔子碰壁与商鞅的 K</h2><div class="stamp" data-ep="4">第4集<br>未通关</div>
+<div class="story">你揣着简历去战国找工作。先碰见<b>孔子</b>——他带着学生周游列国 14 年想推广"仁政"，没人理，只好回家开补习班（<b>有教无类</b>，学生三千）。隔壁<b>商鞅</b>却接到了秦国 offer：政治上确立<b>县制</b>、废除贵族世袭特权；经济上废井田、<b>允许土地自由买卖</b>、奖励耕织；军事上<b>奖励军功</b>——打仗砍敌人脑袋能换爵位，相当于按 KPI 发股权。效果：<b>秦国一跃成为最强诸侯国，为统一六国奠定基础</b>。同时诸子百家开坛吵架，史称<b>百家争鸣</b>。</div>
+<div class="note"><b>📌 穿越者笔记：</b>百家对位：儒（仁、有教无类）／道（无为、对立转化）／墨（兼爱非攻）／法（以法治国、中央集权——最受帝王欢迎）。</div>
+<div class="cold"><b>❄️ 冷知识：</b>商鞅变法前先搞了场行为艺术——城门立木：谁能把木头从南门搬到北门，赏五十金。有人搬了，真给了。这叫"建立信任"，比发 100 份红头文件管用。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>"奖励军功，按功劳授爵"像不像现代企业的<b>绩效考核</b>？军功爵＝古代版"多劳多得、能者上"。而法家的"以法治国"，被秦始皇用到极致——下一集见。</div>
+<div class="qq"><b>剧情选择：</b>商鞅变法哪条直接让秦国军队变成"虎狼之师"？
+<span class="opt">A. 确立县制</span><span class="opt">B. 允许土地买卖</span><span class="opt" data-ok="1">C. 奖励军功</span>
+<div class="why-box">✦ 奖励军功：按军功授爵赐田——士兵打仗是为了给自己挣前程，战斗力直接拉满。</div></div>
+</div>
+
+<div class="ep" id="ep5"><h2>第 5 集｜大秦公司：三年上市，十五年破产</h2><div class="stamp" data-ep="5">第5集<br>未通关</div>
+<div class="story">前 221 年，嬴政把六个竞争对手全部收购，<b>我国历史上第一个统一的多民族的封建国家</b>挂牌成立。标准化运营四板斧：<b>皇帝制＋郡县制</b>（郡县长官朝廷任免——开创此后历代王朝地方行政的基本模式）、<b>统一文字（小篆）</b>、<b>统一货币（圆形方孔半两钱）、统一度量衡</b>、统一车轨修驰道＋长城灵渠。可惜老板太拼：<b>暴政</b>套餐（徭役、赋税、刑罚）逼出<b>陈胜吴广起义</b>（我国历史上第一次大规模农民起义），巨鹿一败，公司破产清算。</div>
+<div class="note"><b>📌 穿越者笔记：</b>秦统一措施记四块：政治（皇帝制郡县制）、文化（文字）、经济（货币度量衡）、交通军事（车轨驰道长城灵渠）。亡因一句话：暴政。</div>
+<div class="cold"><b>❄️ 冷知识：</b>秦始皇每天批阅的竹简文书重约 120 斤（约合 30 公斤），批不完不准休息——千古一帝，也是千古"加班帝"。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>统一度量衡＝今天的"国家标准"：没有它，你网购的"均码"可能是外星人尺寸；书同文＝推广普通话和简化字——不然广东菜单和北京人之间隔着一门外语。</div>
+<div class="qq"><b>剧情选择：</b>秦朝地方长官由谁任命？这说明了什么？
+<span class="opt">A. 世袭继承——贵族自治</span><span class="opt" data-ok="1">B. 朝廷直接任免——皇帝牢牢控制地方</span><span class="opt">C. 百姓选举——民主萌芽</span>
+<div class="why-box">✦ 郡县制：郡守县令由朝廷任免，不能世袭——中央集权的标志，也是郡县制与分封制最大的区别。</div></div>
+</div>
+<div class="ep" id="ep6"><h2>第 6 集｜史上最牛"接盘侠"：汉武帝</h2><div class="stamp" data-ep="6">第6集<br>未通关</div>
+<div class="story">刘邦从前 202 年建汉，文帝景帝两代"轻徭薄赋、省吃俭用"攒下雄厚家底——<b>文景之治</b>。到了汉武帝刘彻，他四箭齐发：政治上推<b>推恩令</b>——诸侯王必须把封地再分给儿子们，越分越小，"不削国而国自削"；思想上<b>罢黜百家、尊崇儒术</b>＋办<b>太学</b>（古代国立大学），儒学从此两千年居于正统；经济上把<b>铸币权收归中央（五铢钱）、盐铁官营专卖、平抑物价</b>；军事上<b>卫青霍去病北击匈奴</b>，漠北战役后匈奴再无力对抗。前 60 年设<b>西域都护</b>，新疆地区正式归属中央。</div>
+<div class="note"><b>📌 穿越者笔记：</b>汉武帝四板斧＋各自作用：推恩令（削藩）／尊儒（思想统一）／盐铁（钱袋子）／击匈奴（安全）。组合效果：西汉进入鼎盛。</div>
+<div class="cold"><b>❄️ 冷知识：</b>推恩令是主父偃出的主意——让诸侯王"主动"把蛋糕切成 20 块分给子弟，每块都变小。阳谋的最高境界：对方明知是计，还得谢恩。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>盐铁专卖＝古代的"国企央企"：把最赚钱的买卖收归国家；太学＝国立大学，毕业包分配做官——汉武帝就懂"教育＋就业"是稳定器。</div>
+<div class="qq"><b>剧情选择：</b>某诸侯王有 5 个儿子，推恩令后他的封地会怎么变？
+<span class="opt">A. 全给长子，不变</span><span class="opt">B. 收归皇帝</span><span class="opt" data-ok="1">C. 分给五个儿子，越分越小</span>
+<div class="why-box">✦ 推恩令：嫡长子继承王位，其余子弟分封为侯——侯国越来越多、越来越小，无力对抗中央。</div></div>
+</div>
+
+<div class="ep" id="ep7"><h2>第 7 集｜一个使团的十三年（张骞凿空）</h2><div class="stamp" data-ep="7">第7集<br>未通关</div>
+<div class="story">前 138 年，张骞带着 100 多人的使团出使西域，想找大月氏"联合抗匈"。刚出河西走廊就被匈奴扣了——<b>一扣十三年</b>，娶妻生子，始终不忘使命，逃出来继续走。他没能说服大月氏，却让中原第一次看清了西域的地图。多年后他二次出使，商队跟上了：<b>长安→河西走廊→西域→中亚西亚→欧洲</b>，丝绸、漆器、凿井技术向西，良种马、葡萄、核桃、胡萝卜向东。这条<b>丝绸之路</b>，成了古代东西方往来的大动脉。</div>
+<div class="note"><b>📌 穿越者笔记：</b>张骞出使的意义＝促进汉朝与西域相互了解往来，为丝绸之路开通奠定基础。丝路意义＝促进中国同其他国家和地区的贸易与文化交流。</div>
+<div class="cold"><b>❄️ 冷知识：</b>你吃的葡萄、核桃、石榴、黄瓜（胡瓜）、胡萝卜，全是"进口货"，产地一路从中亚沿丝路进来——没有张骞，火锅配菜少一半。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>丝绸之路＝古代的"一带一路"：中欧班列走的路线，和张骞的驼队惊人重合。2000 年过去，路还是那条路，交通工具从骆驼换成了火车。</div>
+<div class="qq"><b>剧情选择：</b>汉朝的丝绸、凿井技术传到西域，西域的良种马、葡萄传入中原——这说明丝绸之路是？
+<span class="opt" data-ok="1">A. 双向交流的桥梁</span><span class="opt">B. 单向西传</span><span class="opt">C. 纯军事通道</span>
+<div class="why-box">✦ 双向流动：技术、物种、文化互通——促进贸易与文化交流。</div></div>
+</div>
+
+<div class="ep" id="ep8"><h2>第 8 集｜东汉退场与三国剧本杀</h2><div class="stamp" data-ep="8">第8集<br>未通关</div>
+<div class="story">刘秀重建汉室（东汉），一度光武中兴。但皇帝越来越小，外戚宦官轮流掌权，朝政烂透——184 年<b>黄巾起义</b>（张角，有组织有准备）一声雷响，东汉只剩一口气。天下进入<b>三国剧本杀</b>：200 年<b>官渡之战</b>，曹操以少胜多灭袁绍，统一北方；208 年<b>赤壁之战</b>，孙刘联军借东风火烧曹营——<b>为三国鼎立奠定基础</b>。220 年曹丕建魏，221 年刘备建蜀，229 年孙权建吴，三国正式开局。</div>
+<div class="note"><b>📌 穿越者笔记：</b>两场以少胜多：官渡→曹操统一北方；赤壁→奠定三国鼎立。三国建立顺序：魏（220）→蜀（221）→吴（229）。</div>
+<div class="cold"><b>❄️ 冷知识：</b>曹操至死没称帝——他儿子曹丕才当皇帝。所以严格说曹操是<b>东汉末年</b>的人物，不是"三国人物"，考试专挖这个坑。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>"借东风"其实是看天气预报：长江冬季偶发东南风，周瑜抓住了窗口期——时机，从来都是战略的一部分。</div>
+<div class="qq"><b>剧情选择：</b>"话说天下大势，分久必合，合久必分"——三国鼎立局面形成的奠基之战是？
+<span class="opt">A. 官渡之战</span><span class="opt" data-ok="1">B. 赤壁之战</span><span class="opt">C. 巨鹿之战</span>
+<div class="why-box">✦ 赤壁之战（208年）孙刘联军胜曹操→为三国鼎立局面形成奠定基础；官渡之战为曹操统一北方奠基。</div></div>
+</div>
+<div class="ep" id="ep9"><h2>第 9 集｜南下！南下！（江南开发）</h2><div class="stamp" data-ep="9">第9集<br>未通关</div>
+<div class="story">280 年西晋刚统一，皇族就打响了内战——<b>八王之乱</b>，洛阳的贵族们纷纷跑路：去南方！这就是古代第一次大规模人口南迁。北方人带去的不只是行李，还有<b>劳动力和先进生产技术</b>。江南本来"地广人稀、刀耕火种"，几十年后变成"一岁或稔，则数郡忘饥"。383 年北方前秦 80 万大军压境，东晋 8 万北府兵在<b>淝水</b>以少胜多——"风声鹤唳、草木皆兵"，前秦直接散架。江南开发的成功密码：<b>北人南迁（最主要）＋自然条件优越＋社会相对安定</b>，它给中国经济埋下了千年伏笔——<b>经济重心逐渐南移</b>。</div>
+<div class="note"><b>📌 穿越者笔记：</b>江南开发原因三条＋影响一句（为经济重心逐渐南移奠定基础）。淝水之战：东晋胜前秦，以少胜多。</div>
+<div class="cold"><b>❄️ 冷知识：</b>"草木皆兵"的苻坚，战前吹嘘"投鞭于江，足断其流"——把马鞭扔进长江就能截断水流。结果一败，百万大军做鸟兽散。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>1700 年前北方人往南跑，今天春节南方人往北跑（旅游过年）、毕业生往南方跑——<b>人口跟着机会走</b>，规律没变过。</div>
+<div class="qq"><b>剧情选择：</b>江南从"火耕水耨"变成鱼米之乡，最关键的因素是？
+<span class="opt">A. 江南气候一直好</span><span class="opt" data-ok="1">B. 北人南迁带来劳动力和先进技术</span><span class="opt">C. 南方皇帝更会种田</span>
+<div class="why-box">✦ 最主要原因：北方人口南迁（八王之乱后），带来劳动力＋先进生产工具和技术；气候是客观条件不是"变化"的主因。</div></div>
+</div>
+
+<div class="ep" id="ep10"><h2>第 10 集｜孝文帝的"全面汉化"改造计划</h2><div class="stamp" data-ep="10">第10集<br>未通关</div>
+<div class="story">439 年北魏统一北方，但鲜卑贵族们说着外语、穿着胡服，统治占人口九成的汉人很吃力。年轻皇帝拓跋宏（<b>孝文帝</b>）做了个惊人决定：把首都从平城搬到<b>洛阳</b>，然后全面改造——<b>说汉语、穿汉服、改汉姓（拓跋→元）、与汉人联姻</b>。保守派哭晕在祖坟前，但效果拔群：<b>促进了民族交融，增强了北魏实力</b>，为后来隋唐盛世扫清了民族隔阂。同期，科技文化也星光璀璨：祖冲之把圆周率算到小数点后第七位（领先世界近千年）；贾思勰写《齐民要术》（我国现存最早的完整农书）；王羲之《兰亭集序》号称"天下第一行书"。</div>
+<div class="note"><b>📌 穿越者笔记：</b>孝文帝改革＝迁都洛阳＋汉化四措施（语、服、姓、婚）；意义：促进民族交融＋增强实力。魏晋文化对位：祖冲之—圆周率／贾思勰—齐民要术／郦道元—水经注／王羲之—书圣。</div>
+<div class="cold"><b>❄️ 冷知识：</b>孝文帝改革有个隐藏动机：洛阳远离保守贵族的老巢平城——"迁都"从来都不是搬家，是洗牌。</div>
+<div class="life"><b>🏠 这居然和今天有关：</b>推广普通话、各民族通婚互学——孝文帝 1500 年前就在做"促进民族交融"这件事了。</div>
+<div class="qq"><b>剧情选择：</b>北魏孝文帝"说汉语、穿汉服、改汉姓"，根本目的是？
+<span class="opt">A. 赶时髦</span><span class="opt">B. 向汉人示弱</span><span class="opt" data-ok="1">C. 接受先进文化，巩固对中原的统治</span>
+<div class="why-box">✦ 改革的根本目的：学习和接受汉族先进文化，加强对中原地区的统治；客观效果是促进民族交融。</div></div>
+</div>
+
+<div class="ep"><h2>🏆 终章｜通关结算</h2>
+<div class="story">十集走完，你从 170 万年前的火堆旁，走到了孝文帝的洛阳城。<br><b>这一路你攒下的不只是印章，是一整套看历史的方法：</b>生产力（铁器牛耕）推动变革；得民心者得天下（秦亡汉兴）；交流带来繁荣（丝路、江南、交融）；改革要顺势而为（商鞅、孝文帝）。<br>这些道理，放到今天的工作和生活里，条条通用。</div>
+</div>
+<script>
+document.querySelectorAll('.toc a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    t&&t.scrollIntoView({behavior:'instant',block:'start'});
+    history.replaceState(null,'',a.getAttribute('href'));
+  });
+});
+document.querySelectorAll('.ep').forEach(ep=>{
+  const b=document.createElement('div');
+  b.innerHTML='<a href="#top" class="backtop" style="display:inline-block;margin-top:10px;font-size:12px;color:#a6341f;text-decoration:none;border:1px solid #c9b48a;border-radius:12px;padding:2px 12px;background:#fffdf6">↑ 返回目录</a>';
+  b.firstChild.onclick=e=>{e.preventDefault();document.querySelector('.toc').scrollIntoView({behavior:'instant'});};
+  const wb=ep.querySelector(".why-box");wb?wb.parentNode.insertBefore(b,wb):ep.appendChild(b);
+});
+</script>
+<script>
+let score=0,stamps=new Set();
+document.querySelectorAll(".qq").forEach(qq=>{
+  qq.querySelectorAll(".opt").forEach(op=>op.onclick=()=>{
+    if(qq._d)return;qq._d=true;
+    const ep=qq.closest(".ep");
+    if(op.dataset.ok){op.classList.add("right");score+=10;
+      const st=ep.querySelector(".stamp");
+      if(!st.classList.contains("got")){st.classList.add("got");st.innerHTML="已通关<br>✔";stamps.add(ep.querySelector("h2").textContent.slice(0,4));}}
+    else{op.classList.add("wrong");const r=qq.querySelector("[data-ok]");r&&r.classList.add("right");}
+    qq.querySelector(".why-box").style.display="block";
+    document.getElementById("hud").textContent=`🎯 得分 ${score}｜印章 ${stamps.size}/10`;
+    if(stamps.size===10)document.getElementById("hud").textContent=`🎉 十集全通！得分 ${score}｜你就是行走的历史百科！`;
+  });
+});
+</script>
+</body></html>

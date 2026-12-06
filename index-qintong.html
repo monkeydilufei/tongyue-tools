@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>沁彤的学习工具</title>
+<style>
+  :root{ --bg:#f2f4f7; --card:#ffffff; --primary:#2b6cb0; --text:#1c1e21; --sub:#6b7280; --radius:16px; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--text);}
+  .header{background:linear-gradient(160deg,#2b6cb0,#1a4e8a);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 28px;border-radius:0 0 28px 28px;}
+  .header h1{font-size:26px;font-weight:700;}
+  .header p{font-size:14px;opacity:.85;margin-top:6px;}
+  .search{margin:14px 20px 0;padding:11px 14px;background:var(--card);border-radius:12px;display:flex;align-items:center;gap:8px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .search input{border:none;outline:none;font-size:15px;width:100%;background:transparent;}
+
+  /* ===== 科目折叠行 ===== */
+  .acc{margin:16px 16px 0;background:var(--card);border-radius:var(--radius);box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden;}
+  .acc-head{display:flex;align-items:center;gap:12px;padding:16px 16px;cursor:pointer;user-select:none;}
+  .acc-head .s-icon{font-size:26px;}
+  .acc-head .s-name{font-size:17px;font-weight:700;flex:1;}
+  .acc-head .s-count{font-size:12px;color:var(--sub);background:var(--bg);border-radius:999px;padding:3px 10px;}
+  .acc-head .chev{width:22px;height:22px;transition:transform .25s;color:#9ca3af;flex-shrink:0;}
+  .acc.open .chev{transform:rotate(180deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .28s ease;}
+  .acc.open .acc-body{max-height:2000px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:4px 14px 16px;}
+  .card{background:var(--bg);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:transform .12s;}
+  .card:active{transform:scale(.95);}
+  .card .icon{font-size:32px;line-height:1.2;}
+  .card .name{font-size:14px;font-weight:600;margin-top:6px;word-break:break-all;}
+  .card .desc{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.4;}
+  /* ===== 科目内文件夹卡片 ===== */
+  .card.folder{border:1.5px dashed #cbd5e1;background:#f8fafc;}
+  .card.folder .name::after{content:" ▾";color:#9ca3af;font-size:12px;}
+  .card.folder.open .name::after{content:" ▴";}
+  .fold-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 14px;}
+  .fold-panel.open{max-height:1400px;padding:2px 14px 14px;}
+  .fold-panel .sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+  .empty{display:none;text-align:center;color:var(--sub);padding:40px 0;font-size:14px;}
+  .foot{height:30px;}
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1 id="appTitle">沁彤的学习工具</h1>
+    <p id="appSub">点科目展开 · 点内容进入</p>
+  </div>
+  <div class="search"><span>🔍</span><input id="q" placeholder="搜索内容…" oninput="render()"></div>
+  <div id="root"></div>
+  <div class="empty" id="empty">没有匹配的内容</div>
+  <div class="foot"></div>
+
+<script>
+/* ============================================================
+   ★ 只需改这里 ★
+   每个科目一个分组：subject 分组名，icon 分组图标，
+   items 里每行一个页面：name 显示名，icon 图标，file 对应HTML文件名，desc 说明
+   ============================================================ */
+const GROUPS = [
+  { subject:"全科知识库", icon:"🗺️", items:[
+    { name:"初中知识体系库", icon:"🧭", url:"https://va3vgq53fdyt6.ok.kimi.link", desc:"九科全册·动态图解+真题+自测闯关" },
+  ]},
+  { subject:"数学", icon:"📐", items:[
+    { name:"七年级数学总页", icon:"🧮", file:"grade7_math_full.html", desc:"七上数学 · 全册内容" },
+  ]},
+  { subject:"英语", icon:"🔤", items:[
+    { name:"单元听力训练", icon:"🎧", items:[
+      { name:"单元听力原文",  icon:"🎧", file:"list.html",              desc:"各单元听力 · 音频" },
+    ]},
+    { name:"中考英语每日学习", icon:"🎯", file:"中考英语每日学习.html", desc:"991词+默写+语法+真题" },
+    { name:"日常口语训练营", icon:"🗣️", url:"daily-speaking-tvshow.html", desc:"美剧+哈利波特+迪士尼80句·出国生活用语·全页单词点读" },
+  ]},
+  { subject:"语文", icon:"📜", items:[
+  ]},
+  { subject:"地理", icon:"🌍", items:[
+    { name:"七上地理考点手册", icon:"🗺️", url:"七年级上册地理·知识点与考点手册.html", desc:"知识点与考点（已更新11种气候类型表）" },
+    { name:"11种气候类型", icon:"🌦️", url:"11种气候类型v2.html", desc:"27张实景照片·左右翻页" },
+  ]},
+  { subject:"历史", icon:"🏛️", items:[
+    { name:"历史·穿越故事课", icon:"📖", url:"七上历史·穿越故事课v2.html", desc:"10集剧情冒险·集章通关" },
+  ]},
+  { subject:"生物", icon:"🧬", items:[
+  ]},
+  { subject:"体育", icon:"🏃", items:[
+  ]},
+  { subject:"扩展知识", icon:"🎒", items:[
+    { name:"时空穿越",    icon:"🚀", url:"时空穿越网页版.html", desc:"时空穿越互动网页" },
+  ]},
+  // ↓ 加科目照抄一组；加页面在对应 items 里加一行 ↓
+];
+const BASE = "./";   // HTML文件所在子目录；若index和HTML同目录则改为 "./"
+const TITLE = "沁彤的学习工具";
+const SUBTITLE = "点科目展开 · 点内容进入";
+/* ===================== 改到这里为止 ===================== */
+
+document.getElementById("appTitle").textContent = TITLE;
+document.getElementById("appSub").textContent = SUBTITLE;
+document.title = TITLE;
+
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+let openIdx = 0;   // 默认展开第一科
+
+function makeCard(a){
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = `<div class="icon">${a.icon}</div><div class="name">${a.name}</div><div class="desc">${a.desc||""}</div>`;
+  c.onclick = ()=> location.href = encodeURI(a.url ? a.url : BASE + a.file);
+  return c;
+}
+function matchItem(a, q){
+  if(!q) return true;
+  if(a.name.toLowerCase().includes(q) || (a.desc||"").toLowerCase().includes(q)) return true;
+  if(a.items) return a.items.some(b => b.name.toLowerCase().includes(q) || (b.desc||"").toLowerCase().includes(q));
+  return false;
+}
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const root = document.getElementById("root");
+  root.innerHTML = "";
+  let any = false;
+  GROUPS.forEach((g, gi)=>{
+    const items = g.items.filter(a => matchItem(a, q) || g.subject.toLowerCase().includes(q));
+    if(!items.length) return;
+    any = true;
+    const acc = document.createElement("div");
+    acc.className = "acc";
+    // 搜索时自动展开所有命中组
+    if(q) acc.classList.add("open");
+    else if(gi === openIdx) acc.classList.add("open");
+
+    const head = document.createElement("div");
+    head.className = "acc-head";
+    head.innerHTML = `<span class="s-icon">${g.icon||"📚"}</span><span class="s-name">${g.subject}</span><span class="s-count">${g.items.length ? g.items.length + "项" : "待补充"}</span>${CHEV}`;
+    head.onclick = ()=>{
+      if(q){ acc.classList.toggle("open"); return; }
+      const wasOpen = acc.classList.contains("open");
+      document.querySelectorAll(".acc").forEach(x=>x.classList.remove("open"));
+      if(!wasOpen){ acc.classList.add("open"); openIdx = gi; }
+      else openIdx = -1;
+    };
+    acc.appendChild(head);
+
+    const body = document.createElement("div");
+    body.className = "acc-body";
+    if(!g.items.length){
+      const tip = document.createElement("div");
+      tip.style.cssText = "padding:14px 16px 18px;color:#9ca3af;font-size:13px;";
+      tip.textContent = "内容待补充";
+      body.appendChild(tip);
+      acc.appendChild(body);
+      root.appendChild(acc);
+      return;
+    }
+    let grid = null;
+    const panels = [];
+    const flush = ()=>{ if(grid && grid.children.length){ body.appendChild(grid); grid = null; } };
+    items.forEach(a=>{
+      if(a.items){
+        // 文件夹卡片：与平级页面并排，点击在下方展开子页面
+        const kids = a.items.filter(b => !q || b.name.toLowerCase().includes(q) || (b.desc||"").toLowerCase().includes(q));
+        if(!kids.length) return;
+        if(!grid){ grid = document.createElement("div"); grid.className = "grid"; }
+        const fc = document.createElement("div");
+        fc.className = "card folder";
+        fc.innerHTML = `<div class="icon">${a.icon||"📂"}</div><div class="name">${a.name}</div><div class="desc">${a.items.length}个页面 · 点击展开</div>`;
+        const panel = document.createElement("div");
+        panel.className = "fold-panel";
+        const sgrid = document.createElement("div");
+        sgrid.className = "sub-grid";
+        kids.forEach(b => sgrid.appendChild(makeCard(b)));
+        panel.appendChild(sgrid);
+        fc.onclick = ()=>{ panel.classList.toggle("open"); fc.classList.toggle("open"); };
+        if(q){ panel.classList.add("open"); fc.classList.add("open"); }
+        grid.appendChild(fc);
+        panels.push(panel);
+      }else{
+        if(!grid){ grid = document.createElement("div"); grid.className = "grid"; }
+        grid.appendChild(makeCard(a));
+      }
+    });
+    flush();
+    panels.forEach(p => body.appendChild(p));
+    acc.appendChild(body);
+    root.appendChild(acc);
+  });
+  document.getElementById("empty").style.display = any ? "none" : "block";
+}
+render();
+</script>
+</body>
+</html>

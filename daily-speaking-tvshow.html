@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沁彤日常口语训练营 · 跟着美剧说地道英语（出国生活版）</title>
+<style>
+:root{--bg:#fafaf9;--card:#fff;--text:#1c1917;--text2:#57534e;--text3:#a8a29e;--border:#e7e5e4;--accent:#0d9488;--accent2:#f59e0b;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.08);--font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;padding:16px;max-width:1080px;margin:0 auto}
+.header{text-align:center;margin-bottom:16px;padding:16px;background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+.header h1{font-size:22px;font-weight:700;margin-bottom:4px}
+.header p{font-size:13px;opacity:.92}
+.header .badge{display:inline-block;margin-top:8px;padding:4px 12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;font-weight:600;border-radius:20px}
+.notice{margin-bottom:16px;padding:10px 14px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px;border-radius:var(--radius-sm)}
+.sec-title{margin:22px 0 10px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec-title .tag{font-size:11px;font-weight:600;color:#fff;background:var(--accent);padding:2px 8px;border-radius:10px}
+.sec-sub{font-size:13px;color:var(--text2);margin-bottom:12px}
+.scenario-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sc-tab{padding:7px 14px;border:1.5px solid var(--border);background:var(--card);border-radius:20px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--text2);transition:all .2s;user-select:none}
+.sc-tab:hover{border-color:var(--accent);color:var(--accent)}
+.sc-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dim-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dim-btn{padding:7px 14px;border:1.5px solid var(--border);background:var(--card);border-radius:22px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);transition:all .2s;user-select:none}
+.dim-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+.dim-btn.active{background:var(--accent2);color:#fff;border-color:var(--accent2);box-shadow:0 2px 8px rgba(245,158,11,.3)}
+.screens{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+.phone-single .bubble{margin-left:0;max-width:100%}
+.phone{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;border:2px solid var(--border)}
+.phone-bar{padding:10px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.phone-left .phone-bar{background:#fef2f2;color:#991b1b}
+.phone-right .phone-bar{background:#f0fdfa;color:#115e59}
+.phone-body{padding:18px 14px;min-height:150px;background:linear-gradient(180deg,#fafaf9,#f5f5f4)}
+.bubble{max-width:92%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.7;margin-bottom:10px}
+.bubble:last-child{margin-bottom:0}
+.phone-left .bubble{background:#fee2e2;border-bottom-left-radius:4px}
+.phone-right .bubble{background:#ccfbf1;border-bottom-right-radius:4px;margin-left:auto}
+.bubble span{transition:all .25s}
+.bubble span.hl-vocab{background:#fde68a;box-shadow:0 0 0 2px #f59e0b;border-radius:4px;font-weight:600;padding:0 2px}
+.bubble span.hl-tone{background:#fecaca;box-shadow:0 0 0 2px #ef4444;border-radius:4px;font-weight:600;padding:0 2px}
+.bubble span.hl-structure{background:#bfdbfe;box-shadow:0 0 0 2px #3b82f6;border-radius:4px;font-weight:600;padding:0 2px}
+.bubble span.hl-contract{background:#d8b4fe;box-shadow:0 0 0 2px #a855f7;border-radius:4px;font-weight:600;padding:0 2px}
+.bubble span.hl-culture{background:#bbf7d0;box-shadow:0 0 0 2px #22c55e;border-radius:4px;font-weight:600;padding:0 2px}
+.dim-legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--text2)}
+.dim-legend span{display:inline-flex;align-items:center;gap:4px}
+.dim-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.compare-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:2px solid var(--accent2)}
+.compare-header{padding:12px 16px;background:#fffbeb;font-weight:600;font-size:15px;color:#92400e}
+.compare-body{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.compare-body{grid-template-columns:1fr}}
+.compare-col{padding:14px;border-radius:var(--radius-sm);background:var(--bg)}
+.compare-col h4{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.compare-col.left h4{color:#991b1b}
+.compare-col.right h4{color:#115e59}
+.compare-col ul{list-style:none;font-size:13px;color:var(--text2)}
+.compare-col ul li{padding:5px 0;border-bottom:1px dashed var(--border);display:flex;align-items:flex-start;gap:6px}
+.compare-col ul li:last-child{border-bottom:none}
+.compare-col ul li .dot{width:6px;height:6px;border-radius:50%;margin-top:7px;flex-shrink:0}
+.compare-col.left .dot{background:#ef4444}
+.compare-col.right .dot{background:#14b8a6}
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.quote-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border);display:flex;flex-direction:column}
+.quote-head{padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);background:#f8fafc}
+.show-logo{width:34px;height:34px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.show-info{flex:1;min-width:0}
+.show-name{font-size:14px;font-weight:700}
+.show-meta{font-size:11px;color:var(--text3)}
+.scene-chip{font-size:11px;color:var(--accent);background:#f0fdfa;border:1px solid #99f6e4;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.quote-body{padding:14px;flex:1;display:flex;flex-direction:column}
+.quote-en{font-size:18px;font-weight:700;color:#0f172a;line-height:1.5;margin-bottom:6px}
+.quote-cn{font-size:13px;color:var(--text2);margin-bottom:10px}
+.quote-why{font-size:12.5px;color:var(--text2);background:#fffbeb;border-left:3px solid var(--accent2);padding:8px 10px;border-radius:0 6px 6px 0;margin-bottom:10px}
+.quote-extend{font-size:12.5px;color:var(--text2);background:#f0fdfa;border-left:3px solid var(--accent);padding:8px 10px;border-radius:0 6px 6px 0;margin-bottom:10px}
+.quote-note{font-size:12px;color:#92400e;background:#fffbeb;border:1px dashed #fde68a;padding:6px 10px;border-radius:6px}
+.extend-label{font-weight:700;color:var(--accent);font-size:12px}
+.speak-row{display:flex;gap:6px;margin-bottom:10px}
+.speak-btn{flex:1;padding:7px 10px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-size:13px;cursor:pointer;font-family:var(--font);transition:background .2s}
+.speak-btn:hover{background:#0f766e}
+.speak-btn.slow{background:var(--accent2)}
+.speak-btn.slow:hover{background:#d97706}
+.drill-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;border:1px solid var(--border)}
+.drill-head{padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.drill-head:hover{background:#f8fafc}
+.drill-head .arrow{color:var(--text3);transition:transform .2s;font-size:12px}
+.drill-item.open .drill-head .arrow{transform:rotate(90deg)}
+.drill-title{font-size:14.5px;font-weight:600;flex:1}
+.drill-scene{font-size:12px;color:var(--text3);white-space:nowrap}
+.drill-body{display:none;padding:4px 14px 14px}
+.drill-item.open .drill-body{display:block}
+.line{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)}
+.line:last-child{border-bottom:none}
+.line .who{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;margin-top:2px}
+.line .txt{flex:1}
+.line .en{font-size:15px;color:#0f172a;font-weight:500}
+.line .cn{font-size:12px;color:var(--text3)}
+.line-speak{width:30px;height:30px;border:none;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;flex-shrink:0;font-size:13px;margin-top:2px}
+.line-speak:hover{background:#0f766e}
+.pbank{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.pb-cat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.pb-head{padding:10px 14px;font-weight:700;font-size:14.5px;color:#fff;display:flex;align-items:center;gap:8px}
+.pb-line{display:flex;align-items:flex-start;gap:8px;padding:8px 14px;border-top:1px dashed var(--border)}
+.pb-line .txt{flex:1}
+.pb-en{font-size:14.5px;color:#0f172a;font-weight:500}
+.pb-cn{font-size:12px;color:var(--text3)}
+.pb-speak{width:28px;height:28px;border:none;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;flex-shrink:0;font-size:12px;margin-top:2px}
+.pb-speak:hover{background:#0f766e}
+.guess-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;padding:14px;border:1px solid var(--border)}
+.guess-passage{font-size:14.5px;color:var(--text);line-height:1.8;margin-bottom:10px}
+.guess-passage .blank{color:var(--accent);font-weight:700;border-bottom:2px solid var(--accent);padding:0 4px;cursor:pointer}
+.guess-reveal{display:none;background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text2)}
+.guess-reveal.show{display:block}
+.guess-reveal b{color:#0f766e}
+.clue{display:inline-block;font-size:11px;color:var(--accent2);background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:1px 8px;margin-right:6px}
+.head-btn{flex:none;padding:5px 12px;border:none;border-radius:14px;background:var(--accent2);color:#fff;font-size:12px;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.head-btn:hover{background:#d97706}
+.play-hint{font-size:12px;color:var(--text3);padding:0 14px 8px}
+.idx-bar{margin:-6px 0 16px;padding:10px 14px;background:#f0fdfa;border:1.5px dashed #99f6e4;border-radius:10px;color:#115e59;font-size:13.5px;font-weight:600;cursor:pointer;text-align:center}
+.idx-bar:hover{background:#ccfbf1}
+.topdir{background:#fff;border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;border:1.5px solid var(--border)}
+.td-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 8px;border-bottom:1px solid var(--border);background:#fafaf9}
+.td-tab{padding:6px 13px;border-radius:16px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);color:var(--text2);user-select:none}
+.td-tab:hover{border-color:var(--accent);color:var(--accent)}
+.td-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dir-pane{display:none;padding:10px 14px 14px}
+.dir-pane.active{display:block}
+.dir-pane .idx-group-t{margin:0 0 8px}
+.idx-fab{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--accent);color:#fff;padding:10px 16px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(13,148,136,.35);user-select:none}
+.idx-fab:hover{background:#0f766e}
+.top-fab{position:fixed;left:16px;bottom:16px;z-index:40;background:#fff;color:var(--accent);padding:9px 14px;border-radius:24px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);border:1.5px solid var(--accent);user-select:none}
+.top-fab:hover{background:var(--accent);color:#fff}
+.idx-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none}
+.idx-mask.open{display:block}
+.idx-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,94vw);max-height:82vh;overflow-y:auto;background:#fff;z-index:60;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none}
+.idx-panel.open{display:block}
+.idx-head{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);z-index:2}
+.idx-head h3{font-size:16px}
+.idx-close{width:32px;height:32px;border:none;border-radius:50%;background:var(--border);color:var(--text);font-size:15px;cursor:pointer}
+.idx-close:hover{background:#d6d3d1}
+.idx-body{padding:12px 16px 18px}
+.idx-group{margin-bottom:16px}
+.idx-group-t{font-size:13px;font-weight:700;color:var(--text3);margin-bottom:8px}
+.idx-part{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.idx-part:hover{border-color:var(--accent);background:#f0fdfa}
+.idx-part-name{font-size:14px;font-weight:600}
+.idx-part-desc{font-size:12px;color:var(--text3)}
+.idx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.idx-chip{padding:7px 13px;border-radius:18px;background:var(--bg);border:1.5px solid var(--border);font-size:13px;cursor:pointer;color:var(--text2)}
+.idx-chip:hover{border-color:var(--accent2);color:#b45309;background:#fffbeb}
+@keyframes flashit{0%{box-shadow:0 0 0 6px rgba(245,158,11,.6)}100%{box-shadow:none}}
+.flash{animation:flashit 1.5s ease-out}
+.wd{cursor:pointer;border-bottom:1.5px dotted var(--accent)}
+.wd:hover{background:#ccfbf1;border-radius:3px}
+.wd-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:none}
+.wd-mask.open{display:block}
+.wd-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,90vw);background:#fff;z-index:80;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;padding-bottom:4px}
+.wd-panel.open{display:block}
+.wd-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 4px}
+.wd-word{font-size:22px;font-weight:800;color:#0f172a}
+.wd-ipa{padding:2px 16px;font-size:17px;color:var(--accent);font-weight:600}
+.wd-mean{padding:8px 16px 12px;font-size:14px;color:var(--text2);line-height:1.7}
+.footer{text-align:center;margin-top:24px;font-size:12px;color:var(--text3)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>日常口语训练营 · 跟着美剧说地道英语</h1>
+  <p>出国生活版 · 覆盖吃住行购医急六大场景 · 地道表达 · 贴近现代生活</p>
+  <div class="badge">每天 15 分钟 · 敢开口 · 在国外能生活</div>
+</div>
+
+<div class="notice">📌 训练路线：① 场景地道表达（10 个生活场景 × 5 维度讲解）→ ② 经典台词精讲（美剧 25 + 哈利波特 25 + 迪士尼 30）→ ③ 整段对话实战（12 段，含机场/海关/酒店/医院）→ ④ 姐妹互动对练（12 段两人对话，适合两个孩子一起学）→ ⑤ 出国生活用语速查（40+ 句，随点随读）→ ⑥ 猜词训练。所有 🔊 按钮用设备自带语音朗读，无需联网。</div>
+
+<div class="topdir">
+  <div class="td-tabs">
+    <div class="td-tab active" onclick="showDir('dir1',this)">📍 Part 1 场景</div>
+    <div class="td-tab" onclick="showDir('dir2',this)">📺 Part 2 美剧</div>
+    <div class="td-tab" onclick="showDir('dir3',this)">⚡ Part 3 哈利波特</div>
+    <div class="td-tab" onclick="showDir('dir4',this)">🎬 Part 4 迪士尼</div>
+  </div>
+  <div class="dir-pane active" id="dir1"><div class="idx-chips" id="dir1Chips"></div></div>
+  <div class="dir-pane" id="dir2"><div class="idx-chips" id="dir2Chips"></div></div>
+  <div class="dir-pane" id="dir3"><div class="idx-chips" id="dir3Chips"></div></div>
+  <div class="dir-pane" id="dir4"><div class="idx-chips" id="dir4Chips"></div></div>
+</div>
+<div class="idx-bar" onclick="openIdx()">📑 更多索引：按板块 / 按功能 / 按场景（点 ✕ 返回原处）</div>
+
+<div class="sec-title" id="sec1"><span class="tag">Part 1</span>口语实验室 · 10 个高频场景的地道表达</div>
+<div class="sec-sub">10 个高频场景的地道说法。点场景切换对话，点维度看高亮讲解；点单词出音标释义，气泡下有整句发音按钮。</div>
+
+<div class="scenario-tabs" id="scenarioTabs"></div>
+<div class="dim-bar" id="dimBar"></div>
+<div class="dim-legend">
+  <span><i style="background:#f59e0b"></i>选词用词</span>
+  <span><i style="background:#ef4444"></i>语气情感</span>
+  <span><i style="background:#3b82f6"></i>句式结构</span>
+  <span><i style="background:#a855f7"></i>口语缩略</span>
+  <span><i style="background:#22c55e"></i>文化思维</span>
+</div>
+
+<div class="screens">
+  <div class="phone phone-right phone-single">
+    <div class="phone-bar">✅ 地道表达 · 点单词看音标释义</div>
+    <div class="phone-body" id="rightBubbles"></div>
+  </div>
+</div>
+
+<div class="compare-panel">
+  <div class="compare-header" id="compareTitle"></div>
+  <div class="compare-body" style="grid-template-columns:1fr">
+    <div class="compare-col right">
+      <h4>✅ 地道表达要点</h4>
+      <ul id="rightCompare"></ul>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 14px" id="scLinks"></div>
+</div>
+
+<div class="sec-title" id="sec2"><span class="tag">Part 2</span>经典台词精讲 · 一句顶十句</div>
+<div class="sec-sub">三个平级系列共 80 句：📺 美剧金句 25 句 → ⚡ 哈利波特 25 句 → 🎬 迪士尼动画 30 句。每句都是「原句 → 为什么地道 → 举一反三」，先听发音再学用法。</div>
+<div class="sec-title" style="font-size:15px"><span class="tag" style="background:#0f766e">美剧</span>美剧金句精讲（25 句）· 惊讶、答应、鼓励、调侃等日常功能</div>
+<div class="idx-chips" id="showIdx2" style="margin-bottom:14px"></div>
+<div class="quote-grid" id="quoteGrid"></div>
+
+<div class="sec-title" id="hpSec" style="font-size:15px;margin-top:20px"><span class="tag" style="background:#a16207">HP</span>哈利波特经典语句（25 句）· 魔法石到死亡圣器七部全覆盖</div>
+<div class="sec-sub">25 句电影原句，魔法石到死亡圣器七部全覆盖，哈迷必背；台词里的强调句、宾语从句、排比都是考点。</div>
+<div class="idx-chips" id="showIdxHP" style="margin-bottom:14px"></div>
+<div class="quote-grid" id="hpGrid"></div>
+
+<div class="sec-title" style="font-size:15px;margin-top:20px"><span class="tag" style="background:#7c3aed">迪士尼</span>经典迪士尼动画口语（30 句）· 学完直接用进生活</div>
+<div class="sec-sub">30 句迪士尼经典动画原句（冰雪奇缘 7 · 疯狂动物城 4 · 海洋奇缘 2 · 寻梦环游记 2 · 狮子王 2 · 其他经典 13），专挑能直接搬进日常的：出门前、照镜子、找不到东西、安慰人、向家人告白……学一句用一句。</div>
+<div class="idx-chips" id="showIdx3" style="margin-bottom:14px"></div>
+<div class="quote-grid" id="disneyGrid"></div>
+
+<div class="sec-title" id="sec3"><span class="tag">Part 3</span>情境实战 · 整段跟读</div>
+<div class="sec-sub">12 段对话，覆盖校园、日常和出国生存。点开一段，先听每句发音，再自己出声跟读 2 遍，最后盖住英文只看中文复述。</div>
+<div id="drillList"></div>
+
+<div class="sec-title" id="sec4"><span class="tag">Part 4</span>姐妹互动对练 · 沁彤 & 玥儿 一起学</div>
+<div class="sec-sub">两个人一起练的日常对话：<b>姐姐先读 A（蓝圈），妹妹先读 B（黄圈）</b>。三步玩法：① 点「▶ 整段示范」听一遍 → ② 一人一角跟读模仿 → ③ 交换角色再读一遍，最后盖住英文只看中文接龙。妹妹的句子都选了最短的，读不出来就降速到 0.65 慢速跟。</div>
+<div id="sisterList"></div>
+
+<div class="sec-title" id="sec5"><span class="tag">Part 5</span>出国生活用语速查 · 随点随读</div>
+<div class="sec-sub">机场、酒店、餐厅、购物、交通、医院、应急、寒暄八大类。出国前把本类句子各听读 3 遍，用到时张口就来。</div>
+<div class="pbank" id="pbank"></div>
+
+<div class="sec-title" id="sec6"><span class="tag">Part 6</span>上下文猜词站 · 先猜后查</div>
+<div class="sec-sub">阅读时遇到生词别急着查。读整段，根据上下文线索先猜词义，点单词看答案和猜词线索。</div>
+<div id="guessList"></div>
+
+<div class="wd-mask" id="wdMask" onclick="closeWord()"></div>
+<div class="wd-panel" id="wdPanel">
+  <div class="wd-head"><span class="wd-word" id="wdWord">word</span><button class="idx-close" onclick="closeWord()">✕</button></div>
+  <div class="wd-ipa" id="wdIpa"></div>
+  <div class="wd-mean" id="wdMean"></div>
+  <div class="speak-row" style="padding:0 16px 12px">
+    <button class="speak-btn" id="wdSpeak">🔊 发音</button>
+    <button class="speak-btn slow" id="wdSlow">🐢 慢速</button>
+    <button class="speak-btn" id="wdSent" style="background:#2563eb">📢 整句</button>
+  </div>
+</div>
+
+<div class="idx-fab" onclick="openIdx()">📑 内容索引</div>
+<div class="top-fab" id="backFab" onclick="backPrev()">⬆ 回顶部</div>
+<div class="idx-mask" id="idxMask" onclick="closeIdx()"></div>
+<div class="idx-panel" id="idxPanel">
+  <div class="idx-head"><h3>📑 内容索引 · 想学哪个点哪个</h3><button class="idx-close" onclick="closeIdx()">✕</button></div>
+  <div class="idx-body" id="idxBody"></div>
+</div>
+
+<div class="footer">双击保存为 .html 文件，浏览器打开即可交互使用 · 发音按钮使用设备自带英文语音 · 沁彤英语训练系统</div>
+<script>
+/* ==================== Part 1 数据 ==================== */
+const DIMS=[
+  {id:"vocab",name:"选词用词"},
+  {id:"tone",name:"语气情感"},
+  {id:"structure",name:"句式结构"},
+  {id:"contract",name:"口语缩略"},
+  {id:"culture",name:"文化思维"}
+];
+
+const SCENARIOS=[
+ {id:"invite",tab:"约朋友玩",
+  left:'Do you <em data-d="vocab">have time</em> this weekend? I want to <em data-d="vocab">go out with you to play</em>.',
+  right:'<em data-d="tone">Hey,</em> are you <em data-d="vocab">free</em> this weekend? <em data-d="contract">Wanna</em> <em data-d="vocab">hang out</em>?',
+  dims:{
+   vocab:{lt:["「have time」只问『有没有时间』，没问对方愿不愿意，后面还得跟一句解释",
+        "「go out to play」是『出去玩』的逐字直译——英语里 play 多指儿童玩耍、打球，成年人『约着聚』不这么说"],
+       rt:["「free（有空吗）」才是开口邀请的正确前提，一句到位",
+        "「hang out（一起闲逛/聚聚）」是美剧里约朋友的高频词，天然没有『必须去哪玩』的压力"]},
+   tone:{lt:["两句话全是陈述句，像在通知对方，不像邀请","没有任何称呼或开场，语气生硬"],
+       rt:["先『Hey』打招呼再进入正题，朋友间轻松自然的节奏","用问句给对方留余地——对方好接话，对话才续得上"]},
+   structure:{lt:["两个完整陈述句平铺直叙，没有『问—答』的对话空间","I want to... 主语全是我，对方插不进话"],
+       rt:["先用一般疑问句探口风（Are you free...?），再推进邀请","Wanna...? 邀请句一锤定音，是教科书式的『先问意愿再邀约』"]},
+   contract:{lt:["Do you want to 一字不落地读出来，书面腔重","全文零缩略，像念课文"],
+       rt:["Wanna = Want to，口语约人几乎必用缩略；完整念反而显得客气生疏","母语者日常口语里，缩略形式才是默认形态"]},
+   culture:{lt:["中文『约出去玩』默认有娱乐目的，直译过去母语者会困惑","把『玩』翻成 play，暴露的是中文思维而不是英语习惯"],
+       rt:["美式社交约人常说 hang out / grab food / catch a movie，有固定说法","没安排也能约：hang out 本身就带着『随便聚聚』的松弛感"]}}},
+ {id:"thanks",tab:"感谢帮大忙",
+  left:'<em data-d="contract">Thank you very much</em>. You are <em data-d="tone">really</em> <em data-d="vocab">a good person</em>.',
+  right:'<em data-d="contract">Thanks</em> <em data-d="vocab">a ton</em>! <em data-d="structure">You\'re a lifesaver.</em>',
+  dims:{
+   vocab:{lt:["「a good person」太泛，像发『好人卡』，对方听不出到底帮了多大忙","very much 加 really 堆叠修饰，词穷才靠程度词凑"],
+       rt:["「a ton（超多）」把感谢量化，夸张又真诚","「lifesaver（救命恩人）」是地道比喻：强调『你帮了我大忙』，画面感强"]},
+   tone:{lt:["客气过头反而有距离感，像对陌生人致辞","全程零情绪词，感谢显得平淡"],
+       rt:["感叹号加 a ton 的夸张，正是美式熟人间的热情","夸的是对方的举动对自己的影响，听着具体又暖心"]},
+   structure:{lt:["两句完整陈述句平铺直叙，重点被稀释","先谢后评的『流水账』结构，没有记忆点"],
+       rt:["用判断句 You\'re a lifesaver 一句话收束，干脆有力","先短谢（Thanks a ton!）再具体夸，层次分明"]},
+   contract:{lt:["Thank you very much 是课本句式，日常熟人之间偏正式","越完整越长，越像演讲稿"],
+       rt:["Thanks 比 Thank you 随意一档，同学朋友之间更常用","缩略加感叹才是日常感谢的默认状态"]},
+   culture:{lt:["中式感谢常落在对方的人品（『你是好人』）","强调『恩情』，容易让年轻人之间觉得沉重"],
+       rt:["美式感谢强调『这件事对我很重要』（lifesaver），轻量、聚焦具体","夸张式感谢是日常礼貌，不是客套负担"]}}},
+ {id:"pardon",tab:"没听清",
+  left:'<em data-d="tone">Please</em> <em data-d="vocab">say it again</em>. <em data-d="contract">I did not</em> hear it clearly.',
+  right:'<em data-d="tone">Sorry,</em> <em data-d="vocab">come again</em>? I <em data-d="contract">didn\'t quite</em> <em data-d="vocab">catch</em> that.',
+  dims:{
+   vocab:{lt:["「say it again」像在命令对方重讲，没有请求的味道","只用 hear（听见），没听清和没听懂混为一谈"],
+       rt:["「come again」是固定口语：『（麻烦）再说一遍？』","「catch」专指听清、听懂，I didn\'t catch that 是母语者高频句"]},
+   tone:{lt:["直接提要求，没先表示歉意，显得理所当然","语气像在向老师报告情况"],
+       rt:["先 Sorry 再提出请求，礼貌链条完整（先抱歉，再澄清）","疑问语调收尾，把请求包装成商量"]},
+   structure:{lt:["祈使句 Please say it again 开头生硬，像下指令","两个句子各说各的，没有衔接"],
+       rt:["问句 come again? 让请求变得柔软、好回答","先请求重复，再说明原因（没听清），逻辑自然"]},
+   contract:{lt:["I did not 完整否定式，书面腔","hear it clearly 一个音节都不省"],
+       rt:["didn\'t 是口语否定默认形态；did not 只在强调时用","didn\'t quite catch that——that 回指对方的话，三个词讲完"]},
+   culture:{lt:["中文习惯直接说『没听清』，不觉得失礼","把『请再说一遍』当成任务指令"],
+       rt:["英语的标准流程是：先道歉，再请对方澄清","把没听清归因于自己（Sorry），而不是对方没说清"]}}},
+ {id:"agree",tab:"附和赞同",
+  left:'I <em data-d="vocab">very agree</em> <em data-d="structure">with what you said</em>.',
+  right:'<em data-d="structure">Exactly.</em> <em data-d="contract">I\'m</em> <em data-d="vocab">with you</em> <em data-d="culture">on that</em>.',
+  dims:{
+   vocab:{lt:["agree 是动词，不能被 very 修饰——very agree 是中式英语经典错误","只会用 agree 一个词表达同意"],
+       rt:["Exactly（正是！）一个词完成强烈认同，比 agree 有情绪","「be with you（站你这边）」用方位动词表达立场，生动"]},
+   tone:{lt:["像书面表态，郑重其事，聊天中显得用力过猛","没有任何情绪色彩"],
+       rt:["Exactly 带温度和即时感，是聊天中最常用的附和词","先给情绪（Exactly）再给理由，像朋友聊天"]},
+   structure:{lt:["主谓宾完整长句，一个观点用一串词托着","with what you said 从句套从句，口语里几乎没人这么说"],
+       rt:["单词成句（Exactly.）——口语短平快原则的极致","I\'m with you on that 短句加介词短语，干净利落"]},
+   contract:{lt:["I am 完整形式加完整句式，双重书面腔","不缩略反而显得生分"],
+       rt:["I\'m = I am，口语里不缩略才奇怪","缩略让附和听起来脱口而出、不假思索"]},
+   culture:{lt:["中式表达聚焦『我同意你（这个人）』","同意就是同意，很少限定范围"],
+       rt:["美式表达聚焦『观点一致』：on that 把认同限定在具体那件事上","附和是聊天润滑剂，美国人一天说无数遍 Exactly"]}}},
+ {id:"bye",tab:"告别",
+  left:'I <em data-d="structure">have something to do</em>. <em data-d="vocab">I will go first</em>. <em data-d="tone">Goodbye</em>.',
+  right:'<em data-d="contract">I gotta</em> <em data-d="vocab">run</em>. <em data-d="structure">Catch you later</em>!',
+  dims:{
+   vocab:{lt:["「go first」是『我先走』的逐字直译——母语者几乎不说","have something to do 说得笼统，像藏着事"],
+       rt:["「gotta run（得走了）」是地道告别开场，run 是离开的形象说法","「Catch you later（回头见）」用 catch 表达『再碰上、再聊』，轻松"]},
+   tone:{lt:["像交代公务，冷冰冰，朋友间听着生分","Goodbye 太正式，同学间几乎不用"],
+       rt:["gotta 带一点『身不由己』的随意感：不是不想聊，是真得走了","告别句用感叹号收尾，约好下次见，不伤情分"]},
+   structure:{lt:["三个短句罗列：交代事由、宣布离开、正式道别，像走流程","信息分散，对方要拼接"],
+       rt:["一句陈述（gotta run）说明原因，一句约定（Catch you later）收尾","告别轻量化：不解释细节，一个约定就够了"]},
+   contract:{lt:["I will 完整形式加 I have 完整形式，双重正式","全文零缩略"],
+       rt:["gotta = (I have) got to，口语『必须』的默认说法","Catch ya later 里 ya = you，朋友间更随意"]},
+   culture:{lt:["中文告别要交代『有事』以示礼貌，流程完整","先走的人有义务说明理由"],
+       rt:["美式告别轻量前置：一句 gotta run 对方立刻明白，不追问","告别同时埋一个『下次见』的钩子，关系不断线"]}}},
+ {id:"order",tab:"餐厅点餐",
+  left:'Please <em data-d="vocab">give me</em> a hamburger. <em data-d="structure">I want</em> a large Coke.',
+  right:'<em data-d="structure">Can I get</em> a hamburger? <em data-d="contract">I\'ll have</em> a large Coke, <em data-d="tone">please</em>.',
+  dims:{
+   vocab:{lt:["「give me」是『给我』，中文餐馆很自然，英语里像使唤人","I want 直说『我想要』，显得自我"],
+       rt:["「Can I get...?」是美国人点单的万能开头","「I\'ll have...（我要一份）」把选择说得委婉得体"]},
+   tone:{lt:["两个祈使句/陈述句砸过去，没有缓冲","像在对服务员下命令"],
+       rt:["句尾 please 轻点一下，礼貌不啰嗦","疑问句让点单变成商量，服务员听着舒服"]},
+   structure:{lt:["I want 开头主语突出『我』，节奏冲","两句话各自为战，没有点单流程感"],
+       rt:["Can I get... 点单 → I\'ll have... 补充，标准点单流程","疑问开头，对方马上知道你在点餐"]},
+   contract:{lt:["I will 完整式","全文无缩略"],
+       rt:["I\'ll = I will；点餐时说 I will 反而生硬","缩略让点单听起来熟练、老练"]},
+   culture:{lt:["中文点单指令式（『来一个汉堡』）无需客套","把中文的客套全删掉直译，就变成粗鲁"],
+       rt:["英语服务场景默认加缓冲：疑问句加 please 加 thanks","点完补一句 That\'s it, thanks. 是完整收尾"]}}},
+ {id:"directions",tab:"问路",
+  left:'Excuse me, <em data-d="vocab">how can I go to</em> the station? <em data-d="structure">Where is it?</em>',
+  right:'Excuse me, <em data-d="vocab">how do I get to</em> the station? <em data-d="culture">Is it far from here?</em>',
+  dims:{
+   vocab:{lt:["「go to」只表『去』，问路核心是『怎么到达』","how can I 问的是能力，不是路线"],
+       rt:["「get to = 到达」，How do I get to... 是问路固定搭配","Is it far from here? 顺嘴确认距离，母语者标配"]},
+   tone:{lt:["连珠炮提问，对方压力大","像查户口"],
+       rt:["先问路再确认远近，给对方台阶","问题有层次，对方好回答"]},
+   structure:{lt:["how can I go to 是中式语序直搬","Where is it? 指代不清（it 指什么？）"],
+       rt:["How do I get to...? 是标准问路句式，背下来直接用","补一句 Is it far...? 把对话延续下去"]},
+   contract:{lt:["全文零缩略","it is 完整式"],
+       rt:["Is it far? / it\'s just... 缩略自然","It\'s right there. / It\'s just around the corner. 都是缩略开头"]},
+   culture:{lt:["中文问路直给，不绕弯","问完转身就走也正常"],
+       rt:["英语问路前 Excuse me 开场、问完说 Thanks，流程完整","感恩收尾：Thanks so much! Have a good one!"]}}},
+ {id:"compliment",tab:"回应称赞",
+  left:'<em data-d="culture">No, no</em> — <em data-d="vocab">my English is very poor</em>. <em data-d="tone">Where, where</em>.',
+  right:'<em data-d="culture">Thank you!</em> <em data-d="tone">That\'s so nice</em> of you.',
+  dims:{
+   vocab:{lt:["被夸英语好，只会用 poor 贬低自己，词汇单一且丧气","『哪里哪里』没有对应的英文说法，直译会让对方懵"],
+       rt:["Thank you 先接住，再回赠一句 That\'s so nice of you","夸对方这件小事本身：That\'s so sweet. 也是万能回夸"]},
+   tone:{lt:["一连串否定，把对方的好意挡回去","气氛尴尬，对方不知道怎么接"],
+       rt:["开心接受加回赠善意，气氛双赢","笑着收下称赞，是给对方最好的回应"]},
+   structure:{lt:["否定式回应，对话终结者","两个否定句叠加，越说越尴尬"],
+       rt:["Thank you! 独立成句，简短有力","先接（Thank you）再回（That\'s so nice of you），两步完成"]},
+   contract:{lt:["my English is 完整式，越正式越显得你在较真","无缩略"],
+       rt:["That\'s = That is，缩略让回夸听起来随口而出","Thanks! 比 Thank you 更轻快"]},
+   culture:{lt:["中式谦虚等于否认称赞（哪里哪里）","对方夸什么就否定什么，是礼貌"],
+       rt:["美式逻辑：称赞是礼物，拒收反而失礼","接称赞→回夸对方，是标准社交舞步"]}}},
+ {id:"apologize",tab:"道歉求助",
+  left:'<em data-d="vocab">Sorry, my English is very poor</em>. <em data-d="structure">I cannot speak English well.</em>',
+  right:'<em data-d="structure">Sorry, I\'m still learning</em>. <em data-d="culture">Could you speak a little slowly?</em>',
+  dims:{
+   vocab:{lt:["poor 贬得过低，交流中把自己放得太低","只会用 poor 形容语言水平"],
+       rt:["still learning（还在学）中性描述事实，不卑不亢","a little slowly 具体说明需要什么帮助"]},
+   tone:{lt:["先自我贬低再求助，听着没底气","对方听到的重点是『你很差』而不是『请帮我』"],
+       rt:["抱歉加具体请求，对方立刻知道怎么帮你","示弱不如示『正在进步』"]},
+   structure:{lt:["两个否定句叠加，重点不明","cannot 否定开场，气氛下沉"],
+       rt:["一句说明现状（still learning），一句提出请求（Could you...）","Could you...? 是礼貌请求万能句式"]},
+   contract:{lt:["cannot 完整否定","I am 完整式"],
+       rt:["I\'m 缩略；口语否定默认 can\'t / didn\'t","I\'m still learning 三个词，干净利落"]},
+   culture:{lt:["中式习惯用自我贬低开场换体谅","把『英语差』当身份标签贴在身上"],
+       rt:["英语把语言水平当过程：I\'m learning","提具体需求（说慢一点）比反复道歉更有效"]}}},
+ {id:"phone",tab:"打电话",
+  left:'Hello, <em data-d="structure">I am</em> Li Ming. <em data-d="vocab">I look for</em> Tom.',
+  right:'Hi, <em data-d="structure">this is</em> Li Ming. <em data-d="vocab">Is Tom there?</em>',
+  dims:{
+   vocab:{lt:["「look for」意为寻找（东西/人），打电话找人不这么说","『我找 Tom』直译过去，对方不知道你要干嘛"],
+       rt:["Is Tom there? 是打电话找人的标准句","Is this Tom? 用于确认接电话的是谁"]},
+   tone:{lt:["自报家门生硬，像查户口","陈述句找人，对方不知怎么答"],
+       rt:["Hi, this is... 轻快开场","问句收尾，对方可直接回答 Yes/No"]},
+   structure:{lt:["I am 自我介绍，电话语境不适用","陈述句堆叠，没有对话接口"],
+       rt:["This is... 是电话自我介绍的固定格式（不是 I am）","找人/留言/请稍等都有固定句：Is...there? / Can I leave a message?"]},
+   contract:{lt:["全文零缩略","完整式在电话里显得一板一眼"],
+       rt:["this is 虽不缩略，但 I\'ll get him / Hold on a sec 都是自然缩略","电话口语高度依赖缩略：it\'s / I\'ll / gotta"]},
+   culture:{lt:["中文电话『喂，我是李明，我找 Tom』很自然","中文直接报姓名加找人，无固定格式"],
+       rt:["英语电话自称 This is...，不说 I am","接电话的人会说 Speaking.（我就是）——这也是固定说法"]}}}
+];
+
+/* ==================== Part 2 数据 ==================== */
+const QUOTES=[
+ {show:"老友记",en:"Friends",char:"Joey",color:"#e11d48",scene:"打招呼",
+  quote:"How you doin'?",cn:"你好呀！（熟人间的轻松问候，带点自来熟的亲切）",
+  why:"doin' 是 doing 的口语缩略；这是 Joey 的招牌开场白，朋友之间可以当随意版 How are you? 用。",
+  extend:"同类随意打招呼：How's it going? / What's up?（最近咋样？）",
+  note:"对长辈、老师、正式场合不用，改说 How are you?"},
+ {show:"老友记",en:"Friends",char:"Ross",color:"#e11d48",scene:"辩解",
+  quote:"We were on a break!",cn:"我们当时只是在『冷静期』！（不是我错）",
+  why:"on a break 是美式恋爱关系里的固定说法（双方约定暂停恋爱关系）。这句过去时喊冤，情绪激动时最有力。",
+  extend:"延伸记忆：take a break（休息一下）→ I need a break.（我要喘口气）",
+  note:"情侣吵架梗，日常重点学 on a break 这个表达。"},
+ {show:"老友记",en:"Friends",char:"Monica",color:"#e11d48",scene:"安慰朋友",
+  quote:"Welcome to the real world. It sucks. You're gonna love it.",cn:"欢迎来到真实世界。它很烂。但你会爱上它的。",
+  why:"安慰人的高级句式：先共情吐槽（It sucks），再反转鼓励（You're gonna love it）。比别难过有力一百倍。",
+  extend:"仿写：The exam is hard. You'll get through it.（考试很难，但你会挺过去的）",
+  note:"suck 口语里表『很烂』，朋友间常用，正式场合不用。"},
+ {show:"老友记",en:"Friends",char:"Joey",color:"#e11d48",scene:"玩笑拒绝",
+  quote:"Joey doesn't share food!",cn:"乔伊可不分享食物！（我的吃的谁也不给）",
+  why:"用自己的名字自称（Joey doesn't...）是英语耍赖、撒娇、开玩笑的经典用法，比 I don't 更有喜剧感。",
+  extend:"仿写：Mom doesn't share fries. 我不想分你薯条（玩笑语气）",
+  note:"share 是初中核心动词，分享食物/笔记/照片都用它。"},
+ {show:"老友记",en:"Friends",char:"Ross",color:"#e11d48",scene:"指挥搬东西",
+  quote:"PIVOT!",cn:"转！转！转！（搬沙发时大喊『转个方向！』）",
+  why:"祈使句喊动词，是现场指挥的极简表达。pivot 本意『支点/旋转』，搬家、打球、排队都用得上。",
+  extend:"同类动词链：Turn! Lift! Careful!（转！抬！小心！）",
+  note:"Ross 搬沙发喊 PIVOT 是美剧史上最搞笑的桥段之一，学会随时玩梗。"},
+ {show:"怪奇物语",en:"Stranger Things",char:"Eleven",color:"#7c3aed",scene:"表达底线",
+  quote:"Friends don't lie.",cn:"朋友之间不撒谎。",
+  why:"复数名词泛指一类事物加 don't 表示常理、底线，结构简短有力，是写英语金句的高级句型。",
+  extend:"仿写：Friends don't keep secrets. / Family doesn't give up.",
+  note:"主语用复数（Friends）是泛指，不要写成 The friends。"},
+ {show:"怪奇物语",en:"Stranger Things",char:"Hopper",color:"#7c3aed",scene:"生活格言",
+  quote:"Mornings are for coffee and contemplation.",cn:"早晨就是用来喝咖啡和想事情的。",
+  why:"X is for Y（X 就是用来做 Y 的）是地道格言句型；contemplation 意为『沉思』，整句是 Hopper 警长的招牌台词。",
+  extend:"仿写：Weekends are for sleeping in. 周末就是用来睡懒觉的。",
+  note:"for 后面接名词或动名词（doing），接动词要变成 doing。"},
+ {show:"生活大爆炸",en:"The Big Bang Theory",char:"Sheldon",color:"#2563eb",scene:"反驳调侃",
+  quote:"I'm not crazy. My mother had me tested.",cn:"我没疯，我妈带我去测过的。",
+  why:"have sb. done（请/让某人做某事）的活例句；先否认再给『硬核证据』的冷幽默结构。",
+  extend:"同类句型：I had my hair cut.（我理了发）/ She had her eyes checked.（她去查了视力）",
+  note:"have sth. done 是初中必考语法，借这句一次记牢。"},
+ {show:"生活大爆炸",en:"The Big Bang Theory",char:"Sheldon",color:"#2563eb",scene:"开完玩笑",
+  quote:"Bazinga!",cn:"逗你玩的啦！（说完捉弄人的话之后补一句）",
+  why:"相当于中文的『骗你的啦/逗你玩』，美式玩笑文化的收尾信号，学了立刻能用。",
+  extend:"同类表达：Just kidding! / Gotcha!（骗到你了！）",
+  note:"朋友间开玩笑捉弄人之后说，正式场合禁用。"},
+ {show:"眼镜蛇道馆",en:"Cobra Kai",char:"Johnny",color:"#dc2626",scene:"喊口号",
+  quote:"Strike first. Strike hard. No mercy.",cn:"先出手，下狠手，不留情。",
+  why:"三个短句排比，每个词都短促有力——英语口号的经典节奏（动词开头加名词收尾）。",
+  extend:"仿写积极版：Work hard. Stay humble. Never give up.",
+  note:"语气很重，日常别真用；学的是『三短句口号』的句式节奏。"},
+ {show:"摩登家庭",en:"Modern Family",char:"Phil",color:"#ea580c",scene:"幽默格言",
+  quote:"If you love something, set it free. Unless it's a tiger.",cn:"喜欢什么，就放手让它自由——除非它是只老虎。",
+  why:"格言加 unless（除非）反转幽默，是美式家庭剧的典型笑点结构；unless = if...not，初中必考连词。",
+  extend:"同类句型：Call me anytime, unless it's midnight.（随时打给我，除非是半夜）",
+  note:"先给常理（set it free），再补例外（unless...），写作可套用。"},
+ {show:"办公室",en:"The Office",char:"Jim",color:"#334155",scene:"搞笑自我介绍",
+  quote:"Bears. Beets. Battlestar Galactica.",cn:"熊。甜菜。太空堡垒卡拉狄加。（模仿老板搞笑列举爱好）",
+  why:"三个名词短语的并列列举，一句话介绍三个爱好——自我介绍爱好的幽默版模板。",
+  extend:"仿写自己的版本：Books. Basketball. Bilibili.（书、篮球、B站）",
+  note:"用名词列举比完整句子更酷，朋友圈自我介绍可玩这个梗。"},
+ {show:"老友记",en:"Friends",char:"Janice",color:"#e11d48",scene:"表达惊讶",
+  quote:"Oh. My. God!",cn:"哦！我的！天呐！（看到不可思议的事）",
+  why:"三个词一顿一顿，夸张式惊叹是老友记招牌；收到惊喜、听到八卦、被吓到都能用。",
+  extend:"同类惊叹：No way!（不会吧！）/ You're kidding!（开玩笑的吧！）",
+  note:"Janice 的标志性大嗓门，朋友间学着玩可以，正式场合控制音量。"},
+ {show:"老友记",en:"Friends",char:"Phoebe",color:"#e11d48",scene:"形容天生一对",
+  quote:"See? He's her lobster.",cn:"看吧？他是她的真命天子。（龙虾伴侣白头偕老）",
+  why:"美式幽默比喻：龙虾一夫一妻一辈子不分开，所以 lobster = 命中注定的那个人。",
+  extend:"仿写：She's your lobster. 她就是对的人。",
+  note:"用来撮合朋友或调侃情侣，语气幽默，不是正式表达。"},
+ {show:"老友记",en:"Friends",char:"Ross",color:"#e11d48",scene:"开玩笑自夸",
+  quote:"Unagi.",cn:"我可是时刻警觉的。（Ross 自创的『超感知状态』）",
+  why:"Ross 把日语『鳗鱼』当『全知警觉状态』是本剧著名笑梗——一本正经地自夸警觉。",
+  extend:"用法：有人想吓你时说 Unagi! 表示『我早有防备』。",
+  note:"真实日语里 unagi 就是鳗鱼；这是 Ross 专属梗，玩梗专用。"},
+ {show:"摩登家庭",en:"Modern Family",char:"Phil",color:"#ea580c",scene:"幽默自称",
+  quote:"I'm the cool dad.",cn:"我可是个酷爸爸。",
+  why:"自我贴标签式幽默：I'm the + 称号 给自己立人设，美式家庭里常用来活跃气氛。",
+  extend:"仿写：I'm the cool sister.（我可是个酷姐姐——沁彤可以对玥儿说）",
+  note:"带点自嘲才自然，真自夸就变了味。"},
+ {show:"摩登家庭",en:"Modern Family",char:"Jay",color:"#ea580c",scene:"家人格言",
+  quote:"We're from different worlds, yet we somehow fit together.",cn:"我们来自不同的世界，却莫名其妙地融为了一家人。",
+  why:"全剧开场第一句台词；yet 表转折、fit together（融为一体）地道，写『家人/友情』类作文可直接化用。",
+  extend:"仿写：We're so different, yet we're best friends.（我们很不一样，却是最好的朋友）",
+  note:"本剧开篇旁白，写家庭主题作文的金句素材。"},
+ {show:"生活大爆炸",en:"The Big Bang Theory",char:"Sheldon",color:"#2563eb",scene:"宣示习惯领地",
+  quote:"That's my spot.",cn:"那是我的专座。",
+  why:"短句宣示习惯归属：my spot = 我的老位置/专座；坐车、占座、食堂都能用。",
+  extend:"仿写：That's my seat. / I always sit here.（我一直坐这）",
+  note:"朋友间开玩笑用；对陌生人别真这么宣示主权。"},
+ {show:"办公室",en:"The Office",char:"Michael",color:"#334155",scene:"幽默自大",
+  quote:"I want people to be afraid of how much they love me.",cn:"我想让人们害怕自己有多爱我。",
+  why:"自夸的极致幽默：afraid of how much they love me 把『被爱』说得嚣张——学的是这种夸张结构。",
+  extend:"仿写：I want people to be jealous of how hard I work.（我想让人们嫉妒我多努力）",
+  note:"纯玩笑句式，用来调侃自夸的朋友。"},
+ {show:"眼镜蛇道馆",en:"Cobra Kai",char:"Johnny",color:"#dc2626",scene:"不服输",
+  quote:"Cobra Kai never dies.",cn:"眼镜蛇道馆永不言败。",
+  why:"never + 动词 的宣言句式；团队口号、打气时都可以用，比 Come on! 更有仪式感。",
+  extend:"仿写：Our team never quits. / Girls never give up.",
+  note:"鼓舞士气用，语气偏硬核。"},
+ {show:"欢乐满屋",en:"Full House",char:"Michelle",color:"#ec4899",scene:"爽快答应",
+  quote:"You got it, dude!",cn:"没问题，伙计！（爽快答应）",
+  why:"You got it = 包在我身上/没问题；加 dude 更俏皮，是全剧最出名的口头禅。",
+  extend:"同类：No problem! / You bet!（那当然！）",
+  note:"dude 对朋友用；答应帮忙时说 You got it! 立刻显地道。"},
+ {show:"欢乐满屋",en:"Full House",char:"Jesse",color:"#ec4899",scene:"惊叹求饶",
+  quote:"Have mercy!",cn:"饶了我吧！/ 我的天！",
+  why:"Mercy 求饶句式：被萌到、被整到、受不了了都能喊，美式夸张表达。",
+  extend:"同类：Give me a break!（饶了我吧/得了吧）",
+  note:"一句多义：看语境是『求饶』还是『惊叹』。"},
+ {show:"神烦警探",en:"Brooklyn 99",char:"Jake",color:"#f97316",scene:"装镇定",
+  quote:"Cool, cool, cool, cool, cool.",cn:"cool 五连发——『淡定淡定淡定淡定淡定』",
+  why:"重复词连发是口语情绪放大器：表面冷静、内心慌得不行；cool 重复越多效果越强。",
+  extend:"仿写：Fine, fine, fine.（好好好）/ Okay, okay, okay.（行行行）",
+  note:"搞笑场景用，重复次数自己掌握。"},
+ {show:"足球教练",en:"Ted Lasso",char:"Ted",color:"#16a34a",scene:"鼓励打气",
+  quote:"Believe.",cn:"相信。（更衣室标语，就一个词）",
+  why:"一个词成句的力量：鼓励别人不必长篇大论；Ted Lasso 把 Believe 贴满墙。",
+  extend:"同类鼓励：You got this.（你一定行）/ Keep going.",
+  note:"考前、比赛前对朋友说一句 Believe. 力量感十足。"},
+ {show:"足球教练",en:"Ted Lasso",char:"Ted",color:"#16a34a",scene:"求知态度",
+  quote:"Be curious, not judgmental.",cn:"保持好奇，别急着评判。",
+  why:"对比式格言：curious vs judgmental 一组反义词对立，写作演讲都好用；也是本剧出圈金句。",
+  extend:"仿写：Be kind, not mean. / Be brave, not perfect.",
+  note:"适合写『态度/成长』类作文的结尾升华句。"}
+];
+
+/* ==================== Part 3 迪士尼动画口语数据 ==================== */
+const DISNEY=[
+ {show:"冰雪奇缘",en:"Frozen",char:"Elsa",color:"#0ea5e9",scene:"放下别纠结",
+  quote:"Let it go.",cn:"随它去吧！（别纠结了）",
+  why:"let it go = 放手、别放在心上；考试考砸、吵架生气后对自己说这句，立刻释然。",
+  extend:"同类：Never mind.（算了）/ Forget it.（别想了）",
+  note:"安慰别人和自己都能用，全世界孩子都会唱。"},
+ {show:"冰雪奇缘",en:"Frozen",char:"Elsa",color:"#0ea5e9",scene:"自嘲不在乎",
+  quote:"The cold never bothered me anyway.",cn:"反正寒冷从来也奈何不了我。",
+  why:"bother = 烦扰、困扰；bothered me 表示『困扰我』，日常高频：Does it bother you?（你介意吗？）",
+  extend:"仿写：The rain never bothered me anyway.（下雨我才不在乎）",
+  note:"bother 是初中重点动词：Don't bother me. 别烦我。"},
+ {show:"疯狂动物城",en:"Zootopia",char:"城市座右铭",color:"#8b5cf6",scene:"鼓励梦想",
+  quote:"In Zootopia, anyone can be anything.",cn:"在动物城，谁都能成就无限可能。",
+  why:"anyone / anything 不定代词组合表示『无限可能』，写梦想类作文直接化用。",
+  extend:"仿写：In our school, anyone can be anything.（在我们学校，谁都能成）",
+  note:"用于自我介绍结尾或班级标语，气势磅礴。"},
+ {show:"疯狂动物城",en:"Zootopia",char:"Nick",color:"#8b5cf6",scene:"保持淡定",
+  quote:"Never let them see that they get to you.",cn:"永远别让他们看出你被影响了。",
+  why:"Nick 的生存智慧：被挑衅时装作无所谓；get to you = 影响到你的情绪。",
+  extend:"仿写：Don't let it get to you.（别让它影响你）",
+  note:"get to sb. 是地道短语：指『让某人心烦/动容』。"},
+ {show:"狮子王",en:"The Lion King",char:"丁满和彭彭",color:"#f59e0b",scene:"别担心",
+  quote:"Hakuna Matata!",cn:"哈库纳玛塔塔！（意味着无忧无虑）",
+  why:"斯瓦希里语『没有烦恼』；英语日常直接借来表示『别担心，开心点』，全世界都懂。",
+  extend:"解释句式：It means no worries.（它的意思是：别担心）",
+  note:"给考试紧张的同学打气，瞬间破冰。"},
+ {show:"狮子王",en:"The Lion King",char:"Rafiki",color:"#f59e0b",scene:"面对挫折",
+  quote:"The past can hurt. But you can either run from it or learn from it.",cn:"过去会让人痛苦。但你要么逃避它，要么从中学习。",
+  why:"either...or...（要么……要么……）的活例句；写『失败/挫折』类作文的万能升华句。",
+  extend:"仿写：You can either give up or try again.（你要么放弃，要么再来一次）",
+  note:"either...or... 是初中必考连词，跟 Rafiki 一句话记牢。"},
+ {show:"玩具总动员",en:"Toy Story",char:"巴斯光年",color:"#3b82f6",scene:"出发口号",
+  quote:"To infinity and beyond!",cn:"飞向宇宙，浩瀚无垠！（出发前的口号）",
+  why:"and beyond 表示『还有更多可能』；喊出来自带点火效果，出发、比赛、上台前都能喊。",
+  extend:"仿写：To the top and beyond!（冲向顶峰，再更远！）",
+  note:"运动会加油用它，比 Go! Go! Go! 有排面。"},
+ {show:"海底总动员",en:"Finding Nemo",char:"Dory",color:"#06b6d4",scene:"坚持不放弃",
+  quote:"Just keep swimming.",cn:"坚持游下去就好。（绝望时的自我打气）",
+  why:"just keep + doing（继续做某事）鼓励句式；keep doing 是初中必考，Dory 一句话教会。",
+  extend:"仿写：Just keep trying. / Just keep going.（一直努力/走下去）",
+  note:"朋友泄气时说这句，比喊加油更温暖。"},
+ {show:"飞屋环游记",en:"Up",char:"Ellie",color:"#ef4444",scene:"鼓励探索",
+  quote:"Adventure is out there!",cn:"冒险就在外面等着呢！（别宅了）",
+  why:"out there 表示『在外面（等着）』；拉朋友出门玩、鼓励尝试新事物时用它。",
+  extend:"仿写：Opportunity is out there!（机会就在外面）",
+  note:"周末想拉妹妹出门时，喊这句代替『走啦走啦』。"},
+ {show:"星际宝贝",en:"Lilo & Stitch",char:"Lilo",color:"#ec4899",scene:"家人告白",
+  quote:"Ohana means family. Family means nobody gets left behind or forgotten.",cn:"欧哈纳就是家人。家人就是没有人会被抛弃或遗忘。",
+  why:"ohana 是夏威夷语『家人』；leave behind（落下）和 forget（遗忘）连用，姐妹之间说这句最戳心。",
+  extend:"仿写：Sister means nobody gets left behind.（妹妹就是永远不被落下的人）",
+  note:"对玥儿说这句，她大概会记一辈子。"},
+ {show:"超人总动员",en:"The Incredibles",char:"Frozone",color:"#dc2626",scene:"夸张找东西",
+  quote:"Where's my super suit?",cn:"我的超人战衣呢？！（出门前找不到东西的崩溃）",
+  why:"找东西的夸张模板：Where's my + 物品?；super suit 换成钥匙、手机、作业都行。",
+  extend:"仿写：Where's my phone? / Where are my keys?（我手机/钥匙呢？）",
+  note:"全家出门前喊一句，比『快点快点』好玩一百倍。"},
+ {show:"白雪公主",en:"Snow White",char:"皇后",color:"#a855f7",scene:"照镜子玩笑",
+  quote:"Mirror, mirror on the wall, who's the fairest of them all?",cn:"魔镜魔镜告诉我，谁是这世上最美的人？",
+  why:"fair = 美丽的；of them all（所有人中）最高级用法；姐妹俩照镜子时的经典玩笑台词。",
+  extend:"仿写：Who's the smartest of them all?（谁最聪明呀？）",
+  note:"问句带最高级，语法考点藏在童话里。"},
+ {show:"头脑特工队",en:"Inside Out",char:"Bing Bong",color:"#f97316",scene:"为朋友付出",
+  quote:"Take her to the moon for me.",cn:"替我带她去月球吧。（成全朋友的告别）",
+  why:"take sb. to + 地点 的简单句式，Bing Bong 这句是全片最催泪台词——教的是『成全』。",
+  extend:"仿写：Save a seat for me.（替我留个座）/ Take a photo for me.",
+  note:"语气郑重，适合写信或告别，不适合日常玩笑。"},
+ {show:"超能陆战队",en:"Big Hero 6",char:"Baymax",color:"#dc2626",scene:"关心别人",
+  quote:"On a scale of 1 to 10, how would you rate your pain?",cn:"用 1 到 10 打分的话，你的疼痛是几分？",
+  why:"on a scale of 1 to 10（按 1 到 10 打分）是医院、综艺都用的地道表达；rate = 打分。",
+  extend:"仿写：On a scale of 1 to 10, how excited are you?（有多兴奋，打个分）",
+  note:"关心受伤或不舒服的家人时用它，专业又暖心。"},
+ {show:"冰雪奇缘",en:"Frozen",char:"Olaf",color:"#0ea5e9",scene:"为爱付出",
+  quote:"Some people are worth melting for.",cn:"有些人值得你为之融化。",
+  why:"worth doing（值得做）是初中考点；雪人为救Anna甘愿融化自己时说——动画史上最暖的牺牲台词。",
+  extend:"仿写：Some things are worth waiting for.（有些事值得等待）",
+  note:"be worth + doing：The book is worth reading. 这本书值得读。"},
+ {show:"冰雪奇缘",en:"Frozen",char:"Anna",color:"#0ea5e9",scene:"小心邀请",
+  quote:"Do you want to build a snowman?",cn:"你想堆个雪人吗？",
+  why:"Do you want to...? 是邀请的万能句式；Anna 用这句话敲开 Elsa 的门——姐妹破冰从这句开始。",
+  extend:"仿写：Do you want to play basketball with me?",
+  note:"想约人又不好意思开口时，用这句开场最安全。"},
+ {show:"冰雪奇缘",en:"Frozen",char:"Olaf",color:"#0ea5e9",scene:"爱的定义",
+  quote:"Love is putting someone else's needs before yours.",cn:"爱就是把别人的需要放在自己之前。",
+  why:"putting...before...（把……放在……之前）下定义句式；写『爱/亲情』类作文可直接化用。",
+  extend:"仿写：Family is putting your sister first.（家人就是把妹妹放第一位）",
+  note:"someone else's 所有格的 ' 是易错点，注意位置。"},
+ {show:"冰雪奇缘",en:"Frozen",char:"小 Anna",color:"#0ea5e9",scene:"姐妹歪理",
+  quote:"The sky's awake, so I'm awake. We have to play!",cn:"天空醒了，所以我就醒了。我们得去玩！",
+  why:"sky's = sky is 缩略；小 Anna 半夜叫醒姐姐的神理由——孩子式逻辑，so 连得理直气壮。",
+  extend:"仿写：Mom's awake, so I'm awake.（妈妈醒了所以我醒了）",
+  note:"姐妹互动的神句，周末早晨喊姐姐起床直接用。"},
+ {show:"冰雪奇缘",en:"Frozen",char:"Elsa",color:"#0ea5e9",scene:"劝告吐槽",
+  quote:"You can't marry a man you just met.",cn:"你不能嫁给一个刚认识的男人。",
+  why:"劝人别冲动的名场面句式；marry 后直接接人，不加 with——考点藏在台词里。",
+  extend:"仿写：You can't quit a class you just started.（不能刚开课就退）",
+  note:"marry sb. 是及物动词用法：She married him. 不是 married with。"},
+ {show:"疯狂动物城",en:"Zootopia",char:"Judy",color:"#8b5cf6",scene:"安慰自责的人",
+  quote:"Life's a little bit messy. We all make mistakes.",cn:"生活有点乱，我们都会犯错。",
+  why:"messy（一团糟）是地道形容词；we all make mistakes 安慰人别自责的金句。",
+  extend:"仿写：We all have bad days.（谁都有不顺的日子）",
+  note:"同学考砸、做错事时说这句，比『没关系』更走心。"},
+ {show:"疯狂动物城",en:"Zootopia",char:"Nick",color:"#8b5cf6",scene:"起名字调侃",
+  quote:"It's called a hustle, sweetheart.",cn:"这叫『生存智慧』，小甜心。",
+  why:"It's called...（这叫……）给事物下定义/起名字的句式；sweetheart/buddy 这类称呼加在句尾，语气立刻朋友化。",
+  extend:"仿写：It's called a shortcut, buddy.（这叫抄近道，伙计）",
+  note:"hustle 本义『奔波/哄骗』，Nick 的痞帅招牌句。"},
+ {show:"海洋奇缘",en:"Moana",char:"Maui",color:"#0891b2",scene:"吐槽公主梗",
+  quote:"If you wear a dress and have an animal sidekick, you're a princess.",cn:"只要你穿裙子、身边还有动物伙伴，你就是公主。",
+  why:"if 条件状语从句活例句（主将从现）；Maui 吐槽 Moana 的『公主标准』，全片笑点之一。",
+  extend:"仿写：If you study hard and dream big, you're a winner.（努力+大梦想=赢家）",
+  note:"调侃朋友时把握好度，公主本人面前慎用。"},
+ {show:"海洋奇缘",en:"Moana",char:"Maui",color:"#0891b2",scene:"耍帅自称",
+  quote:"Maui always has time for his fans.",cn:"毛伊永远有时间招呼他的粉丝。",
+  why:"第三人称自称耍帅（和 Joey doesn't share food 同款）；have time for sb.（有时间陪某人）日常实用。",
+  extend:"仿写：Your sister always has time for you.（你姐永远有空陪你）",
+  note:"熟人面前玩，对长辈禁用。"},
+ {show:"寻梦环游记",en:"Coco",char:"Héctor",color:"#f97316",scene:"告别与思念",
+  quote:"Remember me.",cn:"请记住我。",
+  why:"全片灵魂句；remember sb.（记得某人）最简单的告别请求——想家、毕业、分别都能用。",
+  extend:"仿写：Remember this day.（记住这一天）",
+  note:"对在乎的人说 Remember me，比 goodbye 多一层温度。"},
+ {show:"寻梦环游记",en:"Coco",char:"Ernesto",color:"#f97316",scene:"抓住机会",
+  quote:"Seize your moment.",cn:"抓住你的时机！",
+  why:"seize（抓住）比 catch 更有力；考试、比赛、上台前对自己说这句，气场拉满。",
+  extend:"同类：Seize the day.（把握今天）",
+  note:"片中反派的座右铭本身没错——机会来了要敢抓。"},
+ {show:"花木兰",en:"Mulan",char:"皇帝",color:"#059669",scene:"逆境成长",
+  quote:"The flower that blooms in adversity is the most rare and beautiful of all.",cn:"在逆境中绽放的花，才是最稀有、最美丽的。",
+  why:"that 定语从句 + 最高级句型；逆境成长类作文的顶级金句，全文背诵级别。",
+  extend:"仿写：The student who grows in difficulty is the strongest of all.",
+  note:"用在作文结尾，阅卷老师眼前一亮。"},
+ {show:"花木兰",en:"Mulan",char:"木须",color:"#059669",scene:"搞笑抗议",
+  quote:"Dishonor on you! Dishonor on your cow!",cn:"耻辱！你的牛也跟着耻辱！",
+  why:"木须的夸张骂法是『连坐式幽默』——把 dishonor 砸向一切，气势满分。",
+  extend:"玩笑仿写：Shame on you! Shame on your homework!",
+  note:"纯属搞笑台词，日常用来吐槽作业、闹钟，全家爆笑。"},
+ {show:"阿拉丁",en:"Aladdin",char:"Genie",color:"#7c3aed",scene:"自嘲反差",
+  quote:"Phenomenal cosmic powers! Itty bitty living space.",cn:"神力无边！蜗居一灯。",
+  why:"神灯精灵的自嘲反差：phenomenal（惊人）vs itty bitty（一丁点）——吐槽『条件有限』的幽默模板。",
+  extend:"仿写：Big dreams! Tiny budget.（梦想很大，预算很少）",
+  note:"吐槽自己住小房间、零花钱太少，万能幽默句式。"},
+ {show:"无敌破坏王",en:"Wreck-It Ralph",char:"Ralph",color:"#dc2626",scene:"发泄宣言",
+  quote:"I'm gonna wreck it!",cn:"我要砸个痛快！",
+  why:"be gonna（准备做）+ 动词原形；游戏角色的口号式宣言，发泄情绪时说它超解压。",
+  extend:"正能量版：I'm gonna ace it!（我要考个漂亮！）",
+  note:"负能量场景把动词换成 fix it / ace it / nail it，同一句话正能量化。"},
+ {show:"超能陆战队",en:"Big Hero 6",char:"Baymax",color:"#dc2626",scene:"自我介绍",
+  quote:"I am Baymax, your personal healthcare companion.",cn:"我是大白，你的私人健康顾问。",
+  why:"your personal + 身份 的自我介绍模板；说话软糯的大白靠这句开场圈粉全球。",
+  extend:"仿写：I am Qintong, your personal study buddy.（我是沁彤，你的专属学习伙伴）",
+  note:"自我介绍加 your personal + 头衔，礼貌又亲切。"}
+];
+
+/* ==================== Part 3 数据 ==================== */
+const DRILLS=[
+ {title:"早上遇见同学",scene:"校园 · 寒暄",lines:[
+   {who:"A",c:"#0d9488",en:"Hey! How's it going?",cn:"嘿！最近咋样？"},
+   {who:"B",c:"#f59e0b",en:"Pretty good. You?",cn:"挺好的。你呢？"},
+   {who:"A",c:"#0d9488",en:"Can't complain. Did you finish the English homework?",cn:"还过得去。你英语作业写完了吗？"},
+   {who:"B",c:"#f59e0b",en:"Not yet. I'll do it after lunch.",cn:"还没呢，我午饭后写。"},
+   {who:"A",c:"#0d9488",en:"Cool. Catch you later!",cn:"行，回头见！"}]},
+ {title:"约同学放学后打球",scene:"校园 · 邀约",lines:[
+   {who:"A",c:"#0d9488",en:"Yo, are you free after school?",cn:"嘿，放学有空吗？"},
+   {who:"B",c:"#f59e0b",en:"Yeah, why?",cn:"有啊，怎么了？"},
+   {who:"A",c:"#0d9488",en:"Wanna shoot some hoops?",cn:"去打会儿篮球不？"},
+   {who:"B",c:"#f59e0b",en:"Sounds good. Meet you at the court at five?",cn:"好啊，五点球场见？"},
+   {who:"A",c:"#0d9488",en:"Deal!",cn:"一言为定！"}]},
+ {title:"快餐店点餐",scene:"日常 · 点餐",lines:[
+   {who:"A",c:"#7c3aed",en:"Hi, are you ready to order?",cn:"你好，可以点餐了吗？"},
+   {who:"B",c:"#0d9488",en:"Yeah. Can I get a burger and a Coke, please?",cn:"嗯，我要一个汉堡和一杯可乐。"},
+   {who:"A",c:"#7c3aed",en:"Anything else?",cn:"还要别的吗？"},
+   {who:"B",c:"#0d9488",en:"That's it, thanks.",cn:"就这些，谢谢。"},
+   {who:"A",c:"#7c3aed",en:"It'll be right up.",cn:"马上就好。"}]},
+ {title:"向路人求助问路",scene:"日常 · 求助",lines:[
+   {who:"A",c:"#0d9488",en:"Excuse me, could you help me? I can't find the library.",cn:"打扰一下，能帮个忙吗？我找不到图书馆了。"},
+   {who:"B",c:"#f59e0b",en:"Sure. It's right behind the gym.",cn:"当然，就在体育馆正后面。"},
+   {who:"A",c:"#0d9488",en:"Oh, I see it. Thanks a lot!",cn:"哦，看到了，太谢谢了！"},
+   {who:"B",c:"#f59e0b",en:"No problem.",cn:"不客气。"}]},
+ {title:"礼貌表达不同意见",scene:"聊天 · 讨论",lines:[
+   {who:"A",c:"#f59e0b",en:"I think the movie was kind of boring.",cn:"我觉得这电影有点无聊。"},
+   {who:"B",c:"#0d9488",en:"Really? I thought it was great.",cn:"是吗？我觉得挺棒的。"},
+   {who:"A",c:"#f59e0b",en:"The ending was too slow for me.",cn:"结尾对我来说太拖沓了。"},
+   {who:"B",c:"#0d9488",en:"Fair enough. The action scenes were good, though.",cn:"有道理。不过动作戏还是挺精彩的。"}]},
+ {title:"机场值机",scene:"出国 · 机场",lines:[
+   {who:"A",c:"#7c3aed",en:"Good morning. Where are you flying today?",cn:"早上好。今天飞哪里？"},
+   {who:"B",c:"#0d9488",en:"Hi, I'm flying to New York. Here's my passport.",cn:"你好，我飞纽约。这是我的护照。"},
+   {who:"A",c:"#7c3aed",en:"Do you have any bags to check?",cn:"有行李要托运吗？"},
+   {who:"B",c:"#0d9488",en:"Just this one.",cn:"就这一件。"},
+   {who:"A",c:"#7c3aed",en:"Here's your boarding pass. Boarding starts at 9:30 at gate 12.",cn:"这是你的登机牌，9 点 30 分在 12 号登机口开始登机。"},
+   {who:"B",c:"#0d9488",en:"Thank you. Which way is security?",cn:"谢谢。安检往哪边走？"}]},
+ {title:"过海关",scene:"出国 · 海关",lines:[
+   {who:"A",c:"#7c3aed",en:"What's the purpose of your visit?",cn:"您此行的目的是什么？"},
+   {who:"B",c:"#0d9488",en:"I'm here for sightseeing.",cn:"我是来观光旅游的。"},
+   {who:"A",c:"#7c3aed",en:"How long will you be staying?",cn:"您会停留多久？"},
+   {who:"B",c:"#0d9488",en:"About ten days.",cn:"大约十天。"},
+   {who:"A",c:"#7c3aed",en:"Where will you be staying?",cn:"您住在哪里？"},
+   {who:"B",c:"#0d9488",en:"At the Hilton Hotel in downtown.",cn:"住在市中心的希尔顿酒店。"},
+   {who:"A",c:"#7c3aed",en:"Alright. Enjoy your stay.",cn:"好的，祝您旅途愉快。"}]},
+ {title:"酒店入住",scene:"出国 · 酒店",lines:[
+   {who:"A",c:"#7c3aed",en:"Good evening. How can I help you?",cn:"晚上好，有什么可以帮您？"},
+   {who:"B",c:"#0d9488",en:"Hi, I have a reservation. The name is Li Ming.",cn:"你好，我有预订，姓名是李明。"},
+   {who:"A",c:"#7c3aed",en:"Let me check... Yes, a double room for three nights?",cn:"我查一下……是的，一间双人间住三晚？"},
+   {who:"B",c:"#0d9488",en:"That's right. Could I have a room on a higher floor?",cn:"对。能给我一间高楼层的房间吗？"},
+   {who:"A",c:"#7c3aed",en:"Sure, room 1208. Breakfast is from 6:30 to 10:00 on the second floor.",cn:"可以，1208 房。早餐在二楼，6 点半到 10 点。"},
+   {who:"B",c:"#0d9488",en:"Great. Thank you so much.",cn:"太好了，非常感谢。"}]},
+ {title:"超市结账",scene:"出国 · 购物",lines:[
+   {who:"A",c:"#7c3aed",en:"Hi, did you find everything okay?",cn:"你好，东西都找到了吗？"},
+   {who:"B",c:"#0d9488",en:"Yes, thanks. Just these.",cn:"是的，谢谢，就这些。"},
+   {who:"A",c:"#7c3aed",en:"That'll be twenty-three fifty. Card or cash?",cn:"一共 23 块 5。刷卡还是现金？"},
+   {who:"B",c:"#0d9488",en:"Card, please.",cn:"刷卡。"},
+   {who:"A",c:"#7c3aed",en:"Go ahead and tap. Here's your receipt. Have a nice day!",cn:"请滴一下卡。这是您的小票。祝您愉快！"}]},
+ {title:"看医生",scene:"出国 · 就医",lines:[
+   {who:"A",c:"#dc2626",en:"What seems to be the problem?",cn:"哪里不舒服？"},
+   {who:"B",c:"#0d9488",en:"I have a sore throat and a headache. It's been like this since yesterday.",cn:"我嗓子疼、头疼，从昨天就这样。"},
+   {who:"A",c:"#dc2626",en:"Do you have a fever?",cn:"发烧吗？"},
+   {who:"B",c:"#0d9488",en:"A little. About 38 degrees.",cn:"有一点，38 度左右。"},
+   {who:"A",c:"#dc2626",en:"Open your mouth and say \"ah\"... It's a mild infection. Drink plenty of water and take this twice a day.",cn:"张嘴说『啊』……是轻度感染。多喝水，这个药一天吃两次。"},
+   {who:"B",c:"#0d9488",en:"Okay. How long should I take it?",cn:"好的，要吃多久？"},
+   {who:"A",c:"#dc2626",en:"For five days. If it gets worse, come back.",cn:"吃五天。如果加重再回来。"}]},
+ {title:"打电话找人",scene:"日常 · 电话",lines:[
+   {who:"A",c:"#f59e0b",en:"Hello?",cn:"喂？"},
+   {who:"B",c:"#0d9488",en:"Hi, this is Li Ming. Is Tom there?",cn:"嗨，我是李明。Tom 在吗？"},
+   {who:"A",c:"#f59e0b",en:"Sorry, he's not in right now.",cn:"抱歉，他现在不在。"},
+   {who:"B",c:"#0d9488",en:"Could you tell him to call me back?",cn:"能让他给我回个电话吗？"},
+   {who:"A",c:"#f59e0b",en:"Sure. Can I take your number?",cn:"可以，您号码是多少？"},
+   {who:"B",c:"#0d9488",en:"It's 138-0000-0000. Thanks for your help!",cn:"138-0000-0000。谢谢帮忙！"}]},
+ {title:"紧急求助（护照丢失）",scene:"出国 · 应急",lines:[
+   {who:"B",c:"#0d9488",en:"Excuse me, officer. I need help.",cn:"打扰一下，警官，我需要帮助。"},
+   {who:"A",c:"#1e40af",en:"What's wrong?",cn:"怎么了？"},
+   {who:"B",c:"#0d9488",en:"I lost my passport. I think someone stole my bag at the train station.",cn:"我的护照丢了。我觉得包在火车站被人偷了。"},
+   {who:"A",c:"#1e40af",en:"Okay, calm down. First, let's go to the police station and report it.",cn:"好，先冷静。第一步，我们去警局报案。"},
+   {who:"B",c:"#0d9488",en:"Will I be able to get a new passport?",cn:"我能补办新护照吗？"},
+   {who:"A",c:"#1e40af",en:"You'll need to contact your embassy. Here's the address.",cn:"你需要联系你的大使馆，这是地址。"},
+   {who:"B",c:"#0d9488",en:"Thank you so much. Is it far from here?",cn:"太感谢了。离这儿远吗？"}]}
+];
+
+/* ==================== Part 4 姐妹互动对练数据（A=姐姐 沁彤，B=妹妹 玥儿） ==================== */
+const SISTERS=[
+ {title:"早上叫妹妹起床",lines:[
+   {who:"A",c:"#2563eb",en:"Time to wake up, Yue'er!",cn:"该起床啦，玥儿！"},
+   {who:"B",c:"#f59e0b",en:"Five more minutes, please...",cn:"再让我睡五分钟嘛……"},
+   {who:"A",c:"#2563eb",en:"Come on, or we'll be late for school.",cn:"快点，不然上学要迟到了。"},
+   {who:"B",c:"#f59e0b",en:"Okay, okay. I'm getting up.",cn:"好啦好啦，我起来了。"},
+   {who:"A",c:"#2563eb",en:"Good girl. Breakfast is ready.",cn:"乖，早餐准备好了。"}]},
+ {title:"一起吃早餐",lines:[
+   {who:"A",c:"#2563eb",en:"What do you want for breakfast?",cn:"早餐想吃什么？"},
+   {who:"B",c:"#f59e0b",en:"Milk and bread, please.",cn:"牛奶和面包。"},
+   {who:"A",c:"#2563eb",en:"Here you go. Careful, the milk is hot.",cn:"给。小心，牛奶烫。"},
+   {who:"B",c:"#f59e0b",en:"Thank you, sister!",cn:"谢谢姐姐！"},
+   {who:"A",c:"#2563eb",en:"You're welcome. Eat up!",cn:"不客气，快吃吧！"}]},
+ {title:"出门前收拾书包",lines:[
+   {who:"A",c:"#2563eb",en:"Did you pack your schoolbag?",cn:"你书包收拾好了吗？"},
+   {who:"B",c:"#f59e0b",en:"I can't find my pencil!",cn:"我找不到我的铅笔了！"},
+   {who:"A",c:"#2563eb",en:"Look under the sofa.",cn:"看看沙发底下。"},
+   {who:"B",c:"#f59e0b",en:"Oh! Found it. Thanks!",cn:"哦！找到了。谢谢！"},
+   {who:"A",c:"#2563eb",en:"Let's go. The bus is coming.",cn:"走吧，公交车来了。"}]},
+ {title:"分享零食",lines:[
+   {who:"B",c:"#f59e0b",en:"What are you eating?",cn:"你在吃什么呀？"},
+   {who:"A",c:"#2563eb",en:"Chocolate. Want some?",cn:"巧克力。要尝点吗？"},
+   {who:"B",c:"#f59e0b",en:"Yes, please! Can I have one more?",cn:"要！能再吃一个吗？"},
+   {who:"A",c:"#2563eb",en:"Sure. But don't tell Mom.",cn:"可以，但别告诉妈妈。"},
+   {who:"B",c:"#f59e0b",en:"Deal!",cn:"一言为定！"}]},
+ {title:"一起做作业",lines:[
+   {who:"B",c:"#f59e0b",en:"Sister, I don't know this word.",cn:"姐姐，我不认识这个单词。"},
+   {who:"A",c:"#2563eb",en:"Let me see... It says 'apple'.",cn:"我看看……它念 apple（苹果）。"},
+   {who:"B",c:"#f59e0b",en:"Apple! I know apples!",cn:"Apple！我认识苹果！"},
+   {who:"A",c:"#2563eb",en:"Good job! Now read the whole sentence.",cn:"真棒！现在读整个句子。"},
+   {who:"B",c:"#f59e0b",en:"The apple is red.",cn:"这个苹果是红色的。"}]},
+ {title:"商量周末计划",lines:[
+   {who:"A",c:"#2563eb",en:"What should we do this weekend?",cn:"这周末咱们干点什么？"},
+   {who:"B",c:"#f59e0b",en:"Let's go to the park!",cn:"去公园吧！"},
+   {who:"A",c:"#2563eb",en:"Good idea. We can ride bikes.",cn:"好主意，我们可以骑车。"},
+   {who:"B",c:"#f59e0b",en:"And have a picnic!",cn:"还要野餐！"},
+   {who:"A",c:"#2563eb",en:"Okay, let's ask Mom.",cn:"行，去问问妈妈。"}]},
+ {title:"抢玩具吵架和好",lines:[
+   {who:"B",c:"#f59e0b",en:"That's my doll!",cn:"那是我的娃娃！"},
+   {who:"A",c:"#2563eb",en:"I had it first!",cn:"是我先拿到的！"},
+   {who:"B",c:"#f59e0b",en:"No, it's mine!",cn:"不，是我的！"},
+   {who:"A",c:"#2563eb",en:"Okay, okay. Let's take turns.",cn:"好了好了，咱们轮流玩。"},
+   {who:"B",c:"#f59e0b",en:"...Fine. You play first.",cn:"……好吧，你先玩。"},
+   {who:"A",c:"#2563eb",en:"Thanks. You're the best sister.",cn:"谢啦，你是最好的妹妹。"}]},
+ {title:"妹妹帮姐姐拿东西",lines:[
+   {who:"A",c:"#2563eb",en:"Yue'er, can you help me?",cn:"玥儿，能帮姐姐个忙吗？"},
+   {who:"B",c:"#f59e0b",en:"Sure! What is it?",cn:"当然可以！什么事？"},
+   {who:"A",c:"#2563eb",en:"Can you pass me the book on the shelf?",cn:"把书架上那本书递给我好吗？"},
+   {who:"B",c:"#f59e0b",en:"This one?",cn:"这本吗？"},
+   {who:"A",c:"#2563eb",en:"Yes, that's it. Thanks, little helper!",cn:"对，就是它。谢谢小帮手！"},
+   {who:"B",c:"#f59e0b",en:"Hehe, you're welcome!",cn:"嘿嘿，不客气！"}]},
+ {title:"下雨天在家玩",lines:[
+   {who:"B",c:"#f59e0b",en:"It's raining. I'm bored.",cn:"下雨了，好无聊啊。"},
+   {who:"A",c:"#2563eb",en:"Let's build a blanket fort!",cn:"咱们搭个毯子城堡吧！"},
+   {who:"B",c:"#f59e0b",en:"What's a fort?",cn:"什么是城堡呀？"},
+   {who:"A",c:"#2563eb",en:"A secret castle made of pillows and blankets!",cn:"就是用枕头和毯子搭的秘密城堡！"},
+   {who:"B",c:"#f59e0b",en:"Cool! Let's do it!",cn:"太酷了！快来！"}]},
+ {title:"安慰摔倒的妹妹",lines:[
+   {who:"B",c:"#f59e0b",en:"I fell down... my knee hurts.",cn:"我摔倒了……膝盖疼。"},
+   {who:"A",c:"#2563eb",en:"Oh no! Let me see. Just a little scratch.",cn:"哎呀！我看看，就蹭破一点皮。"},
+   {who:"B",c:"#f59e0b",en:"It hurts...",cn:"疼……"},
+   {who:"A",c:"#2563eb",en:"You're brave, Yue'er. Blow on it.",cn:"玥儿最勇敢了，吹一吹。"},
+   {who:"B",c:"#f59e0b",en:"Okay... All better now!",cn:"嗯……好多啦！"},
+   {who:"A",c:"#2563eb",en:"See? Brave girls don't cry for long.",cn:"看，勇敢的女孩哭一会儿就好。"}]},
+ {title:"晚上刷牙睡觉",lines:[
+   {who:"A",c:"#2563eb",en:"Time to brush your teeth.",cn:"该刷牙了。"},
+   {who:"B",c:"#f59e0b",en:"Do I have to?",cn:"一定要刷吗？"},
+   {who:"A",c:"#2563eb",en:"Yes, or the tooth bugs will come.",cn:"要，不然牙虫要来了。"},
+   {who:"B",c:"#f59e0b",en:"Scary! Okay, I'm brushing.",cn:"好可怕！我刷我刷。"},
+   {who:"A",c:"#2563eb",en:"Now one story, then lights off.",cn:"行，讲一个故事就关灯。"},
+   {who:"B",c:"#f59e0b",en:"Yay! I want the dinosaur story.",cn:"耶！我要听恐龙的故事。"}]},
+ {title:"睡前晚安",lines:[
+   {who:"B",c:"#f59e0b",en:"Sister, can I sleep with you tonight?",cn:"姐姐，今晚我能跟你睡吗？"},
+   {who:"A",c:"#2563eb",en:"Aww, scared again?",cn:"又怎么，又害怕啦？"},
+   {who:"B",c:"#f59e0b",en:"Just a little...",cn:"就一点点……"},
+   {who:"A",c:"#2563eb",en:"Okay, climb in. Good night, Yue'er.",cn:"好吧，上来吧。晚安，玥儿。"},
+   {who:"B",c:"#f59e0b",en:"Good night, sister. I love you.",cn:"晚安姐姐，我爱你。"},
+   {who:"A",c:"#2563eb",en:"Love you too.",cn:"我也爱你。"}]}
+];
+
+/* ==================== Part 4 数据 ==================== */
+const PHRASES=[
+ {cat:"✈️ 机场",color:"#0284c7",items:[
+   {en:"Where is the check-in counter?",cn:"值机柜台在哪里？"},
+   {en:"I'd like a window seat, please.",cn:"我想要一个靠窗的座位。"},
+   {en:"Is my flight on time?",cn:"我的航班准时吗？"},
+   {en:"Where do I pick up my luggage?",cn:"行李在哪里取？"},
+   {en:"My luggage didn't arrive.",cn:"我的行李没到。"}]},
+ {cat:"🏨 酒店",color:"#7c3aed",items:[
+   {en:"I have a reservation under Li Ming.",cn:"我用李明的名字订了房。"},
+   {en:"Could I get an extra towel?",cn:"能多给我一条毛巾吗？"},
+   {en:"What time is breakfast?",cn:"早餐几点开始？"},
+   {en:"The Wi-Fi isn't working.",cn:"Wi-Fi 连不上。"},
+   {en:"I'd like to check out, please.",cn:"我要退房。"}]},
+ {cat:"🍔 餐厅",color:"#ea580c",items:[
+   {en:"A table for two, please.",cn:"请给我们一张两人桌。"},
+   {en:"What do you recommend?",cn:"您有什么推荐？"},
+   {en:"Could I get this to go?",cn:"这个能打包吗？"},
+   {en:"Check, please.",cn:"请结账。"},
+   {en:"I'm allergic to peanuts.",cn:"我对花生过敏。"}]},
+ {cat:"🛒 购物",color:"#059669",items:[
+   {en:"How much is this?",cn:"这个多少钱？"},
+   {en:"Do you have this in a smaller size?",cn:"这个有小一码的吗？"},
+   {en:"I'm just looking, thanks.",cn:"我随便看看，谢谢。"},
+   {en:"Can I pay by card?",cn:"可以刷卡吗？"},
+   {en:"Could I get a receipt?",cn:"能给我一张小票吗？"}]},
+ {cat:"🚌 交通",color:"#0891b2",items:[
+   {en:"Does this bus go to downtown?",cn:"这趟公交去市区吗？"},
+   {en:"How much is the fare?",cn:"票价多少钱？"},
+   {en:"Where should I get off?",cn:"我应该在哪一站下车？"},
+   {en:"Could you take me to the airport?",cn:"能送我去机场吗？（打车）"},
+   {en:"How long does it take?",cn:"大概要多久？"}]},
+ {cat:"💊 医院药店",color:"#dc2626",items:[
+   {en:"I don't feel well.",cn:"我不太舒服。"},
+   {en:"I have a fever and a runny nose.",cn:"我发烧还流鼻涕。"},
+   {en:"I've had this cough for a week.",cn:"我咳嗽一星期了。"},
+   {en:"Do I need a prescription?",cn:"需要处方吗？"},
+   {en:"Where is the nearest pharmacy?",cn:"最近的药店在哪里？"}]},
+ {cat:"🆘 应急求助",color:"#b91c1c",items:[
+   {en:"Help!",cn:"救命！"},
+   {en:"I lost my passport.",cn:"我的护照丢了。"},
+   {en:"Someone stole my bag.",cn:"我的包被人偷了。"},
+   {en:"Where is the nearest police station?",cn:"最近的警察局在哪里？"},
+   {en:"Call an ambulance, please.",cn:"请叫救护车。"}]},
+ {cat:"💬 寒暄闲聊",color:"#0d9488",items:[
+   {en:"Lovely weather, isn't it?",cn:"天气真好，是吧？"},
+   {en:"How's your day going?",cn:"今天过得怎么样？"},
+   {en:"Any plans for the weekend?",cn:"周末有什么安排吗？"},
+   {en:"What do you do for fun?",cn:"你平时玩什么？"},
+   {en:"It was nice talking to you.",cn:"和你聊天很开心。"}]}
+];
+
+/* ==================== Part 5 数据 ==================== */
+const GUESSES=[
+ {pass:'After running 3,000 meters and staying up all night to study, Tom was <span class="blank" onclick="revealGuess(0)">exhausted</span> — he fell asleep the moment he sat down on the sofa.',
+  word:"exhausted",answer:"精疲力竭的、累瘫了的",
+  clue:"因果线索：前面跑了 3000 米、熬了通宵，后面一坐下就睡着——前后原因一拼，词义就出来了。"},
+ {pass:'My aunt is very <span class="blank" onclick="revealGuess(1)">generous</span>. Every time she visits, she brings gifts for everyone and never lets anyone else pay for dinner.',
+  word:"generous",answer:"慷慨的、大方的",
+  clue:"解释线索：后面整句都在举例（送所有人礼物、从不让别人付账）——例子就是词义的解释。"},
+ {pass:'The match was supposed to start at 3 p.m., but it rained heavily, so they decided to <span class="blank" onclick="revealGuess(2)">postpone</span> it until Saturday.',
+  word:"postpone",answer:"推迟、延期",
+  clue:"转折线索：but 前面说『原定 3 点开始』，后面下大雨——结果只能是『改到周六』，推的就是『推迟』。"},
+ {pass:'Our flight was supposed to leave at noon, but there was a big storm, so we had to <span class="blank" onclick="revealGuess(3)">wait</span> at the airport for six hours.',
+  word:"wait",answer:"等待",
+  clue:"因果线索：原定中午起飞 + 大风暴 → 在机场待了六小时——『只能等』，动词 wait 顺理成章。"},
+ {pass:'— Is this seat <span class="blank" onclick="revealGuess(4)">available</span>? — No, sorry, someone\'s sitting here. But there\'s one free by the window.',
+  word:"available",answer:"空着的、可使用的",
+  clue:"对话线索：对方回答『有人坐』『窗边还有一个空的』——一问一答拼出词义『空的』。"},
+ {pass:'The shoes I bought online were the wrong size, so I asked the shop to give me my money back. They processed the <span class="blank" onclick="revealGuess(5)">refund</span> in three days.',
+  word:"refund",answer:"退款",
+  clue:"解释线索：give me my money back（把钱退给我）——后面的名词就是这件事的名字：退款。"}
+];
+
+/* ==================== 单词词典：音标 + 释义 ==================== */
+const WORDS={
+"a":["ə","一(个)；每一"],"able":["ˈeɪbl","能够的"],"about":["əˈbaʊt","关于；大约"],"action":["ˈækʃn","行动；动作"],"address":["əˈdres","地址"],"adventure":["ədˈventʃə","冒险"],"adversity":["ədˈvɜːsəti","逆境"],"afraid":["əˈfreɪd","害怕的"],"after":["ˈɑːftə","在…之后"],"again":["əˈɡen","再次"],"agree":["əˈɡriː","同意"],"ah":["ɑː","啊（感叹）"],"ahead":["əˈhed","向前；在前面"],"airport":["ˈeəpɔːt","机场"],"aladdin":["əˈlædɪn","阿拉丁（人名）"],"all":["ɔːl","全部"],"allergic":["əˈlɜːdʒɪk","过敏的"],"alright":["ɔːlˈraɪt","好的；还行"],"always":["ˈɔːlweɪz","总是"],"am":["æm","be 的第一人称现在式"],"ambulance":["ˈæmbjələns","救护车"],"an":["æn","一(个，用于元音前)"],"and":["ænd","和"],"animal":["ˈænɪml","动物"],"anna":["ˈænə","安娜（冰雪奇缘角色）"],"any":["ˈeni","任何；一些"],"anyone":["ˈeniwʌn","任何人"],"anything":["ˈeniθɪŋ","任何事"],"anyway":["ˈeniweɪ","无论如何；反正"],"apple":["ˈæpl","苹果"],"apples":["ˈæplz","苹果（复数）"],"are":["ɑː","be 的复数现在式"],"arrive":["əˈraɪv","到达"],"ask":["ɑːsk","问；请求"],"at":["æt","在"],"awake":["əˈweɪk","醒着的"],"aww":["ɔː","哎呀（表示同情或喜爱）"],"back":["bæk","背部；回来；后面"],"bag":["bæɡ","包"],"bags":["bæɡz","包（复数）"],"bang":["bæŋ","砰；巨响"],"battlestar":["ˈbætlstɑː","战斗之星（太空堡垒卡拉狄加）"],"baymax":["ˈbeɪmæks","大白（超能陆战队角色）"],"bazinga":["bəˈzɪŋɡə","逗你玩（生活大爆炸台词）"],"be":["biː","是；存在"],"bears":["beəz","熊（复数）"],"beautiful":["ˈbjuːtɪfl","美丽的"],"been":["biːn","be 的过去分词"],"beets":["biːts","甜菜"],"before":["bɪˈfɔː","在…之前"],"behind":["bɪˈhaɪnd","在…后面"],"believe":["bɪˈliːv","相信"],"best":["best","最好的"],"better":["ˈbetə","更好的"],"beyond":["bɪˈjɒnd","超出；在…之外"],"big":["bɪɡ","大的"],"bikes":["baɪks","自行车（复数）"],"bing":["bɪŋ","兵兵（Bing Bong 前半）"],"bong":["bɒŋ","兵兵（Bing Bong 后半）"],"bit":["bɪt","一点；小片"],"bitty":["ˈbɪti","极小的"],"blanket":["ˈblæŋkɪt","毯子"],"blankets":["ˈblæŋkɪts","毯子（复数）"],"blooms":["bluːmz","开花（三单）"],"blow":["bləʊ","吹"],"boarding":["ˈbɔːdɪŋ","登机"],"book":["bʊk","书；预订"],"bored":["bɔːd","感到无聊的"],"boring":["ˈbɔːrɪŋ","令人无聊的"],"bothered":["ˈbɒðəd","被困扰的"],"brave":["breɪv","勇敢的"],"bread":["bred","面包"],"break":["breɪk","打破；休息"],"breakfast":["ˈbrekfəst","早餐"],"brooklyn":["ˈbrʊklɪn","布鲁克林（地名）"],"brush":["brʌʃ","刷"],"brushing":["ˈbrʌʃɪŋ","刷（动名词）"],"bugs":["bʌɡz","虫子（复数）"],"build":["bɪld","建造"],"burger":["ˈbɜːɡə","汉堡"],"bus":["bʌs","公交车"],"but":["bʌt","但是"],"by":["baɪ","被；在…旁边"],
+"call":["kɔːl","打电话；称呼"],"called":["kɔːld","被称为"],"calm":["kɑːm","冷静"],"can":["kæn","能；可以"],"can't":["kɑːnt","不能"],"cannot":["ˈkænɒt","不能"],"card":["kɑːd","卡片；银行卡"],"careful":["ˈkeəfl","小心的"],"cash":["kæʃ","现金"],"castle":["ˈkɑːsl","城堡"],"catch":["kætʃ","抓住；听清"],"check":["tʃek","检查；结账"],"chocolate":["ˈtʃɒklət","巧克力"],"clearly":["ˈklɪəli","清楚地"],"climb":["klaɪm","爬"],"cobra":["ˈkəʊbrə","眼镜蛇"],"coco":["ˈkəʊkəʊ","寻梦环游记（片名）"],"coffee":["ˈkɒfi","咖啡"],"coke":["kəʊk","可乐"],"cold":["kəʊld","冷的"],"come":["kʌm","来"],"coming":["ˈkʌmɪŋ","来了；即将到来"],"companion":["kəmˈpæniən","伙伴"],"complain":["kəmˈpleɪn","抱怨"],"contact":["ˈkɒntækt","联系"],"contemplation":["ˌkɒntəmˈpleɪʃn","沉思"],"cool":["kuːl","酷的；凉爽的"],"cosmic":["ˈkɒzmɪk","宇宙的"],"cough":["kɒf","咳嗽"],"could":["kʊd","能（can 的过去式）"],"counter":["ˈkaʊntə","柜台"],"court":["kɔːt","球场；法院"],"cow":["kaʊ","牛"],"crazy":["ˈkreɪzi","疯狂的"],"cry":["kraɪ","哭"],"curious":["ˈkjʊəriəs","好奇的"],
+"dad":["dæd","爸爸"],"day":["deɪ","天"],"days":["deɪz","天（复数）"],"deal":["diːl","交易；约定"],"degrees":["dɪˈɡriːz","度（温度/角度）"],"did":["dɪd","do 的过去式"],"didn't":["ˈdɪdənt","没有（did not）"],"dies":["daɪz","死亡（三单）"],"different":["ˈdɪfrənt","不同的"],"dinosaur":["ˈdaɪnəsɔː","恐龙"],"dishonor":["dɪsˈɒnə","耻辱"],"do":["duː","做"],"does":["dʌz","do 的三单"],"doesn't":["ˈdʌzənt","不做"],"doin":["ˈduːɪn","doing 的口语缩略"],"doll":["dɒl","娃娃"],"don't":["dəʊnt","不要（do not）"],"double":["ˈdʌbl","两倍的；双人的"],"down":["daʊn","向下"],"downtown":["ˌdaʊnˈtaʊn","市中心"],"dress":["dres","裙子；穿衣"],"drink":["drɪŋk","喝"],"dude":["djuːd","伙计"],
+"eat":["iːt","吃"],"eating":["ˈiːtɪŋ","吃（进行时）"],"either":["ˈaɪðə","也(否定句)；两者之一"],"else":["els","其他"],"else's":["elsɪz","其他人的（所有格）"],"elsa":["ˈelsə","艾莎（冰雪奇缘角色）"],"embassy":["ˈembəsi","大使馆"],"ending":["ˈendɪŋ","结局；结尾"],"english":["ˈɪŋɡlɪʃ","英语"],"enjoy":["ɪnˈdʒɔɪ","享受"],"enough":["ɪˈnʌf","足够"],"evening":["ˈiːvnɪŋ","晚上"],"everything":["ˈevriθɪŋ","一切"],"exactly":["ɪɡˈzæktli","正是；恰好"],"excuse":["ɪkˈskjuːz","借口；原谅"],"extra":["ˈekstrə","额外的"],"eleven":["ɪˈlevn","十一；小十一（怪奇物语角色）"],
+"fair":["feə","公平的；美丽的"],"fairest":["ˈfeərɪst","最美丽的"],"family":["ˈfæməli","家人；家庭"],"fans":["fænz","粉丝"],"far":["fɑː","远的"],"fare":["feə","票价"],"feel":["fiːl","感觉"],"fell":["fel","fall 的过去式；砍倒"],"fever":["ˈfiːvə","发烧"],"fi":["fiː","Ti-Fiti 专名部分；Wi-Fi 的 Fi"],"fifty":["ˈfɪfti","五十"],"find":["faɪnd","找到"],"finding":["ˈfaɪndɪŋ","找到（进行时）"],"fine":["faɪn","好的"],"finish":["ˈfɪnɪʃ","完成"],"first":["fɜːst","第一"],"fit":["fɪt","适合；合身"],"five":["faɪv","五"],"flight":["flaɪt","航班"],"floor":["flɔː","地板；楼层"],"flower":["ˈflaʊə","花"],"flying":["ˈflaɪɪŋ","飞（进行时）"],"food":["fuːd","食物"],"for":["fɔː","为了；对于"],"forgotten":["fəˈɡɒtn","被遗忘的"],"fort":["fɔːt","堡垒"],"found":["faʊnd","find 的过去式；建立"],"free":["friː","空闲的；自由的"],"friends":["frendz","朋友（复数）"],"from":["frɒm","从；来自"],"frozen":["ˈfrəʊzn","冰冻的；冰雪奇缘（片名）"],"full":["fʊl","满的"],"fun":["fʌn","乐趣"],"galactica":["ɡəˈlæktɪkə","卡拉狄加（太空堡垒）"],"gate":["ɡeɪt","登机口；大门"],"get":["ɡet","得到；到达"],"gets":["ɡets","得到（三单）"],"getting":["ˈɡetɪŋ","得到（进行时）"],"girl":["ɡɜːl","女孩"],"girls":["ɡɜːlz","女孩们"],"give":["ɡɪv","给"],"go":["ɡəʊ","去"],"god":["ɡɒd","神；天呐（Oh my God）"],"going":["ˈɡəʊɪŋ","去（进行时）"],"gonna":["ˈɡɒnə","将要（going to 口语）"],"good":["ɡʊd","好的"],"goodbye":["ˌɡʊdˈbaɪ","再见"],"got":["ɡɒt","get 的过去式"],"gotta":["ˈɡɒtə","必须（got to 口语）"],"great":["ɡreɪt","很棒的"],"gym":["dʒɪm","体育馆"],
+"had":["hæd","have 的过去式"],"hakuna":["hɑːˈkuːnə","哈库纳（斯瓦希里语：没有）"],"hamburger":["ˈhæmbɜːɡə","汉堡"],"hang":["hæŋ","挂；闲逛"],"hard":["hɑːd","难的；努力地"],"has":["hæz","have 的三单"],"have":["hæv","有"],"he's":["hiːz","他是"],"headache":["ˈhedeɪk","头疼"],"healthcare":["ˈhelθkeə","医疗保健"],"hear":["hɪə","听见"],"hehe":["hiːˈhiː","嘿嘿"],"hello":["həˈləʊ","你好"],"help":["help","帮助"],"helper":["ˈhelpə","帮手"],"her":["hɜː","她的；她（宾格）"],"here":["hɪə","这里"],"here's":["hɪəz","这是"],"hero":["ˈhɪərəʊ","英雄"],"hey":["heɪ","嘿"],"hi":["haɪ","嗨"],"higher":["ˈhaɪə","更高的"],"hilton":["ˈhɪltən","希尔顿（酒店名）"],"him":["hɪm","他（宾格）"],"his":["hɪz","他的"],"homework":["ˈhəʊmwɜːk","家庭作业"],"hopper":["ˈhɒpə","霍珀警长（怪奇物语角色）"],"hoops":["huːps","篮筐（shoot hoops 打篮球）"],"hot":["hɒt","热的"],"hotel":["həʊˈtel","酒店"],"house":["haʊs","房子"],"how":["haʊ","怎样"],"how's":["haʊz","是怎样"],"hurt":["hɜːt","疼；受伤"],"hurts":["hɜːts","疼（三单）"],"hustle":["ˈhʌsl","奔波；生存手段"],
+"i":["aɪ","我"],"i'd":["aɪd","我愿意"],"i'll":["aɪl","我将"],"i'm":["aɪm","我是"],"i've":["aɪv","我已经"],"idea":["aɪˈdɪə","主意"],"if":["ɪf","如果"],"in":["ɪn","在…里"],"incredibles":["ɪnˈkredəblz","超人总动员（片名）"],"infection":["ɪnˈfekʃn","感染"],"infinity":["ɪnˈfɪnəti","无限"],"inside":["ɪnˈsaɪd","里面"],"is":["ɪz","be 的三单"],"isn't":["ˈɪzənt","不是（is not）"],"it":["ɪt","它"],"it'll":["ˈɪtl","它将会"],"it's":["ɪts","它是"],"itty":["ˈɪti","微小的"],
+"jake":["dʒeɪk","杰克（神烦警探角色）"],"janice":["ˈdʒænɪs","珍妮丝（老友记角色）"],"jay":["dʒeɪ","杰（摩登家庭角色）"],"jesse":["ˈdʒesi","杰西（欢乐满屋角色）"],"jim":["dʒɪm","吉姆（办公室角色）"],"job":["dʒɒb","工作"],"joey":["ˈdʒəʊi","乔伊（老友记角色）"],"johnny":["ˈdʒɒni","约翰尼（眼镜蛇道馆角色）"],"judy":["ˈdʒuːdi","朱迪（疯狂动物城角色）"],"judgmental":["dʌdʒˈmentl","爱评判的"],"just":["dʒʌst","刚刚；只是"],
+"kai":["kaɪ","眼镜蛇道馆（Cobra Kai 专名）"],"keep":["kiːp","保持"],"kind":["kaɪnd","种类；善良的"],"king":["kɪŋ","国王"],"knee":["niː","膝盖"],"know":["nəʊ","知道"],
+"large":["lɑːdʒ","大的"],"lasso":["ˈlæsəʊ","套索；Ted Lasso 姓氏"],"late":["leɪt","迟到；晚"],"later":["ˈleɪtə","稍后"],"learn":["lɜːn","学习"],"learning":["ˈlɜːnɪŋ","学习（进行时）"],"left":["left","左边；离开（leave 过去式）"],"let":["let","让"],"let's":["lets","让我们"],"li":["liː","李（姓）"],"library":["ˈlaɪbrəri","图书馆"],"lie":["laɪ","撒谎"],"lights":["laɪts","灯"],"life's":["laɪfs","生活是（life is 的缩略）"],"like":["laɪk","喜欢；像"],"lilo":["ˈliːləʊ","莉萝（星际宝贝角色）"],"lion":["ˈlaɪən","狮子"],"little":["ˈlɪtl","小的"],"living":["ˈlɪvɪŋ","居住的"],"ll":["əl","will 的缩略尾（接在主语后）"],"lobster":["ˈlɒbstə","龙虾"],"long":["lɒŋ","长的"],"look":["lʊk","看"],"looking":["ˈlʊkɪŋ","看（进行时）"],"lost":["lɒst","丢失的"],"lot":["lɒt","许多"],"love":["lʌv","爱"],"lovely":["ˈlʌvli","可爱的"],"luggage":["ˈlʌɡɪdʒ","行李"],"lunch":["lʌntʃ","午饭"],
+"m":["əm","am 的缩略尾（I'm 后半）"],"made":["meɪd","make 的过去式"],"make":["meɪk","做"],"man":["mæn","男人"],"marry":["ˈmæri","嫁；娶"],"matata":["məˈtɑːtə","玛塔塔（斯瓦希里语：烦恼）"],"maui":["ˈmaʊi","毛伊（海洋奇缘角色）"],"me":["miː","我（宾格）"],"means":["miːnz","意思是；方式"],"meet":["miːt","遇见"],"melting":["ˈmeltɪŋ","融化"],"mercy":["ˈmɜːsi","仁慈；饶命"],"messy":["ˈmesi","乱糟糟的"],"met":["met","meet 的过去式"],"michael":["ˈmaɪkl","迈克尔（办公室角色）"],"michelle":["mɪˈʃel","米歇尔（欢乐满屋角色）"],"mild":["maɪld","轻度的"],"milk":["mɪlk","牛奶"],"mine":["maɪn","我的（名词性）"],"ming":["mɪŋ","明（Li Ming 名）"],"minutes":["ˈmɪnɪts","分钟"],"mirror":["ˈmɪrə","镜子"],"mistakes":["mɪˈsteɪks","错误（复数）"],"moana":["məʊˈɑːnə","莫阿娜（海洋奇缘角色）"],"modern":["ˈmɒdn","摩登的（摩登家庭片名）"],"mom":["mɒm","妈妈"],"moment":["ˈməʊmənt","时刻"],"monica":["ˈmɒnɪkə","莫妮卡（老友记角色）"],"moon":["muːn","月亮"],"more":["mɔː","更多"],"morning":["ˈmɔːnɪŋ","早晨"],"mornings":["ˈmɔːnɪŋz","早晨（复数）"],"most":["məʊst","最"],"mother":["ˈmʌðə","母亲"],"mouth":["maʊθ","嘴"],"movie":["ˈmuːvi","电影"],"much":["mʌtʃ","很多"],"mulan":["məˈlæn","花木兰（人名/片名）"],"my":["maɪ","我的"],
+"name":["neɪm","名字"],"nearest":["ˈnɪərɪst","最近的"],"need":["niːd","需要"],"needs":["niːdz","需要（三单）"],"nemo":["ˈniːməʊ","尼莫（海底总动员角色）"],"never":["ˈnevə","从不"],"new":["njuː","新的"],"nice":["naɪs","好的"],"nick":["nɪk","尼克（疯狂动物城角色）"],"night":["naɪt","夜晚"],"nights":["naɪts","夜晚（复数）"],"no":["nəʊ","不"],"nobody":["ˈnəʊbədi","没有人"],"nose":["nəʊz","鼻子"],"not":["nɒt","不"],"now":["naʊ","现在"],"number":["ˈnʌmbə","号码；数字"],
+"of":["ɒv","的；关于"],"off":["ɒf","关掉；离开"],"office":["ˈɒfɪs","办公室；职场（The Office 片名）"],"officer":["ˈɒfɪsə","警官"],"oh":["əʊ","哦"],"ohana":["əʊˈhɑːnə","欧哈纳（夏威夷语：家人）"],"okay":["əʊˈkeɪ","好的"],"olaf":["ˈəʊlæf","雪宝（冰雪奇缘角色）"],"on":["ɒn","在…上"],"one":["wʌn","一"],"open":["ˈəʊpən","打开"],"or":["ɔː","或者"],"order":["ˈɔːdə","点单；命令"],"out":["aʊt","出去"],
+"pack":["pæk","收拾；打包"],"pain":["peɪn","疼痛"],"park":["pɑːk","公园"],"pass":["pɑːs","通过；递给"],"passport":["ˈpɑːspɔːt","护照"],"past":["pɑːst","过去"],"pay":["peɪ","付款"],"peanuts":["ˈpiːnʌts","花生"],"pencil":["ˈpensl","铅笔"],"people":["ˈpiːpl","人们"],"person":["ˈpɜːsn","人"],"personal":["ˈpɜːsənl","私人的"],"pharmacy":["ˈfɑːməsi","药店"],"phenomenal":["fəˈnɒmɪnl","惊人的"],"phil":["fɪl","菲尔（摩登家庭角色）"],"phoebe":["ˈfiːbi","菲比（老友记角色）"],"pick":["pɪk","挑；捡"],"picnic":["ˈpɪknɪk","野餐"],"pillows":["ˈpɪləʊz","枕头（复数）"],"pivot":["ˈpɪvət","旋转；支点"],"plans":["plænz","计划"],"play":["pleɪ","玩"],"please":["pliːz","请"],"plenty":["ˈplenti","大量"],"police":["pəˈliːs","警察"],"poor":["pʊə","差的；可怜的"],"powers":["ˈpaʊəz","力量（复数）"],"prescription":["prɪˈskrɪpʃn","处方"],"pretty":["ˈprɪti","漂亮的"],"princess":["ˌprɪnˈses","公主"],"problem":["ˈprɒbləm","问题"],"purpose":["ˈpɜːpəs","目的"],"putting":["ˈpʊtɪŋ","放（进行时）"],
+"quite":["kwaɪt","相当"],
+"ralph":["rælf","拉尔夫（无敌破坏王角色）"],"raining":["ˈreɪnɪŋ","下雨（进行时）"],"rare":["reə","稀有的"],"rate":["reɪt","打分；比率"],"re":["riː","are 的缩略尾（you're/we're 后半）"],"read":["riːd","读"],"ready":["ˈredi","准备好的"],"real":["rɪəl","真的"],"really":["ˈrɪəli","真正地"],"receipt":["rɪˈsiːt","小票"],"recommend":["ˌrekəˈmend","推荐"],"red":["red","红色"],"remember":["rɪˈmembə","记得"],"report":["rɪˈpɔːt","报案；报告"],"reservation":["ˌrezəˈveɪʃn","预订"],"ride":["raɪd","骑"],"right":["raɪt","右边；正确的"],"room":["ruːm","房间"],"ross":["rɒs","罗斯（老友记角色）"],"run":["rʌn","跑"],"runny":["ˈrʌni","流鼻涕的"],
+"s":["s","is/has 的缩略尾（如 it's）"],"said":["sed","say 的过去式"],"say":["seɪ","说"],"says":["sez","说（三单）"],"scale":["skeɪl","刻度；等级"],"scared":["skeəd","害怕的"],"scary":["ˈskeəri","吓人的"],"scenes":["siːnz","场景（复数）"],"school":["skuːl","学校"],"schoolbag":["ˈskuːlbæɡ","书包"],"scratch":["skrætʃ","抓痕；划伤"],"seat":["siːt","座位"],"second":["ˈsekənd","第二；秒"],"secret":["ˈsiːkrət","秘密"],"security":["sɪˈkjʊərəti","安检；保安"],"see":["siː","看见"],"seems":["siːmz","似乎"],"seize":["siːz","抓住"],"sentence":["ˈsentəns","句子"],"set":["set","设置；一套"],"share":["ʃeə","分享"],"shelf":["ʃelf","架子"],"sheldon":["ˈʃeldən","谢尔顿（生活大爆炸角色）"],"shoot":["ʃuːt","投篮；射击"],"should":["ʃʊd","应该"],"sidekick":["ˈsaɪdkɪk","伙伴；助手"],"sightseeing":["ˈsaɪtsiːɪŋ","观光"],"since":["sɪns","自从"],"sister":["ˈsɪstə","姐妹"],"six":["sɪks","六"],"size":["saɪz","尺码"],"sky's":["skaɪz","天空是"],"sleep":["sliːp","睡觉"],"slow":["sləʊ","慢的"],"slowly":["ˈsləʊli","慢地"],"smaller":["ˈsmɔːlə","更小的"],"snow":["snəʊ","雪"],"snowman":["ˈsnəʊmæn","雪人"],"so":["səʊ","所以"],"sofa":["ˈsəʊfə","沙发"],"some":["sʌm","一些"],"somehow":["ˈsʌmhau","不知怎么地"],"someone":["ˈsʌmwʌn","某人"],"something":["ˈsʌmθɪŋ","某事"],"sore":["sɔː","疼痛的"],"sorry":["ˈsɒri","抱歉"],"sounds":["saʊndz","听起来"],"space":["speɪs","空间；太空"],"speak":["spiːk","说（语言）"],"spot":["spɒt","位置；斑点"],"station":["ˈsteɪʃn","车站"],"stay":["steɪ","停留"],"starts":["stɑːts","开始（三单）"],"staying":["ˈsteɪɪŋ","停留（进行时）"],"still":["stɪl","仍然"],"stitch":["stɪtʃ","史迪奇（星际宝贝角色）；缝"],"stole":["stəʊl","偷（steal 过去式）"],"story":["ˈstɔːri","故事"],"stranger":["ˈstreɪndʒə","陌生人"],"strike":["straɪk","击打"],"sucks":["sʌks","很烂（口语）"],"suit":["suːt","套装；战衣"],"super":["ˈsuːpə","超级的"],"sure":["ʃʊə","当然"],"sweetheart":["ˈswiːthɑːt","甜心"],"swimming":["ˈswɪmɪŋ","游泳"],
+"t":["t","not 的缩略尾（如 don't/can't）"],"table":["ˈteɪbl","桌子"],"take":["teɪk","拿；带"],"talking":["ˈtɔːkɪŋ","说话（进行时）"],"tap":["tæp","轻触；滴卡"],"ted":["ted","泰德（足球教练角色）"],"teeth":["tiːθ","牙齿（复数）"],"tell":["tel","告诉"],"ten":["ten","十"],"tested":["ˈtestɪd","测试过的"],"thank":["θæŋk","感谢"],"thanks":["θæŋks","谢谢"],"that":["ðæt","那个"],"that'll":["ˈðætl","那将会"],"that's":["ðæts","那是"],"the":["ðə","这；那"],"them":["ðem","他们（宾格）"],"then":["ðen","然后"],"theory":["ˈθɪəri","理论（生活大爆炸片名）"],"there":["ðeə","那里"],"these":["ðiːz","这些"],"they":["ðeɪ","他们"],"things":["θɪŋz","东西"],"think":["θɪŋk","想；认为"],"this":["ðɪs","这个"],"though":["ðəʊ","虽然；不过"],"thought":["θɔːt","think 的过去式；想法"],"three":["θriː","三"],"throat":["θrəʊt","嗓子"],"tiger":["ˈtaɪɡə","老虎"],"time":["taɪm","时间"],"to":["tuː","到；向"],"today":["təˈdeɪ","今天"],"together":["təˈɡeðə","一起"],"tom":["tɒm","汤姆（人名）"],"ton":["tʌn","大量；吨"],"tonight":["təˈnaɪt","今晚"],"too":["tuː","也；太"],"tooth":["tuːθ","牙齿"],"towel":["ˈtaʊəl","毛巾"],"toy":["tɔɪ","玩具"],"train":["treɪn","火车"],"turns":["tɜːnz","转弯；轮流"],"twenty":["ˈtwenti","二十"],"twice":["twaɪs","两次"],"two":["tuː","二"],
+"unagi":["uːˈnɑːɡi","鳗鱼（老友记 Ross 梗）"],"under":["ˈʌndə","在…下面"],"unless":["ənˈles","除非"],"up":["ʌp","向上"],
+"ve":["v","have 的缩略尾（如 I've）"],"very":["ˈveri","很"],"visit":["ˈvɪzɪt","参观；访问"],
+"wake":["weɪk","醒来"],"wall":["wɔːl","墙"],"wanna":["ˈwɒnə","想要（want to 口语）"],"want":["wɒnt","想要"],"was":["wɒz","is 的过去式"],"water":["ˈwɔːtə","水"],"way":["weɪ","路；方式"],"we":["wiː","我们"],"we'll":["wiːl","我们将"],"we're":["wɪə","我们是"],"wear":["weə","穿"],"weather":["ˈweðə","天气"],"week":["wiːk","周"],"weekend":["ˌwiːkˈend","周末"],"welcome":["ˈwelkəm","欢迎"],"well":["wel","好地；哦"],"were":["wɜː","are 的过去式"],"what":["wɒt","什么"],"what's":["wɒts","什么是"],"where":["weə","哪里"],"where's":["weəz","哪里是"],"which":["wɪtʃ","哪个"],"white":["waɪt","白色"],"who's":["huːz","谁是"],"whole":["həʊl","整个的"],"why":["waɪ","为什么"],"wi":["waɪ","Wi-Fi（无线网络）"],"will":["wɪl","将要"],"window":["ˈwɪndəʊ","窗户"],"with":["wɪð","和；用"],"word":["wɜːd","单词"],"working":["ˈwɜːkɪŋ","工作；运转"],"world":["wɜːld","世界"],"worlds":["wɜːldz","世界（复数）"],"worse":["wɜːs","更糟的"],"worth":["wɜːθ","值得"],"would":["wʊd","会（will 的过去式）"],"wreck":["rek","破坏（无敌破坏王片名）"],"wrong":["rɒŋ","错的"],
+"yay":["jeɪ","耶"],"yeah":["jeə","是的"],"yes":["jes","是"],"yesterday":["ˈjestədeɪ","昨天"],"yet":["jet","还；然而"],"yo":["jəʊ","哟"],"york":["jɔːk","约克（New York 纽约）"],"you":["juː","你；你们"],"you'll":["juːl","你将"],"you're":["jɔː","你是"],"your":["jɔː","你的"],"yours":["jɔːz","你的（名词性）"],"yue'er":["juːˈɜː","玥儿（人名）"],
+"zootopia":["zuːˈtəʊpiə","疯狂动物城（片名）"],
+"wizard":["ˈwɪzəd","巫师"],"witch":["wɪtʃ","女巫"],"dumbledore":["ˈdʌmbldɔː","邓布利多（人名）"],"hagrid":["ˈhæɡrɪd","海格（人名）"],"snape":["sneɪp","斯内普（人名）"],"harry":["ˈhæri","哈利（人名）"],"qintong":["qìn tóng","沁彤（人名）"],"solemnly":["ˈsɒləmli","郑重地"],"swear":["sweə","发誓"],"mischief":["ˈmɪstʃɪf","恶作剧"],"managed":["ˈmænɪdʒd","完成了（manage 过去式）"],"expecto":["ekˈspektəʊ","我召唤（拉丁语咒语）"],"patronum":["pəˈtrəʊnəm","守护神（拉丁语）"],"bravery":["ˈbreɪvəri","勇气"],"enemies":["ˈenəmiz","敌人（复数）"],"pity":["ˈpɪti","怜悯"],"dead":["ded","死去的"],"choices":["ˈtʃɔɪsɪz","选择（复数）"],"abilities":["əˈbɪlətiz","能力（复数）"],"dwell":["dwel","居住；dwell on 沉湎于"],"dreams":["driːmz","梦想（复数）"],"forget":["fəˈɡet","忘记"],"happiness":["ˈhæpinəs","幸福"],"darkest":["ˈdɑːkɪst","最黑暗的"],"remembers":["rɪˈmembəz","记得（三单）"],"turn":["tɜːn","转动；turn on 打开"],"light":["laɪt","灯；光"],"takes":["teɪks","拿走；花费（三单）"],"stand":["stænd","站立；stand up to 反抗"],"truly":["ˈtruːli","真正地"],"merlin":["ˈmɜːlɪn","梅林（传奇魔法师）"],"beard":["bɪəd","胡子"],"magic":["ˈmædʒɪk","魔法"],"mission":["ˈmɪʃn","任务"],"accomplished":["əˈkʌmplɪʃt","完成了的"],"wingardium":["wɪnˈɡɑːdiəm","漂浮咒前半（拉丁语）"],"leviosa":["ˌleviˈəʊsə","漂浮咒后半（拉丁语）"],"expelliarmus":["ɪkˌspeliˈɑːməs","除你武器（咒语）"],
+"potter":["ˈpɒtə","波特（Harry Potter 姓氏）"],"star":["stɑː","星星；明星"],"our":["ˈaʊə","我们的"],"show":["ʃəʊ","展示；节目"],"than":["ðæn","比"],"actions":["ˈækʃnz","行动（复数）"],"live":["lɪv","生活；活着"],"worry":["ˈwʌri","担心"],"even":["ˈiːvn","甚至"],"times":["taɪmz","时刻（复数）；次数"],"only":["ˈəʊnli","只；仅仅"],"hope":["həʊp","希望"],"hardest":["ˈhɑːdɪst","最艰难的"],"as":["æz","作为；像…一样"],"courage":["ˈkʌrɪdʒ","勇气"],"fear":["fɪə","害怕"],"failure":["ˈfeɪljə","失败"],"test":["test","测试；考试"],"merlin's":["ˈmɜːlɪnz","梅林的（所有格）"],"hp":["eɪtʃ piː","哈利波特（Harry Potter 缩写）"],
+"sirius":["ˈsɪriəs","小天狼星（人名）"],"luna":["ˈluːnə","卢娜（人名）"],"dobby":["ˈdɒbi","多比（家养小精灵）"],"riddle":["ˈrɪdl","里德尔（姓氏）；谜语"],"trouble":["ˈtrʌbl","麻烦"],"inferiors":["ɪnˈfɪəriəz","下属（inferior 复数）"],"equals":["ˈiːkwəlz","同等的人"],"dark":["dɑːk","黑暗的"],"matters":["ˈmætəz","要紧（matter 三单）"],"act":["ækt","行动；扮演"],"sane":["seɪn","神志正常的"],"youth":["juːθ","青春；青年"],"age":["eɪdʒ","年龄"],"guilty":["ˈɡɪlti","有错的；内疚的"],"young":["jʌŋ","年轻的"],"unknown":["ˌʌnˈnəʊn","未知的事物"],"death":["deθ","死亡"],"darkness":["ˈdɑːknəs","黑暗"],"once":["wʌns","再一次；曾经"],"course":["kɔːs","课程；of course 当然"],"head":["hed","脑袋"],"earth":["ɜːθ","大地；on earth 究竟"],"words":["wɜːdz","词语（复数）"],"opinion":["əˈpɪnjən","意见；看法"],"inexhaustible":["ˌɪnɪɡˈzɔːstəbl","取之不尽的"],"source":["sɔːs","源泉；来源"],"truth":["truːθ","真相"],"terrible":["ˈterəbl","可怕的"],"thing":["θɪŋ","事物"],"therefore":["ˈðeəfɔː","因此"],"treated":["ˈtriːtɪd","对待（过去式）"],"caution":["ˈkɔːʃn","谨慎"],"socks":["sɒks","袜子（复数）"],"single":["ˈsɪŋɡl","单一的"],"pair":["peə","一双；一对"],"gone":["ɡɒn","过去了；走了"],"christmas":["ˈkrɪsməs","圣诞节"],"elf":["elf","小精灵"],"present":["ˈpreznt","现在；礼物"],"future":["ˈfjuːtʃə","未来"],"ones":["wʌnz","人们（the ones）"],"leave":["liːv","离开；留下"],"heart":["hɑːt","心脏；内心"],"difficult":["ˈdɪfɪkəlt","困难的"],"soon":["suːn","不久"],"face":["feɪs","面对；脸"],"choice":["tʃɔɪs","选择"],"between":["bɪˈtwiːn","在…之间"],"easy":["ˈiːzi","容易的"],
+"us":["ʌs","我们（宾格）"],"matter":["ˈmætə","要紧；事情"],"power":["ˈpaʊə","力量"],"dangerous":["ˈdeɪndʒərəs","危险的"],"care":["keə","小心；关心"],"treat":["triːt","对待；请客"],"books":["bʊks","书（复数）"],"master":["ˈmɑːstə","主人"],"must":["mʌst","必须"],"giving":["ˈɡɪvɪŋ","给（进行时）"],"holding":["ˈhəʊldɪŋ","握住；坚持"],"vs":["viː es","对（versus 缩写）"],"usually":["ˈjuːʒuəli","通常"],"finds":["faɪndz","找到（三单）"],"pop":["pɒp","流行的；突然出现"],"quizzes":["ˈkwɪzɪz","小测验（复数）"],"man's":["mænz","男人的（所有格）"],"he":["hiː","他"],"treats":["triːts","对待（三单）"],"waiters":["ˈweɪtəz","服务员（复数）"],"boss":["bɒs","老板"],"we've":["wiːv","我们已经"],"both":["bəʊθ","两者都"],"part":["pɑːt","部分；角色"],"choose":["tʃuːz","选择"],"result":["rɪˈzʌlt","结果"],"effort":["ˈefət","努力"],"thinks":["θɪŋks","想（三单）"],"feels":["fiːlz","感觉（三单）"],"old":["əʊld","年老的"],"men":["men","男人们"],"parents":["ˈpeərənts","父母"],"child":["tʃaɪld","孩子"],"when":["wen","当…时"],"upon":["əˈpɒn","在…之上（look upon 面对）"],"nothing":["ˈnʌθɪŋ","没有什么"],"itself":["ɪtˈself","它自己"],"impossible":["ɪmˈpɒsəbl","不可能的"],"favor":["ˈfeɪvə","帮忙；偏爱（美式）"],"sb":["ˈsʌmbədi","somebody 的词典缩写"],"happening":["ˈhæpənɪŋ","发生（进行时）"],"mean":["miːn","意思是；意味着"],"dream":["driːm","梦想"],"chasing":["ˈtʃeɪsɪŋ","追逐（进行时）"],"wisdom":["ˈwɪzdəm","智慧"]
+};
+
+/* ==================== 哈利波特金句数据 ==================== */
+const HPOT=[
+ {show:"哈利波特",en:"Harry Potter",char:"Hagrid",color:"#a16207",scene:"魔法石",
+  quote:"You're a wizard, Harry.",cn:"你是个巫师，哈利。（世界观轰塌的瞬间）",
+  why:"宣告身份的名句式；You're a + 身份 是最常用的判断句，祝贺别人时直接套用。",
+  extend:"仿写：You're a star, Qintong.（你是颗明星，沁彤）",
+  note:"wizard 男巫师，witch 女巫；哈迷打招呼可用 Merlin's beard!（梅林的胡子！）"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"密室",
+  quote:"It is our choices, Harry, that show what we truly are, far more than our abilities.",cn:"是我们的选择，哈利，决定了我们是谁，远胜过我们的能力。",
+  why:"强调句 It is...that... 的高级用法；写『选择/成长』类作文的顶级素材。",
+  extend:"仿写：It is our actions that show what we truly are.",
+  note:"it is...that 强调句是高中语法重点，此句是教科书级例句。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"魔法石",
+  quote:"It does not do to dwell on dreams and forget to live.",cn:"沉湎于梦想而忘记生活，是不可取的。",
+  why:"dwell on（沉湎于）地道动词短语；It does not do to do...（做…是不行的）正式建议句式。",
+  extend:"仿写：It does not do to worry about the past.（纠结过去是不行的）",
+  note:"劝沉迷手机/游戏的朋友，文雅又有力。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"阿兹卡班囚徒",
+  quote:"Happiness can be found even in the darkest of times, if one only remembers to turn on the light.",cn:"即使在最黑暗的时刻，也能找到幸福——只要记得点亮灯。",
+  why:"darkest of times（最黑暗的时刻）加 turn on the light（开灯）双层比喻；安慰人的满分句子。",
+  extend:"仿写：Hope can be found even in the hardest times.（最艰难时也能找到希望）",
+  note:"can be found 被动式加条件句，结构工整，适合背诵。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"魔法石",
+  quote:"It takes a great deal of bravery to stand up to our enemies, but just as much to stand up to our friends.",cn:"挺身反抗敌人需要极大的勇气，而反抗朋友需要同样多的勇气。",
+  why:"It takes...to do（做…需要…）句型加 stand up to（反抗）；勇气类作文金句。",
+  extend:"仿写：It takes courage to say sorry first.（先道歉需要勇气）",
+  note:"a great deal of 加不可数名词，表示『大量的』。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Snape",color:"#a16207",scene:"死亡圣器（上）",
+  quote:"After all this time? — Always.",cn:"这么多年了还是如此？——一直都是。（斯内普的深情）",
+  why:"全系列最催泪对白；Always 一个词回答，胜过千言万语；写『长情/坚持』可用。",
+  extend:"仿写：Still believe in magic? — Always.（还相信魔法吗？——永远相信）",
+  note:"HP 迷暗号级台词，对暗号必备。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"死亡圣器（下）",
+  quote:"Do not pity the dead, Harry. Pity the living.",cn:"不要怜悯死者，哈利。怜悯活着的人吧。",
+  why:"祈使句对比结构；pity 作动词（怜悯）；哲理浓度高，思辨类作文可用。",
+  extend:"仿写：Do not fear failure. Learn from it.（别害怕失败，从中学习）",
+  note:"排比式哲理句，适合演讲结尾。"},
+ {show:"哈利波特",en:"Harry Potter",char:"活点地图",color:"#a16207",scene:"阿兹卡班囚徒",
+  quote:"I solemnly swear that I am up to no good.",cn:"我郑重宣誓：我绝对不怀好意。（打开地图的密语）",
+  why:"I swear that...（我发誓…）加 be up to no good（没干好事）；用庄重句式开玩笑，反差幽默。",
+  extend:"仿写：I solemnly swear that I am ready for the test.（我郑重宣誓：我准备好考试了）",
+  note:"整蛊朋友前的仪式感开场白。"},
+ {show:"哈利波特",en:"Harry Potter",char:"活点地图",color:"#a16207",scene:"阿兹卡班囚徒",
+  quote:"Mischief managed.",cn:"恶作剧完毕。（收起地图的密语）",
+  why:"mischief（恶作剧）；做完调皮事说一句收尾，有始有终。",
+  extend:"仿写：Mission accomplished.（任务完成）",
+  note:"和上一句配对使用，开启/关闭玩笑双件套。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Harry",color:"#a16207",scene:"阿兹卡班囚徒",
+  quote:"Expecto Patronum!",cn:"呼神护卫！（召唤守护神驱散摄魂怪的咒语）",
+  why:"拉丁语系咒语的最大公约数；紧张害怕时喊出来给自己壮胆，哈迷通用。",
+  extend:"同类咒语：Wingardium Leviosa（漂浮咒）/ Expelliarmus（除你武器）",
+  note:"考试前心里默念一句，安心咒。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Sirius",color:"#a16207",scene:"阿兹卡班囚徒",
+  quote:"The ones that love us never really leave us.",cn:"爱我们的人从未真正离开过我们。",
+  why:"小天狼星拍着心口说的话——ones 指代 people，定语从句 that love us 修饰；安慰失去亲人朋友的人。",
+  extend:"仿写：The ones that matter never really leave us.（重要的人从未离开）",
+  note:"庄重而温暖的句子，适合写在毕业纪念册上。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"魔法石",
+  quote:"The truth is a beautiful and terrible thing, and should therefore be treated with great caution.",cn:"真相是美丽而可怕的东西，因此必须极其谨慎地对待它。",
+  why:"therefore（因此）连接因果；treat...with caution（谨慎对待）高级搭配；思辨类作文金句。",
+  extend:"仿写：Power is a dangerous thing, and should be treated with care.（力量危险，须谨慎对待）",
+  note:"be treated with + 名词（以…方式被对待）是被动式高级用法。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"魔法石",
+  quote:"One can never have enough socks.",cn:"袜子永远不嫌多。（圣诞没收到袜子礼物的邓布利多）",
+  why:"one 泛指『一个人』，正式又幽默；enough + 名词（足够的…）句式；收礼吐槽专用。",
+  extend:"仿写：One can never have enough books.（书永远不嫌多）",
+  note:"圣诞节没收到想要的礼物时，用这句优雅吐槽。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Tom Riddle",color:"#a16207",scene:"密室",
+  quote:"Harry Potter is my past, present, and future.",cn:"哈利·波特是我的过去、现在和未来。",
+  why:"三个名词的排比（past, present, and future）；汤姆·里德尔亮出身份的名场面。",
+  extend:"仿写：English is my past, present, and future.（英语是我的过去现在和未来——学痴宣言）",
+  note:"排比三件套节奏感强，演讲和作文都好用。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dobby",color:"#a16207",scene:"密室",
+  quote:"Dobby is free!",cn:"多比自由了！（家养小精灵拿到自由时的欢呼）",
+  why:"最简单的主系表句式说出最重的分量；free 既是『自由的』也是『免费的』，双关彩蛋。",
+  extend:"配套句：Dobby has no master. Dobby is a free elf!（多比没有主人，多比是自由的精灵）",
+  note:"考完试、放假、写完作业时欢呼 Dobby is free!"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"火焰杯",
+  quote:"Soon we must all face the choice between what is right and what is easy.",cn:"很快我们都必须面对选择：是走正确的路，还是容易的路。",
+  why:"between...and...（在…与…之间）的选择句式；right vs easy 一组对比；成长类作文顶级素材。",
+  extend:"仿写：We all face the choice between giving up and holding on.（放弃与坚持之间）",
+  note:"what is right / what is easy 两个宾语从句并列，结构对称。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Harry",color:"#a16207",scene:"火焰杯",
+  quote:"I don't go looking for trouble. Trouble usually finds me.",cn:"我不去找麻烦，麻烦通常会自己找上我。",
+  why:"找麻烦 vs 麻烦找上我——主客互换的幽默；trouble 既可数又不可数，此处不可数。",
+  extend:"仿写：I don't go looking for pop quizzes. They find me.（我不找突击测验，它们找我）",
+  note:"被误会闯祸时的标准辩解台词。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Sirius",color:"#a16207",scene:"火焰杯",
+  quote:"If you want to know what a man's like, take a good look at how he treats his inferiors, not his equals.",cn:"想知道一个人是什么样，仔细看他如何对待不如他的人，而非与他平等的人。",
+  why:"if 条件句 + how 宾语从句多层嵌套；inferiors vs equals 一组反义对比；识人金句。",
+  extend:"仿写：Look at how he treats waiters, not his boss.（看他对服务员的态度，不是对老板）",
+  note:"议论文『如何识人/判断品格』的直接论据。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Sirius",color:"#a16207",scene:"凤凰社",
+  quote:"We've all got both light and dark inside us. What matters is the part we choose to act on.",cn:"我们每个人心中都有光明和黑暗。重要的是我们选择展现哪一面。",
+  why:"light and dark 隐喻善恶；What matters is...（重要的是…）是地道强调句式。",
+  extend:"仿写：What matters is not the result, but the effort.（重要的不是结果，是努力）",
+  note:"What matters is... 用在作文开头亮观点，简洁有力。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Luna",color:"#a16207",scene:"凤凰社",
+  quote:"You're just as sane as I am.",cn:"你和我一样正常。（疯姑娘卢娜的安慰）",
+  why:"as...as...（和…一样…）比较句式；just 加强语气；卢娜式呆萌安慰法。",
+  extend:"仿写：You're just as brave as I am.（你和我一样勇敢）",
+  note:"朋友自我怀疑时，这是卢娜认证过的安慰。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"凤凰社",
+  quote:"Youth cannot know how age thinks and feels. But old men are guilty if they forget what it was to be young.",cn:"年轻人无法理解老人如何思考与感受；但老人若忘记自己年轻时的模样，就是过错。",
+  why:"youth（青春）与 age（年老）对仗；be guilty（有过错）；代际沟通类话题的高级表达。",
+  extend:"仿写：Parents are guilty if they forget what it was to be a child.（父母忘记童年就有错）",
+  note:"议论文『代沟/理解』话题的直接引用素材。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"混血王子",
+  quote:"It is the unknown we fear when we look upon death and darkness, nothing more.",cn:"当我们面对死亡与黑暗时，恐惧的只是未知本身，仅此而已。",
+  why:"强调句 It is...we fear；the unknown（未知事物）名词化用法；nothing more（仅此而已）收尾利落。",
+  extend:"仿写：It is failure itself we fear, nothing more.（我们怕的只是失败本身）",
+  note:"名词化 the unknown / the impossible 是高级写作技巧。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"混血王子",
+  quote:"Once again, I must ask too much of you, Harry.",cn:"哈利，我不得不再一次对你提出过多要求。",
+  why:"ask...of sb.（向某人要求…）搭配；once again（再一次）；长辈郑重托付的语气模板。",
+  extend:"仿写：Once again, I must ask a favor of you.（我得再请你帮个忙）",
+  note:"郑重请求别人帮忙时的开场，比 please help me 高级得多。"},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"死亡圣器（下）",
+  quote:"Of course it is happening inside your head, but why on earth should that mean it is not real?",cn:"这当然是发生在你脑海里的事——但仅仅因为这样，它就不真实了吗？",
+  why:"inside your head（在脑海里）vs real（真实）的哲学辨析；on earth（究竟）加强反问语气。",
+  extend:"仿写：Of course it is only a dream, but why should that mean it is not worth chasing?（梦就不值得追吗）",
+  note:"on earth 用于加强疑问词：Why on earth... / What on earth..."},
+ {show:"哈利波特",en:"Harry Potter",char:"Dumbledore",color:"#a16207",scene:"死亡圣器（下）",
+  quote:"Words are our most inexhaustible source of magic.",cn:"语言是我们最取之不尽的魔法源泉。",
+  why:"inexhaustible（取之不尽的）高级词汇；source of...（…的源泉）；写『阅读/语言力量』的完美引用。",
+  extend:"仿写：Books are our most inexhaustible source of wisdom.（书籍是智慧之源）",
+  note:"英语作文引用这句，直接升华主题。"}
+];
+/* ==================== 场景关联：对比实验室 → 后续训练 ==================== */
+const SC_LINKS={
+ invite:[["🏀 实战：约同学打球","drill1"],["🌳 姐妹：商量周末计划","sis5"]],
+ thanks:[["🍫 姐妹：分享零食","sis3"]],
+ pardon:[["✈️ 实战：机场值机","drill5"]],
+ agree:[["💬 实战：礼貌表达不同意见","drill4"]],
+ bye:[["🌙 姐妹：睡前晚安","sis11"],["💬 速查：寒暄闲聊","pbc7"]],
+ order:[["🍔 实战：快餐店点餐","drill2"],["🍴 速查：餐厅用语","pbc2"]],
+ directions:[["🗺️ 实战：向路人问路","drill3"],["🚌 速查：交通用语","pbc4"]],
+ compliment:[["🪞 金句：白雪公主照镜子","d11"],["💬 实战：礼貌表达不同意见","drill4"]],
+ apologize:[["🏥 实战：看医生","drill9"],["🆘 速查：应急求助","pbc6"]],
+ phone:[["📞 实战：打电话找人","drill10"]]
+};
+
+/* ==================== 点词发音：分词 + 弹窗 ==================== */
+let wdCur="",wdSent="";
+function wordTap(sp){
+  wdCur=sp.dataset.w;
+  wdSent=sp.dataset.s||"";
+  document.getElementById("wdWord").textContent=sp.textContent;
+  const e=WORDS[wdCur];
+  document.getElementById("wdIpa").textContent=e?e[0]:"—";
+  document.getElementById("wdMean").textContent=e?e[1]:"词库暂未收录（可能是人名、剧名或词形变化），点下方喇叭听发音";
+  document.getElementById("wdMask").classList.add("open");
+  document.getElementById("wdPanel").classList.add("open");
+}
+function closeWord(){document.getElementById("wdMask").classList.remove("open");document.getElementById("wdPanel").classList.remove("open");}
+function tagWords(root){
+  if(!root||!document.createTreeWalker){return;}
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(!n.nodeValue||!/[A-Za-z]/.test(n.nodeValue)){return NodeFilter.FILTER_REJECT;}
+    let p=n.parentNode;
+    while(p){if(p.nodeType===1&&(p.classList.contains("wd")||p.tagName==="SCRIPT"||p.tagName==="STYLE"||p.tagName==="BUTTON")){return NodeFilter.FILTER_REJECT;}p=p.parentNode;}
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  const nodes=[];let n;
+  while(n=walker.nextNode()){nodes.push(n);}
+  nodes.forEach(function(node){
+    const text=node.nodeValue;
+    const frag=document.createDocumentFragment();
+    let last=0;
+    const parts=text.match(/[^.!?]+[.!?]*/g)||[text];
+    let cursor=0;
+    parts.forEach(function(part){
+      const off0=cursor;cursor+=part.length;
+      const sent=part.trim().replace(/^["'“‘]+|["'”’]+$/g,"");
+      const lre=/[A-Za-z][A-Za-z']*/g;
+      let lm;
+      while((lm=lre.exec(part))){
+        const off=off0+lm.index,w=lm[0];
+        frag.appendChild(document.createTextNode(text.slice(last,off)));
+        if(w.length<2&&w.indexOf("'")<0){
+          frag.appendChild(document.createTextNode(w));
+        }else{
+          const sp=document.createElement("span");
+          sp.className="wd";
+          sp.dataset.w=w.toLowerCase().replace(/^'+|'+$/g,"");
+          sp.dataset.s=sent;
+          sp.textContent=w;
+          sp.onclick=function(ev){ev.stopPropagation();wordTap(sp);};
+          frag.appendChild(sp);
+        }
+        last=off+w.length;
+      }
+    });
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+}
+function tagAll(){
+  ["rightBubbles","quoteGrid","disneyGrid","hpGrid","drillList","sisterList","pbank","guessList"].forEach(function(id){
+    tagWords(document.getElementById(id));
+  });
+}
+
+function speak(text,rate){
+  try{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";u.rate=rate||1;
+    const vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf("en")===0;});
+    if(vs.length){u.voice=(vs.filter(function(v){return /US/i.test(v.lang);})[0])||vs[0];}
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){alert("此设备不支持语音朗读，请直接跟读文字。");}
+}
+if("speechSynthesis" in window){speechSynthesis.getVoices();}
+function pickVoice(){
+  const vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf("en")===0;});
+  return vs.length?((vs.filter(function(v){return /US/i.test(v.lang);})[0])||vs[0]):null;
+}
+function speakAll(arr,rate){
+  try{
+    speechSynthesis.cancel();
+    arr.forEach(function(t){
+      const u=new SpeechSynthesisUtterance(t);
+      u.lang="en-US";u.rate=rate||0.9;
+      const v=pickVoice();if(v){u.voice=v;}
+      speechSynthesis.speak(u);
+    });
+  }catch(e){alert("此设备不支持语音朗读，请直接跟读文字。");}
+}
+
+/* ==================== Part 1 渲染 ==================== */
+let curScenario="invite",curDim="vocab";
+function renderTabs(){
+  document.getElementById("scenarioTabs").innerHTML=SCENARIOS.map(function(s){
+    return '<div class="sc-tab'+(s.id===curScenario?" active":"")+'" onclick="selectScenario(\''+s.id+'\')">'+s.tab+'</div>';
+  }).join("");
+}
+function renderDimBar(){
+  document.getElementById("dimBar").innerHTML=DIMS.map(function(d){
+    return '<div class="dim-btn'+(d.id===curDim?" active":"")+'" onclick="selectDim(\''+d.id+'\')">'+d.name+'</div>';
+  }).join("");
+}
+function parseBubbles(html){
+  return html.replace(/<em data-d="(\w+)">([\s\S]*?)<\/em>/g,function(m,d,t){
+    return '<span class="'+(d===curDim?"hl-"+d:"")+'">'+t+'</span>';
+  });
+}
+function selectScenario(id){curScenario=id;renderTabs();renderBubbles();}
+function selectDim(dim){curDim=dim;renderDimBar();renderBubbles();}
+function renderBubbles(){
+  const sc=SCENARIOS.filter(function(s){return s.id===curScenario;})[0];
+  const rt=sc.right.replace(/<[^>]+>/g,"");
+  const spkBtns=function(t){
+    return '<div style="text-align:right;margin-top:6px"><button class="line-speak" style="width:auto;height:28px;padding:0 12px;border-radius:15px" onclick="speak(\''+escQ(t)+'\',0.9)" title="朗读">🔊 发音</button> <button class="line-speak" style="width:auto;height:28px;padding:0 12px;border-radius:15px;background:var(--accent2)" onclick="speak(\''+escQ(t)+'\',0.6)" title="慢速">🐢 慢速</button></div>';
+  };
+  document.getElementById("rightBubbles").innerHTML='<div class="bubble">'+parseBubbles(sc.right)+'</div>'+spkBtns(rt);
+  const d=sc.dims[curDim];
+  const dimName=DIMS.filter(function(x){return x.id===curDim;})[0].name;
+  document.getElementById("compareTitle").textContent="「"+sc.tab+"」× "+dimName+" — 地道要点";
+  document.getElementById("rightCompare").innerHTML=d.rt.map(function(t){return '<li><span class="dot"></span>'+t+'</li>';}).join("");
+  tagWords(document.getElementById("rightBubbles"));
+  const lk=SC_LINKS[curScenario];
+  document.getElementById("scLinks").innerHTML=lk?('<span class="idx-group-t" style="margin:0 4px 0 0">🔗 接着练：</span>'+lk.map(function(x){return '<div class="idx-chip" onclick="jumpTo(\''+x[1]+'\')">'+x[0]+'</div>';}).join("")):"";
+}
+
+/* ==================== Part 2 渲染 ==================== */
+function escQ(s){return s.replace(/'/g,"\\'");}
+function renderQuotes(){document.getElementById("quoteGrid").innerHTML=QUOTES.map(function(q,i){return buildQuoteCard(q,"q",i);}).join("");}
+function renderDisney(){document.getElementById("disneyGrid").innerHTML=DISNEY.map(function(q,i){return buildQuoteCard(q,"d",i);}).join("");}
+function renderHP(){document.getElementById("hpGrid").innerHTML=HPOT.map(function(q,i){return buildQuoteCard(q,"h",i);}).join("");}
+function buildQuoteCard(q,prefix,i){
+    const logo=q.en.split(" ").map(function(w){return w.charAt(0);}).join("");
+    return '<div class="quote-card" id="'+prefix+i+'">'
+      +'<div class="quote-head">'
+      +'<div class="show-logo" style="background:'+q.color+'">'+logo+'</div>'
+      +'<div class="show-info"><div class="show-name">《'+q.show+'》 '+q.en+'</div>'
+      +'<div class="show-meta">'+q.char+' 的经典台词</div></div>'
+      +'<div class="scene-chip">'+q.scene+'</div></div>'
+      +'<div class="quote-body">'
+      +'<div class="quote-en">"'+q.quote+'"</div>'
+      +'<div class="quote-cn">'+q.cn+'</div>'
+      +'<div class="speak-row">'
+      +'<button class="speak-btn" onclick="speak(\''+escQ(q.quote)+'\',1)">🔊 朗读</button>'
+      +'<button class="speak-btn slow" onclick="speak(\''+escQ(q.quote)+'\',0.65)">🐢 慢速</button>'
+      +'</div>'
+      +'<div class="quote-why"><b>为什么地道：</b>'+q.why+'</div>'
+      +'<div class="quote-extend"><span class="extend-label">举一反三：</span>'+q.extend+'</div>'
+      +'<div class="quote-note">💡 '+q.note+'</div>'
+      +'</div></div>';
+}
+
+/* ==================== Part 3 渲染 ==================== */
+function renderDrills(){
+  document.getElementById("drillList").innerHTML=DRILLS.map(function(d,i){
+    const lines=d.lines.map(function(l){
+      return '<div class="line">'
+        +'<div class="who" style="background:'+l.c+'">'+l.who+'</div>'
+        +'<div class="txt"><div class="en">'+l.en+'</div><div class="cn">'+l.cn+'</div></div>'
+        +'<button class="line-speak" onclick="speak(\''+escQ(l.en)+'\',0.9)" title="朗读">🔊</button>'
+        +'</div>';
+    }).join("");
+    return '<div class="drill-item'+(i===0?" open":"")+'" id="drill'+i+'">'
+      +'<div class="drill-head" onclick="document.getElementById(\'drill'+i+'\').classList.toggle(\'open\')">'
+      +'<span class="arrow">▶</span><span class="drill-title">'+(i+1)+'. '+d.title+'</span>'
+      +'<span class="drill-scene">'+d.scene+'</span></div>'
+      +'<div class="drill-body">'+lines+'</div></div>';
+  }).join("");
+}
+
+/* ==================== Part 4 姐妹互动渲染 ==================== */
+function renderSisters(){
+  document.getElementById("sisterList").innerHTML=SISTERS.map(function(d,i){
+    const lines=d.lines.map(function(l){
+      return '<div class="line">'
+        +'<div class="who" style="background:'+l.c+'">'+l.who+'</div>'
+        +'<div class="txt"><div class="en">'+l.en+'</div><div class="cn">'+l.cn+'</div></div>'
+        +'<button class="line-speak" onclick="speak(\''+escQ(l.en)+'\',0.85)" title="朗读">🔊</button>'
+        +'<button class="line-speak" style="background:var(--accent2)" onclick="speak(\''+escQ(l.en)+'\',0.6)" title="慢速">🐢</button>'
+        +'</div>';
+    }).join("");
+    const all=d.lines.map(function(l){return '\''+escQ(l.en)+'\'';}).join(",");
+    return '<div class="drill-item'+(i===0?" open":"")+'" id="sis'+i+'">'
+      +'<div class="drill-head" onclick="document.getElementById(\'sis'+i+'\').classList.toggle(\'open\')">'
+      +'<span class="arrow">▶</span><span class="drill-title">'+(i+1)+'. '+d.title+'</span>'
+      +'<button class="head-btn" onclick="event.stopPropagation();speakAll(['+all+'],0.85)">▶ 整段示范</button></div>'
+      +'<div class="drill-body">'+lines+'</div></div>';
+  }).join("");
+}
+
+/* ==================== Part 5 渲染 ==================== */
+function renderPhrases(){
+  document.getElementById("pbank").innerHTML=PHRASES.map(function(p){
+    const items=p.items.map(function(it){
+      return '<div class="pb-line">'
+        +'<div class="txt"><div class="pb-en">'+it.en+'</div><div class="pb-cn">'+it.cn+'</div></div>'
+        +'<button class="pb-speak" onclick="speak(\''+escQ(it.en)+'\',0.9)" title="朗读">🔊</button>'
+        +'</div>';
+    }).join("");
+    return '<div class="pb-cat" id="pbc'+PHRASES.indexOf(p)+'">'
+      +'<div class="pb-head" style="background:'+p.color+'">'+p.cat+' · '+p.items.length+' 句</div>'
+      +items+'</div>';
+  }).join("");
+}
+
+/* ==================== Part 6 渲染 ==================== */
+function renderGuesses(){
+  document.getElementById("guessList").innerHTML=GUESSES.map(function(g,i){
+    return '<div class="guess-item">'
+      +'<div class="guess-passage">'+g.pass+'</div>'
+      +'<div class="guess-reveal" id="guess'+i+'"><b>'+g.word+'</b> = '+g.answer+'<br>'
+      +'<span class="clue">猜词线索</span>'+g.clue+'</div></div>';
+  }).join("");
+}
+function revealGuess(i){document.getElementById("guess"+i).classList.toggle("show");}
+
+/* ==================== 内容索引 ==================== */
+const PARTS=[
+ {id:"sec1",name:"Part 1 口语对比实验室",desc:"10 个生活场景 × 5 个维度，中式直译 vs 地道说法双屏对比"},
+ {id:"sec2",name:"Part 2 经典台词精讲（80 句）",desc:"三个平级系列：美剧 25 + 哈利波特 25 + 迪士尼 30，各有按剧索引条"},
+ {id:"quoteGrid",name:"　└ 📺 美剧金句系列",desc:"25 句剧中原句"},
+ {id:"hpSec",name:"　└ ⚡ 哈利波特系列",desc:"25 句电影原句，七部全覆盖"},
+ {id:"disneyGrid",name:"　└ 🎬 迪士尼动画系列",desc:"30 句动画原句，学完直接用进生活"},
+ {id:"sec3",name:"Part 3 情境实战跟读",desc:"12 段整段对话，含机场/海关/酒店/医院等出国场景"},
+ {id:"sec4",name:"Part 4 姐妹互动对练",desc:"12 段两人对话，沁彤读 A 玥儿读 B，一起学"},
+ {id:"sec5",name:"Part 5 出国生活用语速查",desc:"8 大类 40 句，随点随读"},
+ {id:"sec6",name:"Part 6 上下文猜词站",desc:"6 题，先猜词义后看线索"}
+];
+const FUNC_CATS=[
+ {name:"🙋 打招呼 · 惊叹",match:["打招呼","表达惊讶","惊叹求饶"]},
+ {name:"📅 约人 · 邀请",match:["小心邀请"]},
+ {name:"💪 鼓励 · 坚持 · 追梦",match:["鼓励打气","求知态度","鼓励梦想","出发口号","坚持不放弃","鼓励探索","抓住机会","不服输","面对挫折","逆境成长"]},
+ {name:"🫂 安慰 · 治愈",match:["安慰朋友","放下别纠结","别担心","安慰自责的人","为朋友付出","关心别人","为爱付出"]},
+ {name:"👨‍👩‍👧 家人 · 亲情",match:["家人格言","家人告白","姐妹歪理","爱的定义","告别与思念","生活格言"]},
+ {name:"😜 吐槽 · 调侃 · 玩梗",match:["辩解","玩笑拒绝","开玩笑自夸","幽默自称","宣示习惯领地","幽默自大","搞笑自我介绍","形容天生一对","装镇定","起名字调侃","吐槽公主梗","耍帅自称","照镜子玩笑","夸张找东西","搞笑抗议","自嘲反差","自嘲不在乎","发泄宣言","劝告吐槽","保持淡定"]},
+ {name:"🗣️ 自我介绍 · 社交",match:["自我介绍","爽快答应","小心邀请"]},
+ {name:"⚡ 哈利波特金句",match:["魔法石","密室","阿兹卡班囚徒","火焰杯","凤凰社","混血王子","死亡圣器"]}
+];
+const DRILL_CATS=[
+ {name:"🏫 校园对话",key:"校园"},
+ {name:"🏠 日常对话",key:"日常"},
+ {name:"🌍 出国对话",key:"出国"}
+];
+function findQuoteTarget(match){
+  for(let i=0;i<QUOTES.length;i++){if(match.indexOf(QUOTES[i].scene)>=0){return "q"+i;}}
+  for(let i=0;i<HPOT.length;i++){if(match.indexOf(HPOT[i].scene)>=0){return "h"+i;}}
+  for(let i=0;i<DISNEY.length;i++){if(match.indexOf(DISNEY[i].scene)>=0){return "d"+i;}}
+  return null;
+}
+function renderIdx(){
+  let h='<div class="idx-group"><div class="idx-group-t">🗂 按板块跳转</div>';
+  PARTS.forEach(function(p){
+    h+='<div class="idx-part" onclick="jumpTo(\''+p.id+'\')"><div class="idx-part-name">'+p.name+'</div><div class="idx-part-desc">'+p.desc+'</div></div>';
+  });
+  h+='</div><div class="idx-group"><div class="idx-group-t">🎯 按功能学台词（美剧 + 迪士尼，跳到该类别第一金句）</div><div class="idx-chips">';
+  FUNC_CATS.forEach(function(c){
+    const t=findQuoteTarget(c.match);
+    h+='<div class="idx-chip" onclick="jumpTo(\''+t+'\')">'+c.name+'</div>';
+  });
+  h+='</div></div><div class="idx-group"><div class="idx-group-t">🎬 按场景练对话</div><div class="idx-chips">';
+  DRILL_CATS.forEach(function(c){
+    const i=DRILLS.findIndex(function(d){return d.scene.indexOf(c.key)>=0;});
+    if(i>=0){h+='<div class="idx-chip" onclick="jumpTo(\'drill'+i+'\')">'+c.name+'</div>';}
+  });
+  h+='<div class="idx-chip" onclick="jumpTo(\'sis0\')">👭 姐妹互动 12 段</div>';
+  PHRASES.forEach(function(p,i){
+    h+='<div class="idx-chip" onclick="jumpTo(\'pbc'+i+'\')">'+p.cat+'</div>';
+  });
+  h+='<div class="idx-chip" onclick="jumpTo(\'sec6\')">🧩 猜词训练 6 题</div>';
+  h+='</div></div>';
+  document.getElementById("idxBody").innerHTML=h;
+}
+function renderShowIdx(data,elId,prefix,key){
+  key=key||"show";
+  const first={};const order=[];
+  data.forEach(function(q,i){if(first[q[key]]===undefined){first[q[key]]=i;order.push(q[key]);}});
+  document.getElementById(elId).innerHTML=order.map(function(s){
+    const n=data.filter(function(q){return q[key]===s;}).length;
+    return '<div class="idx-chip" onclick="jumpTo(\''+prefix+first[s]+'\')">'+s+' ×'+n+'</div>';
+  }).join("");
+}
+function showDir(pid,el){
+  document.querySelectorAll(".dir-pane").forEach(function(p){p.classList.remove("active");});
+  document.querySelectorAll(".td-tab").forEach(function(t){t.classList.remove("active");});
+  document.getElementById(pid).classList.add("active");
+  el.classList.add("active");
+}
+function jumpScenario(sid){selectScenario(sid);jumpTo("sec1");}
+function renderDir(){
+  document.getElementById("dir1Chips").innerHTML=SCENARIOS.map(function(s){
+    return '<div class="idx-chip" onclick="jumpScenario(\''+s.id+'\')">'+s.tab+'</div>';
+  }).join("");
+}
+function openIdx(){document.getElementById("idxMask").classList.add("open");document.getElementById("idxPanel").classList.add("open");}
+function closeIdx(){document.getElementById("idxMask").classList.remove("open");document.getElementById("idxPanel").classList.remove("open");}
+const backStack=[];
+function currentY(){return window.pageYOffset||document.documentElement.scrollTop||0;}
+function backPrev(){
+  const y=backStack.length?backStack.pop():0;
+  window.scrollTo({top:y,left:0,behavior:"auto"});
+  if(!backStack.length){document.getElementById("backFab").textContent="⬆ 回顶部";}
+}
+function jumpTo(id){
+  closeIdx();
+  const t=document.getElementById(id);
+  if(!t){return;}
+  backStack.push(currentY());
+  if(backStack.length>30){backStack.shift();}
+  document.getElementById("backFab").textContent="⬅ 返回";
+  t.scrollIntoView({behavior:"auto",block:"start"});
+  t.classList.add("flash");
+  setTimeout(function(){t.classList.remove("flash");},1600);
+}
+
+/* ==================== 初始化 ==================== */
+renderTabs();renderDimBar();renderBubbles();
+renderQuotes();renderDisney();renderHP();renderDrills();renderSisters();renderPhrases();renderGuesses();renderIdx();
+renderShowIdx(QUOTES,"showIdx2","q");renderShowIdx(DISNEY,"showIdx3","d");renderShowIdx(HPOT,"showIdxHP","h","scene");
+renderShowIdx(QUOTES,"dir2Chips","q");renderShowIdx(HPOT,"dir3Chips","h","scene");renderShowIdx(DISNEY,"dir4Chips","d");
+renderDir();
+document.getElementById("wdSpeak").onclick=function(){speak(wdCur,0.85);};
+document.getElementById("wdSlow").onclick=function(){speak(wdCur,0.55);};
+document.getElementById("wdSent").onclick=function(){if(wdSent){speak(wdSent,0.9);}};
+tagAll();
+</script>
+</body>
+</html>
