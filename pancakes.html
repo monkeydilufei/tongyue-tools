@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peppa Pig · Pancakes 点读版 S1-29</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff5f8;margin:0;padding:0 0 80px}
+header{position:sticky;top:0;background:#e91e63;color:#fff;padding:10px 14px;z-index:9;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{font-size:17px;margin:0 0 6px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px}
+button{cursor:pointer;border:none;border-radius:8px;font-size:14px}
+.big{background:#fff;color:#e91e63;font-weight:bold;padding:6px 14px}
+.chk{display:flex;gap:3px;align-items:center}
+.note{font-size:11px;opacity:.92;line-height:1.5;margin-top:4px}
+#list{padding:8px;max-width:760px;margin:0 auto}
+.row{background:#fff;border:1px solid #f3d3de;border-radius:12px;margin:8px 0;padding:8px 10px;transition:box-shadow .2s}
+.row.active{box-shadow:0 0 0 2px #e91e63}
+.top{display:flex;gap:8px;align-items:flex-start}
+.play{flex:0 0 34px;height:34px;border-radius:50%;background:#e91e63;color:#fff;font-size:15px}
+.idx{flex:0 0 26px;color:#bbb;font-size:12px;padding-top:9px;text-align:right}
+.body{flex:1}
+.en{font-size:18px;line-height:1.5}
+.zh{font-size:13px;color:#888;margin-top:2px}
+.who{font-size:11px;font-weight:bold;padding:1px 6px;border-radius:6px;margin-right:6px}
+.Narrator{background:#eee;color:#666}.Peppa{background:#ffd6e4;color:#c2185b}.Mummy{background:#ffe6cc;color:#e65100}
+.Daddy{background:#d6ecff;color:#01579b}.George{background:#e3f2d6;color:#33691e}.Teddy{background:#f3e5c9;color:#795548}
+.Everyone{background:#e8d9f5;color:#6a1b9a}.Chloe{background:#fff3c4;color:#8d6e00}
+.meta{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:#aaa;flex-wrap:wrap}
+.mini{background:#f7f7f7;padding:3px 8px;font-size:12px;color:#666;border-radius:6px}
+.words{display:none;margin-top:8px;border-top:1px dashed #f3d3de;padding-top:8px}
+.words.open{display:block}
+.chip{display:inline-block;background:#fce4ec;color:#880e4f;border-radius:14px;padding:4px 10px;margin:3px;font-size:16px}
+.dict{margin-top:8px;background:#fff8e1;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6}
+.dict b{color:#e65100}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;display:none;z-index:99}
+</style>
+</head>
+<body>
+<header>
+<h1>🐷 Peppa Pig · Pancakes（S1-29）点读版</h1>
+<div class="bar">
+<button class="big" id="homeBtn" onclick="location.href='index.html'">🏠 目录</button><button class="big" id="allBtn">▶ 整集播放</button>
+<label class="chk"><input type="checkbox" id="autoNext" checked>自动接下一句</label><label class="chk"><input type="checkbox" id="calMode">🛠 校准模式</label><button class="mini" id="resetBtn">重置校准</button>
+<button class="big" id="saveBtn">💾 保存网页</button><button class="big" id="dlBtn">🎵 下载音频</button><span style="white-space:nowrap">🐢<input type="range" id="spd" min="40" max="100" step="5" value="100" style="width:90px;vertical-align:middle">🐷<button class="mini" id="spdD">−1%</button><button class="mini" id="spdI">＋1%</button><b id="spdV">100%</b></span><span id="status">已按静音点自动对齐 · 离线可用</span>
+</div>
+<div class="note">⚠️ 【自动对齐】时间轴由程序按"词数比例 + 实测静音点吸附"自动生成，未经人工逐句听音核对；个别句子可能有 1–2 秒偏差，用每句的 ◀ ▶ 微调后会自动记住。</div>
+<div style="padding:6px 14px 0"><audio id="au" controls preload="auto" style="width:100%" src="assets/peppa/Pancakes.mp3"></audio></div><div class="note" id="calHint" style="display:none;background:#fff8e1;color:#795548;border-radius:8px;padding:6px 8px;margin-top:6px">🛠 校准方法：某句对不上 → 点该句「本句起 −0.5 / +0.5」把<b>这句及以后</b>整体平移（配乐、笑声造成的整体漂移用这个，一般点 2–3 处即可）；单句细微偏差用「句 −0.1 / +0.1」。调整自动记忆，调完可关掉本模式。</div></header>
+<div id="list">
+<div class="row" id="r0">
+<div class="top"><button class="play" data-i="0">▶</button><div class="idx">1</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="0">I&#x27;m Peppa Pig.</span>
+<div class="zh">我是小猪佩奇。</div>
+<div class="meta"><span class="tm">0:00 – 0:03</span>
+<button class="mini wd" data-i="0">🔤 拆词</button><button class="mini lp" data-i="0" title="循环本句">🔁</button>
+<button class="mini ns" data-i="0" title="起点前移">◀</button><button class="mini ne" data-i="0" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="0" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="0" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="0" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="0" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="I&#x27;m">I&#x27;m</span><span class="chip" data-w="Peppa">Peppa</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r1">
+<div class="top"><button class="play" data-i="1">▶</button><div class="idx">2</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="1">This is my little brother, George.</span>
+<div class="zh">这是我弟弟乔治。</div>
+<div class="meta"><span class="tm">0:03 – 0:06</span>
+<button class="mini wd" data-i="1">🔤 拆词</button><button class="mini lp" data-i="1" title="循环本句">🔁</button>
+<button class="mini ns" data-i="1" title="起点前移">◀</button><button class="mini ne" data-i="1" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="1" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="1" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="1" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="1" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="This">This</span><span class="chip" data-w="is">is</span><span class="chip" data-w="my">my</span><span class="chip" data-w="little">little</span><span class="chip" data-w="brother">brother</span><span class="chip" data-w="George">George</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r2">
+<div class="top"><button class="play" data-i="2">▶</button><div class="idx">3</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="2">This is Mummy Pig.</span>
+<div class="zh">这是猪妈妈。</div>
+<div class="meta"><span class="tm">0:06 – 0:10</span>
+<button class="mini wd" data-i="2">🔤 拆词</button><button class="mini lp" data-i="2" title="循环本句">🔁</button>
+<button class="mini ns" data-i="2" title="起点前移">◀</button><button class="mini ne" data-i="2" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="2" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="2" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="2" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="2" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="This">This</span><span class="chip" data-w="is">is</span><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r3">
+<div class="top"><button class="play" data-i="3">▶</button><div class="idx">4</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="3">And this is Daddy Pig.</span>
+<div class="zh">这是猪爸爸。</div>
+<div class="meta"><span class="tm">0:10 – 0:16</span>
+<button class="mini wd" data-i="3">🔤 拆词</button><button class="mini lp" data-i="3" title="循环本句">🔁</button>
+<button class="mini ns" data-i="3" title="起点前移">◀</button><button class="mini ne" data-i="3" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="3" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="3" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="3" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="3" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="And">And</span><span class="chip" data-w="this">this</span><span class="chip" data-w="is">is</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r4">
+<div class="top"><button class="play" data-i="4">▶</button><div class="idx">5</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="4">Peppa Pig. Pancakes.</span>
+<div class="zh">小猪佩奇·《煎饼》</div>
+<div class="meta"><span class="tm">0:16 – 0:24</span>
+<button class="mini wd" data-i="4">🔤 拆词</button><button class="mini lp" data-i="4" title="循环本句">🔁</button>
+<button class="mini ns" data-i="4" title="起点前移">◀</button><button class="mini ne" data-i="4" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="4" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="4" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="4" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="4" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Peppa">Peppa</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="Pancakes">Pancakes</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r5">
+<div class="top"><button class="play" data-i="5">▶</button><div class="idx">6</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="5">It is teatime. And Mummy Pig has a surprise for everyone.</span>
+<div class="zh">现在是下午茶时间，猪妈妈给大家准备了一个惊喜。</div>
+<div class="meta"><span class="tm">0:24 – 0:27</span>
+<button class="mini wd" data-i="5">🔤 拆词</button><button class="mini lp" data-i="5" title="循环本句">🔁</button>
+<button class="mini ns" data-i="5" title="起点前移">◀</button><button class="mini ne" data-i="5" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="5" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="5" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="5" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="5" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="It">It</span><span class="chip" data-w="is">is</span><span class="chip" data-w="teatime">teatime</span><span class="chip" data-w="And">And</span><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="has">has</span><span class="chip" data-w="a">a</span><span class="chip" data-w="surprise">surprise</span><span class="chip" data-w="for">for</span><span class="chip" data-w="everyone">everyone</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r6">
+<div class="top"><button class="play" data-i="6">▶</button><div class="idx">7</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="6">Today is a day for pancakes!</span>
+<div class="zh">今天是吃煎饼的日子！</div>
+<div class="meta"><span class="tm">0:27 – 0:32</span>
+<button class="mini wd" data-i="6">🔤 拆词</button><button class="mini lp" data-i="6" title="循环本句">🔁</button>
+<button class="mini ns" data-i="6" title="起点前移">◀</button><button class="mini ne" data-i="6" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="6" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="6" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="6" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="6" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Today">Today</span><span class="chip" data-w="is">is</span><span class="chip" data-w="a">a</span><span class="chip" data-w="day">day</span><span class="chip" data-w="for">for</span><span class="chip" data-w="pancakes">pancakes</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r7">
+<div class="top"><button class="play" data-i="7">▶</button><div class="idx">8</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="7">Pancakes! Delicious!</span>
+<div class="zh">煎饼！太好吃了！</div>
+<div class="meta"><span class="tm">0:32 – 0:35</span>
+<button class="mini wd" data-i="7">🔤 拆词</button><button class="mini lp" data-i="7" title="循环本句">🔁</button>
+<button class="mini ns" data-i="7" title="起点前移">◀</button><button class="mini ne" data-i="7" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="7" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="7" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="7" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="7" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Pancakes">Pancakes</span><span class="chip" data-w="Delicious">Delicious</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r8">
+<div class="top"><button class="play" data-i="8">▶</button><div class="idx">9</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="8">I love pancakes!</span>
+<div class="zh">我爱吃煎饼！</div>
+<div class="meta"><span class="tm">0:35 – 0:37</span>
+<button class="mini wd" data-i="8">🔤 拆词</button><button class="mini lp" data-i="8" title="循环本句">🔁</button>
+<button class="mini ns" data-i="8" title="起点前移">◀</button><button class="mini ne" data-i="8" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="8" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="8" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="8" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="8" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="I">I</span><span class="chip" data-w="love">love</span><span class="chip" data-w="pancakes">pancakes</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r9">
+<div class="top"><button class="play" data-i="9">▶</button><div class="idx">10</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="9">Everyone loves pancakes!</span>
+<div class="zh">大家都爱吃煎饼！</div>
+<div class="meta"><span class="tm">0:37 – 0:41</span>
+<button class="mini wd" data-i="9">🔤 拆词</button><button class="mini lp" data-i="9" title="循环本句">🔁</button>
+<button class="mini ns" data-i="9" title="起点前移">◀</button><button class="mini ne" data-i="9" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="9" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="9" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="9" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="9" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Everyone">Everyone</span><span class="chip" data-w="loves">loves</span><span class="chip" data-w="pancakes">pancakes</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r10">
+<div class="top"><button class="play" data-i="10">▶</button><div class="idx">11</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="10">I&#x27;m the expert at flipping the pancakes over! Leave that to me!</span>
+<div class="zh">我可是翻面专家！交给我吧！</div>
+<div class="meta"><span class="tm">0:41 – 0:45</span>
+<button class="mini wd" data-i="10">🔤 拆词</button><button class="mini lp" data-i="10" title="循环本句">🔁</button>
+<button class="mini ns" data-i="10" title="起点前移">◀</button><button class="mini ne" data-i="10" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="10" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="10" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="10" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="10" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="I&#x27;m">I&#x27;m</span><span class="chip" data-w="the">the</span><span class="chip" data-w="expert">expert</span><span class="chip" data-w="at">at</span><span class="chip" data-w="flipping">flipping</span><span class="chip" data-w="the">the</span><span class="chip" data-w="pancakes">pancakes</span><span class="chip" data-w="over">over</span><span class="chip" data-w="Leave">Leave</span><span class="chip" data-w="that">that</span><span class="chip" data-w="to">to</span><span class="chip" data-w="me">me</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r11">
+<div class="top"><button class="play" data-i="11">▶</button><div class="idx">12</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="11">Are you sure, Daddy Pig? Last time you got a bit grumpy when you dropped the pancake on the floor.</span>
+<div class="zh">你确定吗，猪爸爸？上次你把煎饼掉到地上时还有点不高兴呢。</div>
+<div class="meta"><span class="tm">0:45 – 0:51</span>
+<button class="mini wd" data-i="11">🔤 拆词</button><button class="mini lp" data-i="11" title="循环本句">🔁</button>
+<button class="mini ns" data-i="11" title="起点前移">◀</button><button class="mini ne" data-i="11" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="11" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="11" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="11" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="11" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Are">Are</span><span class="chip" data-w="you">you</span><span class="chip" data-w="sure">sure</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="Last">Last</span><span class="chip" data-w="time">time</span><span class="chip" data-w="you">you</span><span class="chip" data-w="got">got</span><span class="chip" data-w="a">a</span><span class="chip" data-w="bit">bit</span><span class="chip" data-w="grumpy">grumpy</span><span class="chip" data-w="when">when</span><span class="chip" data-w="you">you</span><span class="chip" data-w="dropped">dropped</span><span class="chip" data-w="the">the</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="on">on</span><span class="chip" data-w="the">the</span><span class="chip" data-w="floor">floor</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r12">
+<div class="top"><button class="play" data-i="12">▶</button><div class="idx">13</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="12">I did not get grumpy. There was a problem with the frying pan.</span>
+<div class="zh">我才没有不高兴。是平底锅有问题。</div>
+<div class="meta"><span class="tm">0:51 – 0:58</span>
+<button class="mini wd" data-i="12">🔤 拆词</button><button class="mini lp" data-i="12" title="循环本句">🔁</button>
+<button class="mini ns" data-i="12" title="起点前移">◀</button><button class="mini ne" data-i="12" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="12" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="12" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="12" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="12" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="I">I</span><span class="chip" data-w="did">did</span><span class="chip" data-w="not">not</span><span class="chip" data-w="get">get</span><span class="chip" data-w="grumpy">grumpy</span><span class="chip" data-w="There">There</span><span class="chip" data-w="was">was</span><span class="chip" data-w="a">a</span><span class="chip" data-w="problem">problem</span><span class="chip" data-w="with">with</span><span class="chip" data-w="the">the</span><span class="chip" data-w="frying">frying</span><span class="chip" data-w="pan">pan</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r13">
+<div class="top"><button class="play" data-i="13">▶</button><div class="idx">14</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="13">Mummy, can we help make the pancakes, please?</span>
+<div class="zh">妈妈，我们能帮忙做煎饼吗？</div>
+<div class="meta"><span class="tm">0:58 – 1:02</span>
+<button class="mini wd" data-i="13">🔤 拆词</button><button class="mini lp" data-i="13" title="循环本句">🔁</button>
+<button class="mini ns" data-i="13" title="起点前移">◀</button><button class="mini ne" data-i="13" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="13" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="13" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="13" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="13" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="can">can</span><span class="chip" data-w="we">we</span><span class="chip" data-w="help">help</span><span class="chip" data-w="make">make</span><span class="chip" data-w="the">the</span><span class="chip" data-w="pancakes">pancakes</span><span class="chip" data-w="please">please</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r14">
+<div class="top"><button class="play" data-i="14">▶</button><div class="idx">15</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="14">Yes. You can help me make the batter. First, I put some flour in the bowl.</span>
+<div class="zh">可以，你们帮我调面糊。首先，我在碗里放一些面粉。</div>
+<div class="meta"><span class="tm">1:02 – 1:06</span>
+<button class="mini wd" data-i="14">🔤 拆词</button><button class="mini lp" data-i="14" title="循环本句">🔁</button>
+<button class="mini ns" data-i="14" title="起点前移">◀</button><button class="mini ne" data-i="14" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="14" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="14" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="14" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="14" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Yes">Yes</span><span class="chip" data-w="You">You</span><span class="chip" data-w="can">can</span><span class="chip" data-w="help">help</span><span class="chip" data-w="me">me</span><span class="chip" data-w="make">make</span><span class="chip" data-w="the">the</span><span class="chip" data-w="batter">batter</span><span class="chip" data-w="First">First</span><span class="chip" data-w="I">I</span><span class="chip" data-w="put">put</span><span class="chip" data-w="some">some</span><span class="chip" data-w="flour">flour</span><span class="chip" data-w="in">in</span><span class="chip" data-w="the">the</span><span class="chip" data-w="bowl">bowl</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r15">
+<div class="top"><button class="play" data-i="15">▶</button><div class="idx">16</div>
+<div class="body"><span class="who Everyone">Everyone</span><span class="en" data-i="15">Ooooo!</span>
+<div class="zh">哦~~~！</div>
+<div class="meta"><span class="tm">1:06 – 1:10</span>
+<button class="mini wd" data-i="15">🔤 拆词</button><button class="mini lp" data-i="15" title="循环本句">🔁</button>
+<button class="mini ns" data-i="15" title="起点前移">◀</button><button class="mini ne" data-i="15" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="15" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="15" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="15" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="15" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Ooooo">Ooooo</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r16">
+<div class="top"><button class="play" data-i="16">▶</button><div class="idx">17</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="16">Now, I add an egg. Now, the milk. And I give it all a stir.</span>
+<div class="zh">现在，我加一个鸡蛋。现在，倒牛奶。然后搅一搅。</div>
+<div class="meta"><span class="tm">1:10 – 1:20</span>
+<button class="mini wd" data-i="16">🔤 拆词</button><button class="mini lp" data-i="16" title="循环本句">🔁</button>
+<button class="mini ns" data-i="16" title="起点前移">◀</button><button class="mini ne" data-i="16" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="16" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="16" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="16" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="16" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Now">Now</span><span class="chip" data-w="I">I</span><span class="chip" data-w="add">add</span><span class="chip" data-w="an">an</span><span class="chip" data-w="egg">egg</span><span class="chip" data-w="Now">Now</span><span class="chip" data-w="the">the</span><span class="chip" data-w="milk">milk</span><span class="chip" data-w="And">And</span><span class="chip" data-w="I">I</span><span class="chip" data-w="give">give</span><span class="chip" data-w="it">it</span><span class="chip" data-w="all">all</span><span class="chip" data-w="a">a</span><span class="chip" data-w="stir">stir</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r17">
+<div class="top"><button class="play" data-i="17">▶</button><div class="idx">18</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="17">Mummy, can I stir?</span>
+<div class="zh">妈妈，我能搅吗？</div>
+<div class="meta"><span class="tm">1:20 – 1:22</span>
+<button class="mini wd" data-i="17">🔤 拆词</button><button class="mini lp" data-i="17" title="循环本句">🔁</button>
+<button class="mini ns" data-i="17" title="起点前移">◀</button><button class="mini ne" data-i="17" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="17" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="17" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="17" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="17" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="can">can</span><span class="chip" data-w="I">I</span><span class="chip" data-w="stir">stir</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r18">
+<div class="top"><button class="play" data-i="18">▶</button><div class="idx">19</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="18">Yes, of course, Peppa.</span>
+<div class="zh">当然可以，佩奇。</div>
+<div class="meta"><span class="tm">1:22 – 1:25</span>
+<button class="mini wd" data-i="18">🔤 拆词</button><button class="mini lp" data-i="18" title="循环本句">🔁</button>
+<button class="mini ns" data-i="18" title="起点前移">◀</button><button class="mini ne" data-i="18" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="18" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="18" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="18" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="18" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Yes">Yes</span><span class="chip" data-w="of">of</span><span class="chip" data-w="course">course</span><span class="chip" data-w="Peppa">Peppa</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r19">
+<div class="top"><button class="play" data-i="19">▶</button><div class="idx">20</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="19">Peppa loves stirring. George wants to stir as well.</span>
+<div class="zh">佩奇喜欢搅面糊。乔治也想搅。</div>
+<div class="meta"><span class="tm">1:25 – 1:31</span>
+<button class="mini wd" data-i="19">🔤 拆词</button><button class="mini lp" data-i="19" title="循环本句">🔁</button>
+<button class="mini ns" data-i="19" title="起点前移">◀</button><button class="mini ne" data-i="19" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="19" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="19" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="19" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="19" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Peppa">Peppa</span><span class="chip" data-w="loves">loves</span><span class="chip" data-w="stirring">stirring</span><span class="chip" data-w="George">George</span><span class="chip" data-w="wants">wants</span><span class="chip" data-w="to">to</span><span class="chip" data-w="stir">stir</span><span class="chip" data-w="as">as</span><span class="chip" data-w="well">well</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r20">
+<div class="top"><button class="play" data-i="20">▶</button><div class="idx">21</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="20">No, George, like this!</span>
+<div class="zh">不行，乔治，要像这样！</div>
+<div class="meta"><span class="tm">1:31 – 1:38</span>
+<button class="mini wd" data-i="20">🔤 拆词</button><button class="mini lp" data-i="20" title="循环本句">🔁</button>
+<button class="mini ns" data-i="20" title="起点前移">◀</button><button class="mini ne" data-i="20" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="20" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="20" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="20" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="20" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="No">No</span><span class="chip" data-w="George">George</span><span class="chip" data-w="like">like</span><span class="chip" data-w="this">this</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r21">
+<div class="top"><button class="play" data-i="21">▶</button><div class="idx">22</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="21">OK, that&#x27;s enough stirring. You two sit at the table while I cook the pancakes.</span>
+<div class="zh">好了，搅够了。你们俩坐到桌边去，我来煎煎饼。</div>
+<div class="meta"><span class="tm">1:38 – 1:52</span>
+<button class="mini wd" data-i="21">🔤 拆词</button><button class="mini lp" data-i="21" title="循环本句">🔁</button>
+<button class="mini ns" data-i="21" title="起点前移">◀</button><button class="mini ne" data-i="21" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="21" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="21" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="21" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="21" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="OK">OK</span><span class="chip" data-w="that&#x27;s">that&#x27;s</span><span class="chip" data-w="enough">enough</span><span class="chip" data-w="stirring">stirring</span><span class="chip" data-w="You">You</span><span class="chip" data-w="two">two</span><span class="chip" data-w="sit">sit</span><span class="chip" data-w="at">at</span><span class="chip" data-w="the">the</span><span class="chip" data-w="table">table</span><span class="chip" data-w="while">while</span><span class="chip" data-w="I">I</span><span class="chip" data-w="cook">cook</span><span class="chip" data-w="the">the</span><span class="chip" data-w="pancakes">pancakes</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r22">
+<div class="top"><button class="play" data-i="22">▶</button><div class="idx">23</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="22">Mummy Pig is going to flip the pancake over!</span>
+<div class="zh">猪妈妈要把煎饼翻面了！</div>
+<div class="meta"><span class="tm">1:52 – 1:54</span>
+<button class="mini wd" data-i="22">🔤 拆词</button><button class="mini lp" data-i="22" title="循环本句">🔁</button>
+<button class="mini ns" data-i="22" title="起点前移">◀</button><button class="mini ne" data-i="22" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="22" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="22" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="22" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="22" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="is">is</span><span class="chip" data-w="going">going</span><span class="chip" data-w="to">to</span><span class="chip" data-w="flip">flip</span><span class="chip" data-w="the">the</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="over">over</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r23">
+<div class="top"><button class="play" data-i="23">▶</button><div class="idx">24</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="23">Hurray!</span>
+<div class="zh">好耶！</div>
+<div class="meta"><span class="tm">1:54 – 1:58</span>
+<button class="mini wd" data-i="23">🔤 拆词</button><button class="mini lp" data-i="23" title="循环本句">🔁</button>
+<button class="mini ns" data-i="23" title="起点前移">◀</button><button class="mini ne" data-i="23" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="23" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="23" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="23" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="23" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Hurray">Hurray</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r24">
+<div class="top"><button class="play" data-i="24">▶</button><div class="idx">25</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="24">You could flip it higher, Mummy Pig.</span>
+<div class="zh">你可以抛得更高点，猪妈妈。</div>
+<div class="meta"><span class="tm">1:58 – 2:00</span>
+<button class="mini wd" data-i="24">🔤 拆词</button><button class="mini lp" data-i="24" title="循环本句">🔁</button>
+<button class="mini ns" data-i="24" title="起点前移">◀</button><button class="mini ne" data-i="24" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="24" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="24" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="24" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="24" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="You">You</span><span class="chip" data-w="could">could</span><span class="chip" data-w="flip">flip</span><span class="chip" data-w="it">it</span><span class="chip" data-w="higher">higher</span><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r25">
+<div class="top"><button class="play" data-i="25">▶</button><div class="idx">26</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="25">You can show us how when you flip your own pancake, Daddy Pig.</span>
+<div class="zh">等你自己翻面的时候，你可以示范给我们看，猪爸爸。</div>
+<div class="meta"><span class="tm">2:00 – 2:04</span>
+<button class="mini wd" data-i="25">🔤 拆词</button><button class="mini lp" data-i="25" title="循环本句">🔁</button>
+<button class="mini ns" data-i="25" title="起点前移">◀</button><button class="mini ne" data-i="25" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="25" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="25" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="25" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="25" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="You">You</span><span class="chip" data-w="can">can</span><span class="chip" data-w="show">show</span><span class="chip" data-w="us">us</span><span class="chip" data-w="how">how</span><span class="chip" data-w="when">when</span><span class="chip" data-w="you">you</span><span class="chip" data-w="flip">flip</span><span class="chip" data-w="your">your</span><span class="chip" data-w="own">own</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r26">
+<div class="top"><button class="play" data-i="26">▶</button><div class="idx">27</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="26">This first pancake is for George.</span>
+<div class="zh">第一个煎饼给乔治。</div>
+<div class="meta"><span class="tm">2:04 – 2:09</span>
+<button class="mini wd" data-i="26">🔤 拆词</button><button class="mini lp" data-i="26" title="循环本句">🔁</button>
+<button class="mini ns" data-i="26" title="起点前移">◀</button><button class="mini ne" data-i="26" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="26" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="26" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="26" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="26" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="This">This</span><span class="chip" data-w="first">first</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="is">is</span><span class="chip" data-w="for">for</span><span class="chip" data-w="George">George</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r27">
+<div class="top"><button class="play" data-i="27">▶</button><div class="idx">28</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="27">Mummy Pig pours a little syrup on George&#x27;s pancake.</span>
+<div class="zh">猪妈妈在乔治的煎饼上浇了一点糖浆。</div>
+<div class="meta"><span class="tm">2:09 – 2:13</span>
+<button class="mini wd" data-i="27">🔤 拆词</button><button class="mini lp" data-i="27" title="循环本句">🔁</button>
+<button class="mini ns" data-i="27" title="起点前移">◀</button><button class="mini ne" data-i="27" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="27" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="27" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="27" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="27" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="pours">pours</span><span class="chip" data-w="a">a</span><span class="chip" data-w="little">little</span><span class="chip" data-w="syrup">syrup</span><span class="chip" data-w="on">on</span><span class="chip" data-w="George&#x27;s">George&#x27;s</span><span class="chip" data-w="pancake">pancake</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r28">
+<div class="top"><button class="play" data-i="28">▶</button><div class="idx">29</div>
+<div class="body"><span class="who George">George</span><span class="en" data-i="28">Delicious!</span>
+<div class="zh">真好吃！</div>
+<div class="meta"><span class="tm">2:13 – 2:17</span>
+<button class="mini wd" data-i="28">🔤 拆词</button><button class="mini lp" data-i="28" title="循环本句">🔁</button>
+<button class="mini ns" data-i="28" title="起点前移">◀</button><button class="mini ne" data-i="28" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="28" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="28" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="28" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="28" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Delicious">Delicious</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r29">
+<div class="top"><button class="play" data-i="29">▶</button><div class="idx">30</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="29">This pancake is for Peppa.</span>
+<div class="zh">这个煎饼给佩奇。</div>
+<div class="meta"><span class="tm">2:17 – 2:19</span>
+<button class="mini wd" data-i="29">🔤 拆词</button><button class="mini lp" data-i="29" title="循环本句">🔁</button>
+<button class="mini ns" data-i="29" title="起点前移">◀</button><button class="mini ne" data-i="29" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="29" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="29" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="29" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="29" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="This">This</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="is">is</span><span class="chip" data-w="for">for</span><span class="chip" data-w="Peppa">Peppa</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r30">
+<div class="top"><button class="play" data-i="30">▶</button><div class="idx">31</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="30">Hurray!</span>
+<div class="zh">好耶！</div>
+<div class="meta"><span class="tm">2:19 – 2:22</span>
+<button class="mini wd" data-i="30">🔤 拆词</button><button class="mini lp" data-i="30" title="循环本句">🔁</button>
+<button class="mini ns" data-i="30" title="起点前移">◀</button><button class="mini ne" data-i="30" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="30" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="30" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="30" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="30" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Hurray">Hurray</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r31">
+<div class="top"><button class="play" data-i="31">▶</button><div class="idx">32</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="31">Hmmm... you could flip it higher, Mummy Pig.</span>
+<div class="zh">嗯……你可以抛得更高点，猪妈妈。</div>
+<div class="meta"><span class="tm">2:22 – 2:25</span>
+<button class="mini wd" data-i="31">🔤 拆词</button><button class="mini lp" data-i="31" title="循环本句">🔁</button>
+<button class="mini ns" data-i="31" title="起点前移">◀</button><button class="mini ne" data-i="31" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="31" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="31" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="31" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="31" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Hmmm">Hmmm</span><span class="chip" data-w="you">you</span><span class="chip" data-w="could">could</span><span class="chip" data-w="flip">flip</span><span class="chip" data-w="it">it</span><span class="chip" data-w="higher">higher</span><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r32">
+<div class="top"><button class="play" data-i="32">▶</button><div class="idx">33</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="32">You will get a chance to show me when you flip your own pancake, Daddy Pig.</span>
+<div class="zh">等你自己翻面的时候，你会有机会示范给我看，猪爸爸。</div>
+<div class="meta"><span class="tm">2:25 – 2:35</span>
+<button class="mini wd" data-i="32">🔤 拆词</button><button class="mini lp" data-i="32" title="循环本句">🔁</button>
+<button class="mini ns" data-i="32" title="起点前移">◀</button><button class="mini ne" data-i="32" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="32" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="32" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="32" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="32" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="You">You</span><span class="chip" data-w="will">will</span><span class="chip" data-w="get">get</span><span class="chip" data-w="a">a</span><span class="chip" data-w="chance">chance</span><span class="chip" data-w="to">to</span><span class="chip" data-w="show">show</span><span class="chip" data-w="me">me</span><span class="chip" data-w="when">when</span><span class="chip" data-w="you">you</span><span class="chip" data-w="flip">flip</span><span class="chip" data-w="your">your</span><span class="chip" data-w="own">own</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r33">
+<div class="top"><button class="play" data-i="33">▶</button><div class="idx">34</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="33">Syrup, please!</span>
+<div class="zh">请给我糖浆！</div>
+<div class="meta"><span class="tm">2:35 – 2:37</span>
+<button class="mini wd" data-i="33">🔤 拆词</button><button class="mini lp" data-i="33" title="循环本句">🔁</button>
+<button class="mini ns" data-i="33" title="起点前移">◀</button><button class="mini ne" data-i="33" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="33" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="33" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="33" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="33" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Syrup">Syrup</span><span class="chip" data-w="please">please</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r34">
+<div class="top"><button class="play" data-i="34">▶</button><div class="idx">35</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="34">Mmmmmm! Delicious!</span>
+<div class="zh">嗯~~~~~！真好吃！</div>
+<div class="meta"><span class="tm">2:37 – 2:41</span>
+<button class="mini wd" data-i="34">🔤 拆词</button><button class="mini lp" data-i="34" title="循环本句">🔁</button>
+<button class="mini ns" data-i="34" title="起点前移">◀</button><button class="mini ne" data-i="34" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="34" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="34" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="34" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="34" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Mmmmmm">Mmmmmm</span><span class="chip" data-w="Delicious">Delicious</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r35">
+<div class="top"><button class="play" data-i="35">▶</button><div class="idx">36</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="35">This pancake is for Mummy Pig.</span>
+<div class="zh">这个煎饼给猪妈妈。</div>
+<div class="meta"><span class="tm">2:41 – 2:43</span>
+<button class="mini wd" data-i="35">🔤 拆词</button><button class="mini lp" data-i="35" title="循环本句">🔁</button>
+<button class="mini ns" data-i="35" title="起点前移">◀</button><button class="mini ne" data-i="35" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="35" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="35" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="35" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="35" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="This">This</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="is">is</span><span class="chip" data-w="for">for</span><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r36">
+<div class="top"><button class="play" data-i="36">▶</button><div class="idx">37</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="36">Hurray!</span>
+<div class="zh">好耶！</div>
+<div class="meta"><span class="tm">2:43 – 2:46</span>
+<button class="mini wd" data-i="36">🔤 拆词</button><button class="mini lp" data-i="36" title="循环本句">🔁</button>
+<button class="mini ns" data-i="36" title="起点前移">◀</button><button class="mini ne" data-i="36" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="36" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="36" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="36" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="36" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Hurray">Hurray</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r37">
+<div class="top"><button class="play" data-i="37">▶</button><div class="idx">38</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="37">You still aren&#x27;t flipping them high enough, Mummy Pig.</span>
+<div class="zh">你抛得还是不够高，猪妈妈。</div>
+<div class="meta"><span class="tm">2:46 – 2:49</span>
+<button class="mini wd" data-i="37">🔤 拆词</button><button class="mini lp" data-i="37" title="循环本句">🔁</button>
+<button class="mini ns" data-i="37" title="起点前移">◀</button><button class="mini ne" data-i="37" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="37" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="37" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="37" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="37" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="You">You</span><span class="chip" data-w="still">still</span><span class="chip" data-w="aren&#x27;t">aren&#x27;t</span><span class="chip" data-w="flipping">flipping</span><span class="chip" data-w="them">them</span><span class="chip" data-w="high">high</span><span class="chip" data-w="enough">enough</span><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r38">
+<div class="top"><button class="play" data-i="38">▶</button><div class="idx">39</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="38">The next pancake is yours, Daddy Pig. So now you can show us how it should be done.</span>
+<div class="zh">下一个煎饼是你的，猪爸爸。现在你可以示范一下应该怎么做。</div>
+<div class="meta"><span class="tm">2:49 – 2:57</span>
+<button class="mini wd" data-i="38">🔤 拆词</button><button class="mini lp" data-i="38" title="循环本句">🔁</button>
+<button class="mini ns" data-i="38" title="起点前移">◀</button><button class="mini ne" data-i="38" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="38" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="38" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="38" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="38" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="The">The</span><span class="chip" data-w="next">next</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="is">is</span><span class="chip" data-w="yours">yours</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="So">So</span><span class="chip" data-w="now">now</span><span class="chip" data-w="you">you</span><span class="chip" data-w="can">can</span><span class="chip" data-w="show">show</span><span class="chip" data-w="us">us</span><span class="chip" data-w="how">how</span><span class="chip" data-w="it">it</span><span class="chip" data-w="should">should</span><span class="chip" data-w="be">be</span><span class="chip" data-w="done">done</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r39">
+<div class="top"><button class="play" data-i="39">▶</button><div class="idx">40</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="39">Mmmmmm! Delicious!</span>
+<div class="zh">嗯~~~~~！真好吃！</div>
+<div class="meta"><span class="tm">2:57 – 3:01</span>
+<button class="mini wd" data-i="39">🔤 拆词</button><button class="mini lp" data-i="39" title="循环本句">🔁</button>
+<button class="mini ns" data-i="39" title="起点前移">◀</button><button class="mini ne" data-i="39" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="39" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="39" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="39" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="39" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Mmmmmm">Mmmmmm</span><span class="chip" data-w="Delicious">Delicious</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r40">
+<div class="top"><button class="play" data-i="40">▶</button><div class="idx">41</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="40">Is everyone watching?</span>
+<div class="zh">大家都在看吗？</div>
+<div class="meta"><span class="tm">3:01 – 3:05</span>
+<button class="mini wd" data-i="40">🔤 拆词</button><button class="mini lp" data-i="40" title="循环本句">🔁</button>
+<button class="mini ns" data-i="40" title="起点前移">◀</button><button class="mini ne" data-i="40" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="40" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="40" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="40" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="40" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Is">Is</span><span class="chip" data-w="everyone">everyone</span><span class="chip" data-w="watching">watching</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r41">
+<div class="top"><button class="play" data-i="41">▶</button><div class="idx">42</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="41">The secret of making a good pancake is to flip it high into the air.</span>
+<div class="zh">做好煎饼的秘诀就是把它高高抛向空中。</div>
+<div class="meta"><span class="tm">3:05 – 3:09</span>
+<button class="mini wd" data-i="41">🔤 拆词</button><button class="mini lp" data-i="41" title="循环本句">🔁</button>
+<button class="mini ns" data-i="41" title="起点前移">◀</button><button class="mini ne" data-i="41" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="41" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="41" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="41" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="41" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="The">The</span><span class="chip" data-w="secret">secret</span><span class="chip" data-w="of">of</span><span class="chip" data-w="making">making</span><span class="chip" data-w="a">a</span><span class="chip" data-w="good">good</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="is">is</span><span class="chip" data-w="to">to</span><span class="chip" data-w="flip">flip</span><span class="chip" data-w="it">it</span><span class="chip" data-w="high">high</span><span class="chip" data-w="into">into</span><span class="chip" data-w="the">the</span><span class="chip" data-w="air">air</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r42">
+<div class="top"><button class="play" data-i="42">▶</button><div class="idx">43</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="42">One... two... three... hoopla!</span>
+<div class="zh">一……二……三……嘿！</div>
+<div class="meta"><span class="tm">3:09 – 3:20</span>
+<button class="mini wd" data-i="42">🔤 拆词</button><button class="mini lp" data-i="42" title="循环本句">🔁</button>
+<button class="mini ns" data-i="42" title="起点前移">◀</button><button class="mini ne" data-i="42" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="42" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="42" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="42" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="42" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="One">One</span><span class="chip" data-w="two">two</span><span class="chip" data-w="three">three</span><span class="chip" data-w="hoopla">hoopla</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r43">
+<div class="top"><button class="play" data-i="43">▶</button><div class="idx">44</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="43">Silly Daddy!</span>
+<div class="zh">傻爸爸！</div>
+<div class="meta"><span class="tm">3:20 – 3:22</span>
+<button class="mini wd" data-i="43">🔤 拆词</button><button class="mini lp" data-i="43" title="循环本句">🔁</button>
+<button class="mini ns" data-i="43" title="起点前移">◀</button><button class="mini ne" data-i="43" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="43" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="43" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="43" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="43" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Silly">Silly</span><span class="chip" data-w="Daddy">Daddy</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r44">
+<div class="top"><button class="play" data-i="44">▶</button><div class="idx">45</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="44">Oh... maybe that was just a bit too high.</span>
+<div class="zh">哦……也许刚才抛得稍微高了一点。</div>
+<div class="meta"><span class="tm">3:22 – 3:25</span>
+<button class="mini wd" data-i="44">🔤 拆词</button><button class="mini lp" data-i="44" title="循环本句">🔁</button>
+<button class="mini ns" data-i="44" title="起点前移">◀</button><button class="mini ne" data-i="44" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="44" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="44" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="44" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="44" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Oh">Oh</span><span class="chip" data-w="maybe">maybe</span><span class="chip" data-w="that">that</span><span class="chip" data-w="was">was</span><span class="chip" data-w="just">just</span><span class="chip" data-w="a">a</span><span class="chip" data-w="bit">bit</span><span class="chip" data-w="too">too</span><span class="chip" data-w="high">high</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r45">
+<div class="top"><button class="play" data-i="45">▶</button><div class="idx">46</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="45">What a shame, that was the last pancake.</span>
+<div class="zh">真可惜，那是最后一张煎饼了。</div>
+<div class="meta"><span class="tm">3:25 – 3:28</span>
+<button class="mini wd" data-i="45">🔤 拆词</button><button class="mini lp" data-i="45" title="循环本句">🔁</button>
+<button class="mini ns" data-i="45" title="起点前移">◀</button><button class="mini ne" data-i="45" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="45" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="45" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="45" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="45" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="What">What</span><span class="chip" data-w="a">a</span><span class="chip" data-w="shame">shame</span><span class="chip" data-w="that">that</span><span class="chip" data-w="was">was</span><span class="chip" data-w="the">the</span><span class="chip" data-w="last">last</span><span class="chip" data-w="pancake">pancake</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r46">
+<div class="top"><button class="play" data-i="46">▶</button><div class="idx">47</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="46">It should be a simple matter to get it down.</span>
+<div class="zh">要把它弄下来应该是很简单的事。</div>
+<div class="meta"><span class="tm">3:28 – 3:33</span>
+<button class="mini wd" data-i="46">🔤 拆词</button><button class="mini lp" data-i="46" title="循环本句">🔁</button>
+<button class="mini ns" data-i="46" title="起点前移">◀</button><button class="mini ne" data-i="46" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="46" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="46" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="46" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="46" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="It">It</span><span class="chip" data-w="should">should</span><span class="chip" data-w="be">be</span><span class="chip" data-w="a">a</span><span class="chip" data-w="simple">simple</span><span class="chip" data-w="matter">matter</span><span class="chip" data-w="to">to</span><span class="chip" data-w="get">get</span><span class="chip" data-w="it">it</span><span class="chip" data-w="down">down</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r47">
+<div class="top"><button class="play" data-i="47">▶</button><div class="idx">48</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="47">Oh, dear. Daddy Pig cannot reach his pancake.</span>
+<div class="zh">哦，天哪。猪爸爸够不到他的煎饼。</div>
+<div class="meta"><span class="tm">3:33 – 3:36</span>
+<button class="mini wd" data-i="47">🔤 拆词</button><button class="mini lp" data-i="47" title="循环本句">🔁</button>
+<button class="mini ns" data-i="47" title="起点前移">◀</button><button class="mini ne" data-i="47" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="47" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="47" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="47" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="47" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Oh">Oh</span><span class="chip" data-w="dear">dear</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="cannot">cannot</span><span class="chip" data-w="reach">reach</span><span class="chip" data-w="his">his</span><span class="chip" data-w="pancake">pancake</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r48">
+<div class="top"><button class="play" data-i="48">▶</button><div class="idx">49</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="48">Don&#x27;t worry, Daddy Pig. I think I know a way to get it down.</span>
+<div class="zh">别担心，猪爸爸。我想我有办法把它弄下来。</div>
+<div class="meta"><span class="tm">3:36 – 3:41</span>
+<button class="mini wd" data-i="48">🔤 拆词</button><button class="mini lp" data-i="48" title="循环本句">🔁</button>
+<button class="mini ns" data-i="48" title="起点前移">◀</button><button class="mini ne" data-i="48" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="48" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="48" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="48" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="48" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Don&#x27;t">Don&#x27;t</span><span class="chip" data-w="worry">worry</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="I">I</span><span class="chip" data-w="think">think</span><span class="chip" data-w="I">I</span><span class="chip" data-w="know">know</span><span class="chip" data-w="a">a</span><span class="chip" data-w="way">way</span><span class="chip" data-w="to">to</span><span class="chip" data-w="get">get</span><span class="chip" data-w="it">it</span><span class="chip" data-w="down">down</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r49">
+<div class="top"><button class="play" data-i="49">▶</button><div class="idx">50</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="49">Let&#x27;s go upstairs, children. This way!</span>
+<div class="zh">孩子们，上楼去。这边走！</div>
+<div class="meta"><span class="tm">3:41 – 3:47</span>
+<button class="mini wd" data-i="49">🔤 拆词</button><button class="mini lp" data-i="49" title="循环本句">🔁</button>
+<button class="mini ns" data-i="49" title="起点前移">◀</button><button class="mini ne" data-i="49" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="49" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="49" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="49" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="49" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Let&#x27;s">Let&#x27;s</span><span class="chip" data-w="go">go</span><span class="chip" data-w="upstairs">upstairs</span><span class="chip" data-w="children">children</span><span class="chip" data-w="This">This</span><span class="chip" data-w="way">way</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r50">
+<div class="top"><button class="play" data-i="50">▶</button><div class="idx">51</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="50">What is Mummy Pig planning to do?</span>
+<div class="zh">猪妈妈打算做什么呢？</div>
+<div class="meta"><span class="tm">3:47 – 3:48</span>
+<button class="mini wd" data-i="50">🔤 拆词</button><button class="mini lp" data-i="50" title="循环本句">🔁</button>
+<button class="mini ns" data-i="50" title="起点前移">◀</button><button class="mini ne" data-i="50" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="50" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="50" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="50" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="50" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="What">What</span><span class="chip" data-w="is">is</span><span class="chip" data-w="Mummy">Mummy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="planning">planning</span><span class="chip" data-w="to">to</span><span class="chip" data-w="do">do</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r51">
+<div class="top"><button class="play" data-i="51">▶</button><div class="idx">52</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="51">On the count of three, we all have to start jumping up and down.</span>
+<div class="zh">我数到三，我们就一起开始上下跳。</div>
+<div class="meta"><span class="tm">3:48 – 3:55</span>
+<button class="mini wd" data-i="51">🔤 拆词</button><button class="mini lp" data-i="51" title="循环本句">🔁</button>
+<button class="mini ns" data-i="51" title="起点前移">◀</button><button class="mini ne" data-i="51" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="51" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="51" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="51" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="51" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="On">On</span><span class="chip" data-w="the">the</span><span class="chip" data-w="count">count</span><span class="chip" data-w="of">of</span><span class="chip" data-w="three">three</span><span class="chip" data-w="we">we</span><span class="chip" data-w="all">all</span><span class="chip" data-w="have">have</span><span class="chip" data-w="to">to</span><span class="chip" data-w="start">start</span><span class="chip" data-w="jumping">jumping</span><span class="chip" data-w="up">up</span><span class="chip" data-w="and">and</span><span class="chip" data-w="down">down</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r52">
+<div class="top"><button class="play" data-i="52">▶</button><div class="idx">53</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="52">One... two... three... jump!</span>
+<div class="zh">一……二……三……跳！</div>
+<div class="meta"><span class="tm">3:55 – 4:02</span>
+<button class="mini wd" data-i="52">🔤 拆词</button><button class="mini lp" data-i="52" title="循环本句">🔁</button>
+<button class="mini ns" data-i="52" title="起点前移">◀</button><button class="mini ne" data-i="52" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="52" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="52" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="52" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="52" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="One">One</span><span class="chip" data-w="two">two</span><span class="chip" data-w="three">three</span><span class="chip" data-w="jump">jump</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r53">
+<div class="top"><button class="play" data-i="53">▶</button><div class="idx">54</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="53">What are they doing?</span>
+<div class="zh">他们在干什么？</div>
+<div class="meta"><span class="tm">4:02 – 4:13</span>
+<button class="mini wd" data-i="53">🔤 拆词</button><button class="mini lp" data-i="53" title="循环本句">🔁</button>
+<button class="mini ns" data-i="53" title="起点前移">◀</button><button class="mini ne" data-i="53" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="53" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="53" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="53" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="53" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="What">What</span><span class="chip" data-w="are">are</span><span class="chip" data-w="they">they</span><span class="chip" data-w="doing">doing</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r54">
+<div class="top"><button class="play" data-i="54">▶</button><div class="idx">55</div>
+<div class="body"><span class="who Narrator">Narrator</span><span class="en" data-i="54">It worked! Now Daddy Pig has his pancake.</span>
+<div class="zh">成功了！现在猪爸爸拿到他的煎饼了。</div>
+<div class="meta"><span class="tm">4:13 – 4:15</span>
+<button class="mini wd" data-i="54">🔤 拆词</button><button class="mini lp" data-i="54" title="循环本句">🔁</button>
+<button class="mini ns" data-i="54" title="起点前移">◀</button><button class="mini ne" data-i="54" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="54" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="54" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="54" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="54" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="It">It</span><span class="chip" data-w="worked">worked</span><span class="chip" data-w="Now">Now</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span><span class="chip" data-w="has">has</span><span class="chip" data-w="his">his</span><span class="chip" data-w="pancake">pancake</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r55">
+<div class="top"><button class="play" data-i="55">▶</button><div class="idx">56</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="55">Daddy has a pancake on his head!</span>
+<div class="zh">爸爸头上有张煎饼！</div>
+<div class="meta"><span class="tm">4:15 – 4:20</span>
+<button class="mini wd" data-i="55">🔤 拆词</button><button class="mini lp" data-i="55" title="循环本句">🔁</button>
+<button class="mini ns" data-i="55" title="起点前移">◀</button><button class="mini ne" data-i="55" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="55" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="55" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="55" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="55" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="has">has</span><span class="chip" data-w="a">a</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="on">on</span><span class="chip" data-w="his">his</span><span class="chip" data-w="head">head</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r56">
+<div class="top"><button class="play" data-i="56">▶</button><div class="idx">57</div>
+<div class="body"><span class="who Mummy">Mummy</span><span class="en" data-i="56">Syrup on your pancake, Daddy Pig?</span>
+<div class="zh">给你的煎饼浇点糖浆吗，猪爸爸？</div>
+<div class="meta"><span class="tm">4:20 – 4:22</span>
+<button class="mini wd" data-i="56">🔤 拆词</button><button class="mini lp" data-i="56" title="循环本句">🔁</button>
+<button class="mini ns" data-i="56" title="起点前移">◀</button><button class="mini ne" data-i="56" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="56" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="56" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="56" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="56" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Syrup">Syrup</span><span class="chip" data-w="on">on</span><span class="chip" data-w="your">your</span><span class="chip" data-w="pancake">pancake</span><span class="chip" data-w="Daddy">Daddy</span><span class="chip" data-w="Pig">Pig</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r57">
+<div class="top"><button class="play" data-i="57">▶</button><div class="idx">58</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="57">Yes, please.</span>
+<div class="zh">好的，谢谢。</div>
+<div class="meta"><span class="tm">4:22 – 4:27</span>
+<button class="mini wd" data-i="57">🔤 拆词</button><button class="mini lp" data-i="57" title="循环本句">🔁</button>
+<button class="mini ns" data-i="57" title="起点前移">◀</button><button class="mini ne" data-i="57" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="57" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="57" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="57" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="57" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Yes">Yes</span><span class="chip" data-w="please">please</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r58">
+<div class="top"><button class="play" data-i="58">▶</button><div class="idx">59</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="58">One... two... three... hoopla!</span>
+<div class="zh">一……二……三……嘿！</div>
+<div class="meta"><span class="tm">4:27 – 4:31</span>
+<button class="mini wd" data-i="58">🔤 拆词</button><button class="mini lp" data-i="58" title="循环本句">🔁</button>
+<button class="mini ns" data-i="58" title="起点前移">◀</button><button class="mini ne" data-i="58" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="58" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="58" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="58" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="58" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="One">One</span><span class="chip" data-w="two">two</span><span class="chip" data-w="three">three</span><span class="chip" data-w="hoopla">hoopla</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r59">
+<div class="top"><button class="play" data-i="59">▶</button><div class="idx">60</div>
+<div class="body"><span class="who Daddy">Daddy</span><span class="en" data-i="59">Mmmmmm! Delicious!</span>
+<div class="zh">嗯~~~~~！真好吃！</div>
+<div class="meta"><span class="tm">4:31 – 4:33</span>
+<button class="mini wd" data-i="59">🔤 拆词</button><button class="mini lp" data-i="59" title="循环本句">🔁</button>
+<button class="mini ns" data-i="59" title="起点前移">◀</button><button class="mini ne" data-i="59" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="59" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="59" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="59" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="59" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Mmmmmm">Mmmmmm</span><span class="chip" data-w="Delicious">Delicious</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+<div class="row" id="r60">
+<div class="top"><button class="play" data-i="60">▶</button><div class="idx">61</div>
+<div class="body"><span class="who Peppa">Peppa</span><span class="en" data-i="60">Silly Daddy.</span>
+<div class="zh">傻爸爸。</div>
+<div class="meta"><span class="tm">4:33 – 4:40</span>
+<button class="mini wd" data-i="60">🔤 拆词</button><button class="mini lp" data-i="60" title="循环本句">🔁</button>
+<button class="mini ns" data-i="60" title="起点前移">◀</button><button class="mini ne" data-i="60" title="终点后移">▶</button><div class="cal" style="display:none;margin-top:4px"><button class="mini c1" data-i="60" title="本句起点提前0.1秒">句−0.1</button><button class="mini c2" data-i="60" title="本句起点延后0.1秒">句+0.1</button><button class="mini c3" data-i="60" title="本句及以后全部提前0.5秒">本句起−0.5</button><button class="mini c4" data-i="60" title="本句及以后全部延后0.5秒">本句起+0.5</button></div></div>
+<div class="words"><div><span class="chip" data-w="Silly">Silly</span><span class="chip" data-w="Daddy">Daddy</span></div><div class="dict" style="display:none"></div></div>
+</div></div></div>
+</div>
+<noscript><div style="padding:30px;text-align:center">本页点读功能需要浏览器开启 JavaScript。<br>请用系统浏览器（Safari / Chrome / Edge）直接打开此文件。</div></noscript>
+<div class="toast" id="toast"></div>
+<script>
+if(!Element.prototype.matches){Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector}
+if(!Element.prototype.closest){Element.prototype.closest=function(s){var el=this;while(el){if(el.matches(s))return el;el=el.parentElement}return null}}
+var D={"spk": ["Narrator", "Narrator", "Narrator", "Narrator", "Narrator", "Narrator", "Mummy", "Peppa", "Daddy", "Narrator", "Daddy", "Mummy", "Daddy", "Peppa", "Mummy", "Everyone", "Mummy", "Peppa", "Mummy", "Narrator", "Peppa", "Mummy", "Narrator", "Peppa", "Daddy", "Mummy", "Narrator", "Narrator", "George", "Narrator", "Peppa", "Daddy", "Mummy", "Peppa", "Peppa", "Narrator", "Peppa", "Daddy", "Mummy", "Daddy", "Daddy", "Daddy", "Daddy", "Peppa", "Daddy", "Mummy", "Daddy", "Narrator", "Mummy", "Mummy", "Narrator", "Mummy", "Mummy", "Daddy", "Narrator", "Peppa", "Mummy", "Daddy", "Daddy", "Daddy", "Peppa"], "en": ["I'm Peppa Pig.", "This is my little brother, George.", "This is Mummy Pig.", "And this is Daddy Pig.", "Peppa Pig. Pancakes.", "It is teatime. And Mummy Pig has a surprise for everyone.", "Today is a day for pancakes!", "Pancakes! Delicious!", "I love pancakes!", "Everyone loves pancakes!", "I'm the expert at flipping the pancakes over! Leave that to me!", "Are you sure, Daddy Pig? Last time you got a bit grumpy when you dropped the pancake on the floor.", "I did not get grumpy. There was a problem with the frying pan.", "Mummy, can we help make the pancakes, please?", "Yes. You can help me make the batter. First, I put some flour in the bowl.", "Ooooo!", "Now, I add an egg. Now, the milk. And I give it all a stir.", "Mummy, can I stir?", "Yes, of course, Peppa.", "Peppa loves stirring. George wants to stir as well.", "No, George, like this!", "OK, that's enough stirring. You two sit at the table while I cook the pancakes.", "Mummy Pig is going to flip the pancake over!", "Hurray!", "You could flip it higher, Mummy Pig.", "You can show us how when you flip your own pancake, Daddy Pig.", "This first pancake is for George.", "Mummy Pig pours a little syrup on George's pancake.", "Delicious!", "This pancake is for Peppa.", "Hurray!", "Hmmm... you could flip it higher, Mummy Pig.", "You will get a chance to show me when you flip your own pancake, Daddy Pig.", "Syrup, please!", "Mmmmmm! Delicious!", "This pancake is for Mummy Pig.", "Hurray!", "You still aren't flipping them high enough, Mummy Pig.", "The next pancake is yours, Daddy Pig. So now you can show us how it should be done.", "Mmmmmm! Delicious!", "Is everyone watching?", "The secret of making a good pancake is to flip it high into the air.", "One... two... three... hoopla!", "Silly Daddy!", "Oh... maybe that was just a bit too high.", "What a shame, that was the last pancake.", "It should be a simple matter to get it down.", "Oh, dear. Daddy Pig cannot reach his pancake.", "Don't worry, Daddy Pig. I think I know a way to get it down.", "Let's go upstairs, children. This way!", "What is Mummy Pig planning to do?", "On the count of three, we all have to start jumping up and down.", "One... two... three... jump!", "What are they doing?", "It worked! Now Daddy Pig has his pancake.", "Daddy has a pancake on his head!", "Syrup on your pancake, Daddy Pig?", "Yes, please.", "One... two... three... hoopla!", "Mmmmmm! Delicious!", "Silly Daddy."], "zh": ["我是小猪佩奇。", "这是我弟弟乔治。", "这是猪妈妈。", "这是猪爸爸。", "小猪佩奇·《煎饼》", "现在是下午茶时间，猪妈妈给大家准备了一个惊喜。", "今天是吃煎饼的日子！", "煎饼！太好吃了！", "我爱吃煎饼！", "大家都爱吃煎饼！", "我可是翻面专家！交给我吧！", "你确定吗，猪爸爸？上次你把煎饼掉到地上时还有点不高兴呢。", "我才没有不高兴。是平底锅有问题。", "妈妈，我们能帮忙做煎饼吗？", "可以，你们帮我调面糊。首先，我在碗里放一些面粉。", "哦~~~！", "现在，我加一个鸡蛋。现在，倒牛奶。然后搅一搅。", "妈妈，我能搅吗？", "当然可以，佩奇。", "佩奇喜欢搅面糊。乔治也想搅。", "不行，乔治，要像这样！", "好了，搅够了。你们俩坐到桌边去，我来煎煎饼。", "猪妈妈要把煎饼翻面了！", "好耶！", "你可以抛得更高点，猪妈妈。", "等你自己翻面的时候，你可以示范给我们看，猪爸爸。", "第一个煎饼给乔治。", "猪妈妈在乔治的煎饼上浇了一点糖浆。", "真好吃！", "这个煎饼给佩奇。", "好耶！", "嗯……你可以抛得更高点，猪妈妈。", "等你自己翻面的时候，你会有机会示范给我看，猪爸爸。", "请给我糖浆！", "嗯~~~~~！真好吃！", "这个煎饼给猪妈妈。", "好耶！", "你抛得还是不够高，猪妈妈。", "下一个煎饼是你的，猪爸爸。现在你可以示范一下应该怎么做。", "嗯~~~~~！真好吃！", "大家都在看吗？", "做好煎饼的秘诀就是把它高高抛向空中。", "一……二……三……嘿！", "傻爸爸！", "哦……也许刚才抛得稍微高了一点。", "真可惜，那是最后一张煎饼了。", "要把它弄下来应该是很简单的事。", "哦，天哪。猪爸爸够不到他的煎饼。", "别担心，猪爸爸。我想我有办法把它弄下来。", "孩子们，上楼去。这边走！", "猪妈妈打算做什么呢？", "我数到三，我们就一起开始上下跳。", "一……二……三……跳！", "他们在干什么？", "成功了！现在猪爸爸拿到他的煎饼了。", "爸爸头上有张煎饼！", "给你的煎饼浇点糖浆吗，猪爸爸？", "好的，谢谢。", "一……二……三……嘿！", "嗯~~~~~！真好吃！", "傻爸爸。"], "b": [0.2, 3.6, 6.8, 10.5, 16.5, 24.0, 27.3, 32.0, 35.0, 37.8, 41.5, 45.5, 51.0, 58.0, 62.0, 66.0, 70.5, 80.5, 82.5, 85.5, 91.3, 98.5, 112.0, 114.8, 118.0, 120.0, 124.5, 129.3, 133.3, 137.3, 139.5, 142.0, 145.5, 155.0, 157.5, 161.2, 163.5, 166.5, 169.5, 177.5, 181.9, 185.9, 189.9, 200.5, 202.5, 205.5, 208.5, 213.3, 216.3, 221.0, 227.0, 228.3, 235.3, 242.0, 253.5, 255.0, 260.5, 262.5, 267.5, 271.5, 273.5, 280.5], "def": {"thunderstorm": "n.|雷暴雨（打雷又下大雨的暴雨）|There is a thunderstorm tonight.|今晚有雷暴雨。", "thunder": "n. 雷声；v. 打雷|（用法见例句）|The thunder is very loud.|雷声很大。", "flash": "n. 一闪（闪电的光）|（用法见例句）|I saw a flash of lightning.|我看到一道闪电。", "bang": "n. 砰的一声|（用法见例句）|a loud bang|很响的砰的一声", "picnic": "n. 野餐|（用法见例句）|We have a picnic in the park.|我们在公园里野餐。", "orange": "n. 橙子；橙汁原料|（用法见例句）|an orange|一个橙子", "juice": "n. 果汁|（用法见例句）|I like orange juice.|我喜欢喝橙汁。", "cookie": "n. 小饼干|（用法见例句）|Would you like a cookie?|你想吃块饼干吗？", "hungry": "adj. 饿的|（用法见例句）|I'm hungry.|我饿了。", "noise": "n. 声音、响声|（用法见例句）|What was that strange noise?|那是什么奇怪的声音？", "loud": "adj. 响亮的|（用法见例句）|The music is too loud.|音乐太响了。", "mean": "v. 意味着（意思是）|（用法见例句）|Red means stop.|红色意思是停下。", "rain": "n. 雨；v. 下雨|（用法见例句）|The rain is heavy.|雨下得很大。", "panic": "v./n. 惊慌|（用法见例句）|Don't panic!|别慌！", "way": "n. 路、距离|（用法见例句）|a long way off|还远着呢", "sky": "n. 天空|（用法见例句）|The sky is blue.|天空是蓝色的。", "dark": "adj. 黑暗的、暗的|（用法见例句）|It is getting dark.|天渐渐黑了。", "darker": "adj. 更暗（dark 的比较级）|（用法见例句）|darker and darker|越来越暗", "toy": "n. 玩具（复数 toys）|（用法见例句）|Put your toys away.|把玩具收起来。", "garden": "n. 花园|（用法见例句）|Teddy is in the garden.|泰迪在花园里。", "safe": "adj. 安全的|（用法见例句）|Mr. Dinosaur is safe.|恐龙先生安全了。", "left": "v. 落下、留下（leave 的过去式）|（用法见例句）|I left my bag at home.|我把包落在家里了。", "wet": "adj. 湿的|（用法见例句）|You'll get wet.|你会被淋湿的。", "worry": "v. 担心|（用法见例句）|Don't worry.|别担心。", "rescue": "v. 营救、救回|（用法见例句）|Daddy Pig will rescue Teddy.|猪爸爸会去救泰迪。", "hurry": "v. 赶快、快点|（用法见例句）|Hurry up!|快点！", "better": "adj./adv. 更好；had better 最好……|（用法见例句）|You'd better go now.|你最好现在就走。", "age": "n. 年龄；for ages 很长时间|（用法见例句）|It won't rain for ages.|一时半会儿不会下雨。", "plenty": "pron. 大量、充足|（用法见例句）|plenty of time|充足的时间", "poor": "adj. 可怜的|（用法见例句）|Poor Teddy!|可怜的泰迪！", "soaking": "adj. 湿透的（soaking wet 湿透了）|（用法见例句）|I'm soaking wet.|我浑身湿透了。", "dry": "v. 弄干；adj. 干的|（用法见例句）|Let's get him dry.|我们把他弄干吧。", "floor": "n. 地板|（用法见例句）|The floor is clean.|地板很干净。", "bucket": "n. 桶|（用法见例句）|a bucket of water|一桶水", "drip": "n. 水滴；v. 滴下|（用法见例句）|catch the drips|接住滴下来的水", "catch": "v.|抓住、接住（ caught ）|Catch me!|抓我呀！", "done": "（well done 干得好）|（用法见例句）|Well done, Peppa!|做得好，佩奇！", "easy": "adj. 容易的|（用法见例句）|Easy as pie.|小菜一碟。", "pie": "n. 馅饼|（用法见例句）|I like apple pie.|我喜欢苹果派。", "frightened": "adj. 害怕的|（用法见例句）|Don't be frightened.|别害怕。", "count": "v.|数|count to three|数到三", "higher": "adv.|更高（high 的比较级）|flip it higher|抛得更高", "further": "adv. 更远|（用法见例句）|The storm is further away now.|暴风雨现在更远了。", "away": "adv. 离开、远去|（用法见例句）|The storm is going away.|暴风雨要走了。", "over": "adj. 结束了的|（用法见例句）|The thunderstorm is over.|雷暴雨结束了。", "filled": "v. 装满、填满（fill 的过去式）|（用法见例句）|Rain filled the garden with puddles.|雨水把花园灌满了水洼。", "muddy": "adj. 泥泞的、全是泥的|（用法见例句）|muddy puddles|泥水洼", "puddle": "n. 水洼（复数 puddles）|（用法见例句）|Jump in the puddle!|在水洼里跳！", "jumping": "v. 跳（jump 的 -ing）|（用法见例句）|jumping up and down|跳上跳下", "love": "v. 喜爱|（用法见例句）|I love muddy puddles.|我喜欢泥水洼。", "make": "v. 做出、使成为|（用法见例句）|They make muddy puddles.|它们（雷雨）造出泥水洼。", "lovely": "adj. 美好的|（用法见例句）|a lovely day|美好的一天", "sunny": "adj. 阳光充足的|（用法见例句）|a sunny day|晴朗的日子", "welcome": "（You are welcome 不客气）|（用法见例句）|You're very welcome.|不客气。", "strange": "adj. 奇怪的|（用法见例句）|a strange sound|奇怪的声音", "bring": "v. 带来、拿进来（过去式 brought）|（用法见例句）|Bring your toys in.|把玩具拿进来。", "inside": "adv. 到里面|（用法见例句）|Come inside.|快进来。", "house": "n. 房子、屋子|（用法见例句）|Our house is small.|我们的房子不大。", "children": "n. 孩子们（child 的复数）|（用法见例句）|Good night, children.|晚安，孩子们。", "each": "det. 每一|（用法见例句）|between each flash and bang|每次闪电和雷声之间", "between": "prep. 在……之间|（用法见例句）|Sit between us.|坐在我们中间。", "else": "adv. 其他的|（用法见例句）|something else|别的东西", "something": "pron. 某样东西|（用法见例句）|Find something to eat.|找点吃的。", "about": "be about to 即将、马上要|（用法见例句）|It's about to rain.|马上就要下雨了。", "getting": "变得（get 的 -ing）|（用法见例句）|getting wet|渐渐湿了", "going": "be going to 将要|（用法见例句）|It is going to rain.|要下雨了。", "coming": "v. 到来、进来（come 的 -ing）|（用法见例句）|The rain is coming in.|雨漏进来了。", "little": "adj. 小的|（用法见例句）|my little brother|我的弟弟", "brother": "n. 兄弟|（用法见例句）|George is my brother.|乔治是我弟弟。", "mummy": "n. （儿语）妈妈|（用法见例句）|Mummy Pig is kind.|猪妈妈很温柔。", "daddy": "n. （儿语）爸爸|（用法见例句）|Daddy Pig is funny.|猪爸爸很好笑。", "dinosaur": "n. 恐龙|（用法见例句）|George loves dinosaurs.|乔治喜欢恐龙。", "teddy": "n. 泰迪熊（玩偶）|（用法见例句）|Teddy is my toy.|泰迪是我的玩具熊。", "using": "v. 使用（use 的 -ing）|（用法见例句）|using a bucket|用一只桶", "has": "v. 已经（have 的三单，构成完成时）|（用法见例句）|The storm has ended.|暴风雨已经停了。", "one": "num. 一|（用法见例句）|One, two, three.|一、二、三。", "two": "num. 二|（用法见例句）|two cookies|两块饼干", "three": "num. 三|（用法见例句）|three little pigs|三只小猪", "four": "num. 四|（用法见例句）|four seasons|四季", "five": "num. 五|（用法见例句）|five fingers|五根手指", "splish": "拟声词|扑通（踩水声）|Splish, splash!|扑通、哗啦！", "splash": "拟声词|哗啦（溅水声）|Splash! The water is cold.|哗啦！水好凉。", "splosh": "拟声词|咕咚（踩深水声）|Splosh in the puddle!|在水洼里咕咚咕咚跳！", "quick": "adj./int. 快！|（用法见例句）|Quick! Come here!|快！过来！", "good": "adj. 好的|（用法见例句）|Good job!|干得不错！", "dear": "int. （oh dear 天哪）|（用法见例句）|Oh, dear!|哦，天哪！", "oh": "int. 哦、啊（表示惊讶）|（用法见例句）|Oh! What is it?|哦！那是什么？", "peppa": "小猪佩奇（角色名）|（用法见例句）|Peppa loves jumping.|佩奇喜欢跳。", "george": "乔治（角色名）|（用法见例句）|George is little.|乔治很小。", "pig": "猪；Pig 是这一家的姓|（用法见例句）|a little pig|一只小猪", "nice": "adj. 好的、舒服的|（用法见例句）|Nice and dry.|干干爽爽。", "water": "n. 水|（用法见例句）|Drink some water.|喝点水。", "like": "v. 喜欢；prep. 像……一样|（用法见例句）|I like cookies.|我喜欢饼干。", "sound": "n. 声音|（用法见例句）|a loud sound|很响的声音", "start": "v. 开始|（用法见例句）|It starts to rain.|开始下雨了。", "think": "v. 想、认为（过去式 thought）|（用法见例句）|I think so.|我想是吧。", "thought": "v. 想（think 的过去式）|（用法见例句）|As I thought.|不出我所料。", "well-done": "做得好、干得漂亮|（用法见例句）|Well done!|干得漂亮！", "dine-saw": "dinosaur 的儿语发音：恐龙|（用法见例句）|Dine-Saw!|恐龙！", "grrrrrrrrrr": "（学恐龙的吼叫声）吼——！|（用法见例句）|Grrrrrr!|吼——！", "sun": "n.|太阳；阳光|The sun is shining.|太阳照耀着。", "shining": "v.|照耀（shine 的 -ing）|The sun is shining.|太阳高照。", "very": "adv.|很、非常|It is very hot.|天非常热。", "hot": "adj.|热的、烫的|a hot day|炎热的一天", "boots": "n.|靴子（boot 的复数）|yellow boots|黄色的雨靴", "wear": "v.|穿着、戴着（过去式 wore）|I wear boots.|我穿着靴子。", "wearing": "v.|穿着（wear 的 -ing）|wearing swimsuits|穿着泳衣", "dried": "v.|变干（dry 的过去式）|dried up|干涸了", "change": "v.|换上、改变|change into costumes|换上泳衣", "swimming": "n.|游泳|swimming costume|泳衣", "costume": "n.|服装、戏服|swimming costume|泳衣", "cream": "n.|奶油；乳霜|sun cream|防晒霜", "oily": "adj.|油乎乎的|It's oily.|油乎乎的。", "yucky": "adj.|难吃的、恶心的|Yucky!|好恶心！", "hose": "n.|水管、软管|hold the hose|拿着水管", "paddling": "n.|涉水、戏水|paddling pool|戏水池", "pool": "n.|水池|a swimming pool|游泳池", "ice": "n.|冰|ice cream|冰淇淋", "cone": "n.|蛋筒、圆锥体|an ice cream cone|一个冰淇淋蛋筒", "lolly": "n.|冰棍、棒棒糖（英口语）|an ice lolly|一根冰棍", "melt": "v.|融化（过去式 melted）|Ice melts in the sun.|冰在阳光下融化。", "melted": "v.|融化了（melt 的过去式）|It has melted.|它化了。", "fallen": "v.|掉落（fall 的过去分词）|fallen on the ground|掉在地上", "ground": "n.|地面|on the ground|在地上", "asleep": "adj.|睡着的|fallen asleep|睡着了", "warm": "adj.|暖和的|keep him warm|让他保暖", "cool": "v.|使凉快；adj. 凉爽的|cool him down|给他降温", "tip": "v.|倾倒、倒出|tip water on Daddy|往爸爸身上泼水", "especially": "adv.|特别、尤其|an especially hot day|特别热的一天", "suppose": "v.|想、认为|I suppose so.|我想是吧。", "share": "v.|分享|share Daddy's ice cream|吃爸爸的冰淇淋", "happens": "v.|发生（happen 的三单）|It just so happens.|真巧。", "shaped": "adj.|……形状的（shape 的过去分词）|dinosaur-shaped|恐龙形状的", "always": "adv.|总是、一直|He always says dinosaur.|他总说恐龙。", "young": "adj.|年轻的、小的|young Mr. George|小乔治先生", "turn": "n.|轮到的机会|Now it's my turn.|轮到我了。", "hold": "v.|拿着（三单 holds）|Peppa holds the hose.|佩奇拿着水管。", "fuss": "n.|大惊小怪|What a fuss!|真是大惊小怪！", "red": "adj.|红色的|all red and hot|又红又热", "rabbit": "n.|兔子|Miss Rabbit|兔子小姐", "cousin": "n.|堂（表）兄弟姐妹|My cousin Chloe.|我的堂姐克洛伊。", "aunty": "n.|姑母、姨母（aunt 的儿语）|Aunty Pig|猪姑母", "visit": "v./n.|拜访、做客|Chloe is coming to visit.|克洛伊要来做客。", "threw": "v.|扔、抛（throw 的过去式）|You threw it too hard.|你扔得太用力了。", "ball": "n.|球|catch the ball|接球", "rules": "n.|规则（rule 的复数）|the rules say...|规则规定……", "grown-up": "n./adj.|大人；长大的|I'm too grown-up.|我大了，不能玩这个。", "sly": "adj.|狡猾的|the Sly Fox|狡猾的狐狸", "fox": "n.|狐狸|a fox|一只狐狸", "creep": "v.|蹑手蹑脚地走|creep up on him|悄悄靠近他", "chase": "v.|追赶|chase Chloe|追克洛伊", "proper": "adj.|正规的、像样的|the proper rules|正规玩法", "baby": "n./adj.|宝宝；幼稚的|baby rules|宝宝玩法", "still": "adj.|静止不动的|stay very still|一动不动", "secretly": "adv.|暗地里、 secretly|Secretly, she wants to jump.|她心里其实想跳。", "favorite": "adj.|最喜欢的|my favorite game|我最喜欢的游戏", "race": "v./n.|（快）比赛|race you!|跟你比赛！", "winner": "n.|获胜者|George is the winner!|乔治赢了！", "fair": "adj.|公平的|That's not fair!|那不公平！", "move": "v.|移动、动|I saw you move.|我看见你动了。", "hard": "adv.|用力地|too hard|太用力", "spend": "v.|度过（时光）|spend the day|度过一天", "older": "adj.|更年长的|a bit older|大一点", "yippee": "int.|好耶！|Yippee!|好耶！", "whoa": "int.|哇！|Whoa!|哇！", "got": "v.|get 的过去式；Got you! 抓到了！|Got you!|抓到你了！", "game": "n.|游戏|play a game|玩个游戏", "snow": "n.|雪；下雪|It is snowing.|下雪了。", "wrap": "v.|包、裹（wrap up 穿暖和）|Wrap up warm.|穿暖和点。", "forget": "v.|忘记（过去式 forgot）|Don't forget your hats.|别忘了帽子。", "hat": "n.|帽子|a warm hat|一顶暖和的帽子", "scarf": "n.|围巾（复数 scarves）|a green scarf|一条绿围巾", "gloves": "n.|手套（glove 的复数）|winter gloves|冬天的手套", "footprints": "n.|脚印（footprint 的复数）|make footprints|踩脚印", "snowball": "n.|雪球|play snowballs|打雪仗", "rough": "adj.|粗暴的、过火的|too rough|太过火了", "build": "v.|建造（过去式 built）|build a snowman|堆雪人", "body": "n.|身体|the snowman's body|雪人的身体", "head": "n.|头|the snowman's head|雪人的头", "arm": "n.|手臂|the snowman's arms|雪人的胳膊", "eye": "n.|眼睛|eyes and mouth|眼睛和嘴巴", "mouth": "n.|嘴巴|a big mouth|一张大嘴巴", "stick": "n.|树枝（复数 sticks）|some sticks|一些树枝", "stone": "n.|石头（复数 stones）|some stones|一些石头", "nose": "n.|鼻子|a carrot nose|胡萝卜鼻子", "carrot": "n.|胡萝卜|a big carrot|一根大胡萝卜", "clothes": "n.|衣服|warm clothes|暖和的衣服", "anywhere": "adv.|任何地方|find them anywhere|到处都找不到", "excited": "adj.|兴奋的|very excited today|今天特别兴奋", "keep": "v.|保持（keep warm 保暖）|keep warm|保暖", "found": "v.|找到（find 的过去式）|George has found sticks.|乔治找到了树枝。", "best": "adj.|最好的|the best snowman|最棒的雪人", "ever": "adv.|曾经|I have ever seen|我见过的", "pancake": "n.|煎饼|make pancakes|做煎饼", "teatime": "n.|下午茶时间|It is teatime.|现在是下午茶时间。", "surprise": "n.|惊喜|a surprise for everyone|给大家的惊喜", "batter": "n.|面糊|make the batter|调面糊", "flour": "n.|面粉|some flour|一些面粉", "bowl": "n.|碗|in the bowl|在碗里", "egg": "n.|鸡蛋|add an egg|加一个鸡蛋", "stir": "v.|搅拌|give it a stir|搅一搅", "enough": "adj./adv.|足够的；够了|That's enough.|够了。", "flip": "v.|（抛）翻面|flip the pancake|把煎饼翻面", "chance": "n.|机会|get a chance|有机会", "syrup": "n.|糖浆|maple syrup|枫糖浆", "secret": "n.|秘诀|the secret of...|……的秘诀", "matter": "n.|事情|a simple matter|一件简单的事", "shame": "n./int.|可惜；真遗憾|What a shame!|真可惜！", "reach": "v.|够到|cannot reach|够不到", "upstairs": "adv.|上楼；在楼上|go upstairs|上楼", "worked": "v.|成功了（work 的过去式）|It worked!|成功了！", "simple": "adj.|简单的|a simple matter|轻而易举的事", "grumpy": "adj.|不高兴的、脾气坏的|get grumpy|闹脾气", "expert": "n.|专家|I'm the expert.|我是专家。", "pan": "n.|平底锅|the frying pan|平底锅"}, "func": {"i": "我", "you": "你/你们", "he": "他", "she": "她", "it": "它", "we": "我们", "they": "他们", "the": "这/那（特指）", "a": "一（个）", "an": "一（个，用于元音开头的词前）", "is": "是（be 的三单）", "are": "是（be 的复数）", "was": "是/在（过去式，单数）", "were": "是/在（过去式，复数）", "be": "是、在（动词原形）", "to": "到、向", "of": "……的", "in": "在……里", "on": "在……上", "for": "给、为了", "and": "和、并且", "or": "或者", "so": "所以、那么", "not": "不", "no": "不、没有", "dont": "do not 的缩写：不要/不", "do": "做（也可作助动词）", "did": "do 的过去式", "will": "将要", "would": "愿意（客气说法）", "can": "能、可以", "all": "全部", "some": "一些", "very": "很、非常", "too": "也；太", "just": "正好、刚刚", "still": "还、仍然", "into": "进到……里", "before": "在……之前", "after": "在……之后", "up": "向上", "down": "向下", "from": "从", "with": "和、带着", "at": "在", "by": "被、由", "as": "像、如同", "what": "什么", "that": "那、那个", "this": "这、这个", "there": "那里；there be 表示“有”", "say": "说", "said": "说（过去式）", "get": "得到；get+形容词=变得", "got": "get 的过去式", "have": "有", "had": "have 的过去式；had better 最好", "lets": "let us 的缩写：让我们……", "let": "let us 的缩写：让我们……", "heres": "here is 的缩写：这是……（给你）", "here": "这里；Here's = Here is 这是……（给你）", "its": "it is 的缩写：它是/这会", "thats": "that is 的缩写：那是", "youre": "you are 的缩写：你是", "youd": "you had 的缩写：你（最好……）", "wont": "will not 的缩写：不会", "he'll": "he will 的缩写：他会", "i'm": "I am 的缩写：我是", "us": "我们（宾格）", "him": "他（宾格）", "them": "他们（宾格）", "my": "我的", "your": "你的", "his": "他的", "our": "我们的", "who": "谁", "mr": "先生（Mr.）", "yes": "是的", "now": "现在", "much": "非常；多", "thank": "谢谢", "thanks": "谢谢", "please": "请", "come": "来", "go": "去", "see": "看见", "eat": "吃", "drink": "喝", "give": "给", "look": "看", "listen": "听", "wait": "等", "stop": "停", "help": "帮忙", "find": "找到", "use": "使用", "know": "知道", "need": "需要", "lot": "大量（lots of 许多）", "long": "长的；a long way 很远", "off": "离开、远离（a long way off 离得远）", "okay": "好的、没事（It's okay 没事的）", "well": "好（well done 干得好）", "having": "have 的 -ing：正有着（having a picnic 正在野餐）", "er": "（表示疑惑）呃？"}};var B=D.b,DEF=D.def,FUNC=D.func;
+var S=[];for(var i=0;i<D.en.length;i++){S.push({spk:D.spk[i],en:D.en[i],zh:D.zh[i]})}
+var au=document.getElementById('au'),list=document.getElementById('list'),st=document.getElementById('status');
+var store={get:function(){try{return localStorage.getItem('pp_offs')||'{}'}catch(e){return'{}'}},set:function(v){try{localStorage.setItem('pp_offs',v)}catch(e){}}};
+var offs=JSON.parse(store.get()),cur=-1,loops={};
+function norm(w){return w.toLowerCase().replace(/[^a-z'\-]/g,'').replace(/'s$/,'')}
+function pad2(n){return (n<10?'0':'')+n}
+function tstr(t){return Math.floor(t/60)+':'+pad2(Math.floor(t%60))}
+function seg(i){var s=B[i]+((offs[i]&&offs[i].s)||0),e=B[i+1]+((offs[i]&&offs[i].e)||0);return[s,Math.max(s+0.3,e)]}
+function updTime(i){var se=seg(i);var row=document.getElementById('r'+i);var el=row?row.querySelector('.tm'):null;if(el)el.textContent=tstr(se[0])+' – '+tstr(se[1])}
+function playSeg(i){cur=i;var se=seg(i);var rows=document.querySelectorAll('.row');
+  for(var j=0;j<rows.length;j++){rows[j].classList.remove('active')}
+  var row=document.getElementById('r'+i);row.classList.add('active');
+  if(row.scrollIntoView){row.scrollIntoView({behavior:'smooth',block:'center'})}
+  au.currentTime=se[0];au.play()}
+function nudge(i,k,d){offs[i]=offs[i]||{s:0,e:0};offs[i][k]=Math.round(((offs[i][k]||0)+d)*10)/10;
+  store.set(JSON.stringify(offs));updTime(i);toast('第'+(i+1)+'句已微调 '+offs[i][k].toFixed(1)+'s（已记住）')}
+function lookup(w){if(DEF[w])return['def',DEF[w]];if(FUNC[w])return['func',FUNC[w]];
+  var s1=w.replace(/s$/,'');if(DEF[s1])return['def',DEF[s1]];if(FUNC[s1])return['func',FUNC[s1]];return null}
+function showDict(chip){var box=chip.parentNode.parentNode.querySelector('.dict');box.style.display='block';
+  var w=norm(chip.getAttribute('data-w')||chip.textContent),hit=lookup(w),html='';
+  if(hit){if(hit[0]==='def'){var p=hit[1].split('|');
+      html='<b>'+chip.textContent+'</b> <span style="color:#888">'+p[0]+'</span><br>📖 '+p[1]+'<br>💬 '+p[2]+'<br><span style="color:#888">'+p[3]+'</span>'}
+    else html='<b>'+chip.textContent+'</b><br>📖 '+hit[1]}
+  else html='<b>'+chip.textContent+'</b><br>📖 【未收录】未收入本课词表，请查词典。';
+  html+=' <button class="mini" onclick="event.stopPropagation();speak(\''+w.replace(/'/g,'')+'\')">🔊 发音</button>';
+  box.innerHTML=html}
+function speak(w){if(!('speechSynthesis' in window))return;try{var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=0.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},1500)}
+list.addEventListener('click',function(ev){var t=ev.target;
+  var p=t.closest('.play');if(p){playSeg(+p.getAttribute('data-i'));return}
+  if(t.closest('.wd')){t.closest('.row').querySelector('.words').classList.toggle('open');return}
+  var lp=t.closest('.lp');if(lp){var li=+lp.getAttribute('data-i');loops[li]=!loops[li];
+    if(loops[li]){lp.style.background='#e91e63';lp.style.color='#fff'}else{lp.style.background='';lp.style.color=''}
+    toast('第'+(li+1)+'句循环：'+(loops[li]?'开':'关'));return}
+  var c1=t.closest('.c1');if(c1){nudge(+c1.getAttribute('data-i'),'s',-0.1);return}
+  var c2=t.closest('.c2');if(c2){nudge(+c2.getAttribute('data-i'),'s',0.1);return}
+  var c3=t.closest('.c3');if(c3){shiftBnd(+c3.getAttribute('data-i'),-0.5);return}
+  var c4=t.closest('.c4');if(c4){shiftBnd(+c4.getAttribute('data-i'),0.5);return}
+  var ns=t.closest('.ns');if(ns){nudge(+ns.getAttribute('data-i'),'s',-0.1);return}
+  var ne=t.closest('.ne');if(ne){nudge(+ne.getAttribute('data-i'),'e',0.1);return}
+  var chip=t.closest('.chip');if(chip){showDict(chip);return}
+  var en=t.closest('.en');if(en){playSeg(+en.getAttribute('data-i'));return}});
+au.ontimeupdate=function(){if(cur<0)return;var se=seg(cur);
+  if(au.currentTime>=se[1]){au.pause();
+    if(loops[cur]){playSeg(cur);return}
+    if(document.getElementById('autoNext').checked&&cur<S.length-1){playSeg(cur+1)}
+    else document.getElementById('r'+cur).classList.remove('active')}};
+document.getElementById('allBtn').onclick=function(){if(au.paused){playSeg(cur<0?0:cur)}else{au.pause()}};
+if(au.addEventListener){au.addEventListener('error',function(){st.textContent='⚠️ 音频加载失败：请确认 Thunderstorm.mp3 与本网页在同一文件夹';toast('找不到 Thunderstorm.mp3，请和网页放同一文件夹')})}
+for(var k=0;k<S.length;k++){updTime(k)}
+
+function b64ToBlob(b64,mime){var bin=atob(b64);var len=bin.length;var bytes=new Uint8Array(len);for(var i=0;i<len;i++){bytes[i]=bin.charCodeAt(i)}return new Blob([bytes],{type:mime})}
+function dlBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}a.parentNode.removeChild(a)},1500)}
+function savePage(){var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  dlBlob(new Blob([html],{type:'text/html;charset=utf-8'}),'peppa-thunderstorm-reader.html');toast('已开始下载网页文件')}
+function dlAudio(){var src=au.getAttribute('src')||'';
+  if(src.indexOf('data:')===0){dlBlob(b64ToBlob(src.split(',')[1],'audio/mpeg'),'Thunderstorm.mp3');toast('已开始下载音频')}
+  else{var a=document.createElement('a');a.href=src;a.download='Thunderstorm.mp3';document.body.appendChild(a);a.click();setTimeout(function(){a.parentNode.removeChild(a)},1500);toast('已开始下载音频')}}
+
+function setSpd(pct){pct=Math.max(40,Math.min(100,Math.round(pct)));au.playbackRate=pct/100;
+  document.getElementById('spd').value=pct;document.getElementById('spdV').textContent=pct+'%';
+  try{localStorage.setItem('pp_spd',pct)}catch(e){}}
+var spd0=100;try{spd0=parseInt(localStorage.getItem('pp_spd'))||100}catch(e){}
+document.getElementById('spd').oninput=function(){setSpd(+this.value)};
+document.getElementById('spdD').onclick=function(){setSpd((parseInt(document.getElementById('spdV').textContent)||100)-1)};
+document.getElementById('spdI').onclick=function(){setSpd((parseInt(document.getElementById('spdV').textContent)||100)+1)};
+setSpd(spd0);
+
+function shiftBnd(i,d){offs[i-1]=offs[i-1]||{s:0,e:0};offs[i-1].e=Math.round((offs[i-1].e+d)*10)/10;
+  for(var k=i;k<B.length-1;k++){offs[k]=offs[k]||{s:0,e:0};offs[k].s=Math.round((offs[k].s+d)*10)/10}
+  store.set(JSON.stringify(offs));
+  for(var k=0;k<S.length;k++){updTime(k)}
+  toast('从第'+(i+1)+'句起已'+(d>0?'延后':'提前')+' '+Math.abs(d)+'s')}
+document.getElementById('calMode').onchange=function(){var on=this.checked;
+  var cs=document.querySelectorAll('.cal');for(var k=0;k<cs.length;k++){cs[k].style.display=on?'block':'none'}
+  document.getElementById('calHint').style.display=on?'block':'none'};
+document.getElementById('resetBtn').onclick=function(){offs={};store.set('{}');
+  for(var k=0;k<S.length;k++){updTime(k)}toast('校准已全部重置')};
+document.getElementById('saveBtn').onclick=function(){savePage()};
+document.getElementById('dlBtn').onclick=function(){dlAudio()};
+</script>
+</body>
+</html>
