@@ -6,6 +6,11 @@
    ============================================================ */
 var ENTRIES=[
 /* ---------- 🐷 小猪佩奇 ---------- */
+{cat:'peppa',icon:'🥞',t1:'Pancakes',t2:'煎饼 · S1E29',t3:'61 句 · 字幕级校准 · 🔁循环 · 🐢慢速 · 🔤拆词',href:'pancakes.html'},
+{cat:'peppa',icon:'❄️',t1:'Snow',t2:'下雪 · S1E26',t3:'47 句 · 字幕级校准 · 🔁循环 · 🐢慢速 · 🔤拆词',href:'snow.html'},
+{cat:'peppa',icon:'🌩️',t1:'Thunderstorm',t2:'雷雨 · S1E32',t3:'53 句点读 · 🔁循环 · 🐢慢速 · 🔤拆词',href:'thunderstorm.html'},
+{cat:'peppa',icon:'☀️',t1:'Very Hot Day',t2:'酷暑 · S1E40',t3:'52 句点读 · 🔁循环 · 🐢慢速 · 🔤拆词',href:'very-hot-day.html'},
+{cat:'peppa',icon:'🎀',t1:'My Cousin Chloé',t2:'我的堂姐克洛伊 · S1E28',t3:'57 句 · 字幕级校准 · 🔁循环 · 🐢慢速 · 🔤拆词',href:'my-cousin-chloe.html'},
 /* ---------- 📚 人教版四年级上册 ---------- */
 {cat:'grade4',icon:'📖',t1:'Unit 1 · 家庭与帮忙',t2:'Jobs / Helping at home',t3:'100 句点读 · 🔁循环 · 🐢慢速 · 🔤拆词 · 🛠校准',href:'4%20grade%20unit1.html'},
 {cat:'grade4',icon:'📖',t1:'Unit 2 · 我的朋友',t2:'My friends',t3:'91 句点读 · 🔁循环 · 🐢慢速 · 🔤拆词 · 🛠校准',href:'4%20grade%20unit2.html'},
@@ -16,7 +21,10 @@ var ENTRIES=[
 /* ---------- 🎓 KET 官方词表 ---------- */
 {cat:'ket',icon:'🎓',t1:'KET 官方词表 A2',t2:'1563 词条 · 音标+中文+例句',t3:'🔊点读 · 搜索 · A–Z跳转 · 主题分类 · 官方例句/搭配',href:'ket.html'},
 /* ---------- 🚀 红火箭系列 ---------- */
+{cat:'rocket',icon:'🚀',t1:'红火箭 · Alphabet Explorers',t2:'A B C Ch E · 每字母8词+儿歌',t3:'🔊点读 · 书页扫描对照 · 后续更新F–Z',href:'redrocket.html'},
 /* ---------- ❄️ 寒假课程 ---------- */
+{cat:'winter',icon:'📗',t1:'寒假英语 L1–L5 拆解',t2:'自然 · 运动 · 方位 · 动作 · 食物',t3:'39 张单词卡 · 音标+字母逐个拆解 · 🔊点读发音 · 句型+语法 · 可打印',href:'winter-course.html'}
 ];
 /* 新增示例（复制改内容即可）：
+{cat:'rocket',icon:'📘',t1:'新标题',t2:'副标题',t3:'说明',href:'new-page.html'},
 */
