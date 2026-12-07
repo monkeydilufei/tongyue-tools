@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一年级寒假英语 · 5课集成拆解（勤思 L1–L5）</title>
+<style>
+:root{
+  --c1:#e8590c; --c2:#1971c2; --c3:#2f9e44; --c4:#e67700; --c5:#c2255c;
+  --ink:#212529; --muted:#868e96; --bg:#f8f9fa; --line:#dee2e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{max-width:1080px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:26px}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.howto{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0;font-size:14px}
+.howto b{color:#0b7285}
+.phonics{background:#e7f5ff;border:1px solid #a5d8ff;border-radius:12px;padding:14px 18px;margin:14px 0;font-size:14px}
+.phonics h4{color:#1971c2;font-size:15px;margin-bottom:6px}
+nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+nav a{text-decoration:none;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;color:#fff}
+main{max-width:1080px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+.l1{box-shadow:0 3px 0 var(--c1)} .l2{box-shadow:0 3px 0 var(--c2)}
+.l3{box-shadow:0 3px 0 var(--c3)} .l4{box-shadow:0 3px 0 var(--c4)} .l5{box-shadow:0 3px 0 var(--c5)}
+h2{font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .tag{font-size:12px;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
+.l1 .tag{background:var(--c1)} .l2 .tag{background:var(--c2)} .l3 .tag{background:var(--c3)} .l4 .tag{background:var(--c4)} .l5 .tag{background:var(--c5)}
+.goals{font-size:14px;background:#f1f8ff;border-radius:8px;padding:8px 12px;margin:10px 0}
+h3{font-size:16px;margin:18px 0 10px;border-left:4px solid currentColor;padding-left:8px}
+.l1 h3{color:var(--c1)} .l2 h3{color:var(--c2)} .l3 h3{color:var(--c3)} .l4 h3{color:var(--c4)} .l5 h3{color:var(--c5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+details.card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+details.card summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:12px}
+details.card summary::-webkit-details-marker{display:none}
+.emoji{font-size:34px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#f1f3f5;border-radius:12px;flex:none}
+.wname{font-size:20px;font-weight:800}
+.phon{color:var(--muted);font-size:13px;font-weight:400;margin-left:6px}
+.wcn{display:block;font-size:13px;color:var(--muted)}
+.hint{margin-left:auto;font-size:12px;color:#339af0;flex:none}
+.body{padding:0 14px 12px;border-top:1px dashed var(--line)}
+.pron{margin-top:8px;background:#e7f5ff;border-radius:8px;padding:6px 10px}
+.ipa{font-size:19px;font-weight:800;color:#0b7285}
+.ph{font-size:13.5px;color:#495057;margin-top:3px;line-height:1.9}
+.ph b{color:#c2255c;background:#fff0f6;padding:0 4px;border-radius:4px;font-weight:800}
+.ph i{color:#1971c2;font-style:normal;font-weight:700}
+.row{margin-top:8px;font-size:14px}
+.row .lab{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.l1 .lab{background:var(--c1)} .l2 .lab{background:var(--c2)} .l3 .lab{background:var(--c3)} .l4 .lab{background:var(--c4)} .l5 .lab{background:var(--c5)}
+.say{background:#fff9db;border-radius:8px;padding:6px 10px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f1f3f5}
+.grammar{background:#fff5f5;border:1px solid #ffe3e3;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:8px}
+.grammar h4{color:#c92a2a;font-size:15px;margin-bottom:6px}
+.game{background:#f4fce3;border:1px solid #d8f5a2;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px}
+.game h4{color:#5c940d;font-size:15px;margin-bottom:4px}
+footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:13px}
+@media print{nav{display:none}section{box-shadow:none;page-break-before:always}details.card{break-inside:avoid}details.card .body{display:block}}
+.spk{border:none;background:#e7f5ff;font-size:14px;border-radius:50%;width:28px;height:28px;cursor:pointer;vertical-align:middle;margin-left:6px;line-height:1}
+.spk:active{transform:scale(.88)}
+summary .spk{background:#f1f3f5}
+</style>
+</head>
+<body>
+<header>
+<h1>一年级寒假英语 · 5 课集成拆解</h1>
+<div class="sub">勤思寒假 L1–L5 全部内容集成 ｜ 素材：寒勤思Lesson 1–5（Lesson 1 两份文件内容相同，已去重）｜ 共 39 张单词卡</div>
+<div class="howto"><b>给家长的使用方法（每课 15–20 分钟）：</b><br>
+① <b>看图说词</b>：只看卡片正面（图+英文），让孩子说中文意思，再倒过来考；<br>
+② <b>点开拆解</b>：跟着"发音"块读——先看音标，再按"字母↔音"逐个拼，最后读整个词；<br>
+③ <b>句型问答</b>：家长问、孩子答，然后互换角色；<br>
+④ <b>小游戏</b>：用每课末尾的游戏收尾，玩 5 分钟即可。</div>
+<div class="phonics"><h4>🎵 音标三个记号（30 秒学会，全场通用）</h4>
+<b>ˈ</b> 重音符号：标在谁头上，谁的音节就读得<b>重、读得长</b>（ˈta-ble 重读 TA）；<br>
+<b>ə</b> 轻音"呃"：嘴巴放松一带而过，别读太重（wa-ter 的第二音节）；<br>
+<b>红色粗体字母组合</b> = 两个/三个字母合作发一个音（ow、ck、sh…），拼读时它们是一个整体，不能拆。</div>
+</header>
+<nav>
+<a style="background:var(--c1)" href="#l1">L1 自然与喜好</a>
+<a style="background:var(--c2)" href="#l2">L2 运动与正在做</a>
+<a style="background:var(--c3)" href="#l3">L3 地点与方位</a>
+<a style="background:var(--c4)" href="#l4">L4 动作指令</a>
+<a style="background:var(--c5)" href="#l5">L5 食物与点餐</a>
+</nav>
+<main>
+
+<!-- ================= L1 ================= -->
+<section class="l1" id="l1">
+<h2>Lesson 1 <span class="tag">自然与喜好</span> sun · flower · tree · lemonade · water · painting · clock</h2>
+<div class="goals">本课收获：7 个名词 ｜ 时间问答 What time is it? ｜ 喜欢/不喜欢 like / likes / don't / doesn't</div>
+
+<h3>① 单词拆解卡（点开看发音拆解）</h3>
+<div class="grid">
+
+<details class="card"><summary><span class="emoji">🌞</span><span><span class="wname">sun</span><span class="phon">/sʌn/</span><button class="spk" data-t="sun" title="播放发音">🔊</button><span class="wcn">n. 太阳</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/sʌn/</span><button class="spk" data-t="sun" title="播放发音">🔊</button>　1 个音节
+<div class="ph">s → /s/ ｜ u → /ʌ/（张嘴短"啊"）｜ n → /n/　——三个字母三个音，一一对应</div></div>
+<div class="row"><span class="lab">开花</span>sunshine 阳光 → sunrise 日出 / sunset 日落 → sunglasses 太阳镜（太阳家族）</div>
+<div class="row"><span class="lab">会说</span>早上看到太阳：the sunrise 🌅；傍晚：the sunset 🌇<button class="spk" data-t="the sunrise the sunset" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🌸</span><span><span class="wname">flower</span><span class="phon">/ˈflaʊə/</span><button class="spk" data-t="flower" title="播放发音">🔊</button><span class="wcn">n. 花</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈflaʊ·ə/</span><button class="spk" data-t="flower" title="播放发音">🔊</button>　2 个音节，重音在 <i>FLOW</i>
+<div class="ph">fl → /fl/ ｜ <b>ow</b> → /aʊ/（两字母一音"奥"）｜ er → /ə/（轻轻"呃"）</div></div>
+<div class="row"><span class="lab">开花</span>ow 家族：cow 奶牛 🐄、clown 小丑 🤡；种花 grow flowers；浇花 water flowers</div>
+<div class="row"><span class="lab">会说</span>I like ... flowers.（填颜色：red / yellow / blue，说 I like red flowers.）<button class="spk" data-t="I like flowers red yellow blue I like red flowers" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🌳</span><span><span class="wname">tree</span><span class="phon">/triː/</span><button class="spk" data-t="tree" title="播放发音">🔊</button><span class="wcn">n. 树</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/triː/</span><button class="spk" data-t="tree" title="播放发音">🔊</button>　1 个音节
+<div class="ph"><b>tr</b> → /tr/（连在一起读，像"戳"）｜ <b>ee</b> → /iː/（长"衣——"）</div></div>
+<div class="row"><span class="lab">开花</span>tr 家族：train 火车 🚂</div>
+<div class="row"><span class="lab">会说</span>果子<b>长在</b>树上用 on the tree（apples / oranges / lemons）🍎；外来的停在树里用 in the tree（bird 鸟 / monkey 猴子）🐒<button class="spk" data-t="on the tree apples oranges lemons in the tree bird monkey" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🍋</span><span><span class="wname">lemonade</span><span class="phon">/ˌleməˈneɪd/</span><button class="spk" data-t="lemonade" title="播放发音">🔊</button><span class="wcn">n. 柠檬水</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˌle·mə·ˈneɪd/</span><button class="spk" data-t="lemonade" title="播放发音">🔊</button>　3 个音节，重音在 <i>NADE</i>
+<div class="ph">le → /le/ ｜ mo → /mə/ ｜ nade → /neɪd/（a 发 /eɪ/"诶"）　先会 lemon 柠檬，再加 ade（饮料后缀）</div></div>
+<div class="row"><span class="lab">开花</span>lemon 柠檬；做柠檬水 make lemonade；味道 sour 酸（酸得眯眼😖）</div>
+<div class="row"><span class="lab">会说</span>do: make lemonade ｜ how: sour 酸<button class="spk" data-t="do make lemonade how sour" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">💧</span><span><span class="wname">water</span><span class="phon">/ˈwɔːtə/</span><button class="spk" data-t="water" title="播放发音">🔊</button><span class="wcn">n. 水 ｜ v. 浇水</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈwɔː·tə/</span><button class="spk" data-t="water" title="播放发音">🔊</button>　2 个音节，重音在 <i>WA</i>
+<div class="ph">w → /w/ ｜ a → /ɔː/（像"沃——"）｜ ter → /tə/（轻轻"特呃"）</div></div>
+<div class="row"><span class="lab">开花</span>a 同音家族：wash 洗、watch 手表/看 👀</div>
+<div class="row"><span class="lab">会说</span>I use water to wash ...（face 脸 / hands 手 / hair 头发）；<b>water flowers 浇花（动词）</b> vs <b>drink water 喝水（名词）</b><button class="spk" data-t="I use water to wash face hands hair water flowers vs  drink water" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🖼️</span><span><span class="wname">painting</span><span class="phon">/ˈpeɪntɪŋ/</span><button class="spk" data-t="painting" title="播放发音">🔊</button><span class="wcn">n. 一幅画；绘画</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈpeɪn·tɪŋ/</span><button class="spk" data-t="painting" title="播放发音">🔊</button>　2 个音节，重音在 <i>PAIN</i>
+<div class="ph">p → /p/ ｜ <b>ai</b> → /eɪ/（"诶"）｜ n → /n/ ｜ t → /t/ ｜ ing → /ɪŋ/（"英"）</div></div>
+<div class="row"><span class="lab">开花</span>工具对比：paint 用 brush 画笔 🖌 + colour 颜料 → painting 油画/水彩；draw 用 pen/pencil → drawing 线稿</div>
+<div class="row"><span class="lab">会说</span>This is a painting. / I can paint a painting.<button class="spk" data-t="This is a painting I can paint a painting" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">⏰</span><span><span class="wname">clock</span><span class="phon">/klɒk/</span><button class="spk" data-t="clock" title="播放发音">🔊</button><span class="wcn">n. 时钟</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/klɒk/</span><button class="spk" data-t="clock" title="播放发音">🔊</button>　1 个音节
+<div class="ph">cl → /kl/ ｜ o → /ɒ/（短"奥"）｜ <b>ck</b> → /k/（两字母一音）</div></div>
+<div class="row"><span class="lab">开花</span>ck 家族：Nick 尼克（人名）、kick 踢 ⚽、black 黑色</div>
+<div class="row"><span class="lab">会说</span>Nick kicks a black ball. ｜ <b>What time is it? — It's one o'clock. / It's seven o'clock.</b>（整点 = 数字 + o'clock）<button class="spk" data-t="Nick kicks a black ball What time is it It's one o'clock It's seven o'clock o'clock" title="播放发音">🔊</button></div>
+</div></details>
+
+</div>
+
+<h3>② 句型对对练</h3>
+<table>
+<tr><th>家长问</th><th>孩子答</th></tr>
+<tr><td>What time is it?<button class="spk" data-t="What time is it" title="播放发音">🔊</button></td><td>It's ___ o'clock.（看家里的钟随便报）<button class="spk" data-t="It's o'clock" title="播放发音">🔊</button></td></tr>
+<tr><td>What can you see on the tree?<button class="spk" data-t="What can you see on the tree" title="播放发音">🔊</button></td><td>Apples are on the tree. / A bird is in the tree.<button class="spk" data-t="Apples are on the tree A bird is in the tree" title="播放发音">🔊</button></td></tr>
+<tr><td>What do you use water to wash?<button class="spk" data-t="What do you use water to wash" title="播放发音">🔊</button></td><td>I use water to wash my face/hands.<button class="spk" data-t="I use water to wash my face hands" title="播放发音">🔊</button></td></tr>
+</table>
+
+<h3>③ 语法小灶：like 的两座房子</h3>
+<div class="grammar">
+<h4>理解这一句就全懂了：一个人住，动词要带 s 小尾巴。</h4>
+🏠 <b>蓝房子（人多）</b>：I / You / We / They / 多个人名（Mum and dad, Girls, Dogs）→ 用 <b>like</b>，否定 <b>don't like</b><br>
+🏠 <b>红房子（一个人）</b>：He / She / It / 单个人名（A dog, Bob, Sam）→ 用 <b>likes</b>，否定 <b>doesn't like</b><br>
+例：I like flowers. / She <b>likes</b> flowers. / They don't like snakes. / Mum <b>doesn't like</b> snakes.<br>
+口诀：<b>是"复数就原样，是单数就加 s"。</b>doesn't 一出现，动词恢复原样（不再加 s）。
+</div>
+<div class="game"><h4>🎮 小游戏：大象站井口</h4>把卡片上的词念出来：Mum and dad / She / We / A dog / They / Girls / Bob / Dogs / Sam / I / You / Teacher —— 人多的站"like 井"🐘，一个人的站"likes 井"🔥，站错表演一个动作。</div>
+</section>
+
+<!-- ================= L2 ================= -->
+<section class="l2" id="l2">
+<h2>Lesson 2 <span class="tag">运动与"正在做"</span> 7 种运动 + present continuous</h2>
+<div class="goals">本课收获：7 种运动 + sport ｜ 会问答"会玩什么运动/最爱什么运动" ｜ be + v.ing"正在做"（现在进行时）</div>
+
+<h3>① 单词拆解卡</h3>
+<div class="grid">
+
+<details class="card"><summary><span class="emoji">⚾</span><span><span class="wname">baseball</span><span class="phon">/ˈbeɪsbɔːl/</span><button class="spk" data-t="baseball" title="播放发音">🔊</button><span class="wcn">n. 棒球</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈbeɪs·bɔːl/</span><button class="spk" data-t="baseball" title="播放发音">🔊</button>　2 个音节，重音在 <i>BASE</i>
+<div class="ph">b → /b/ ｜ a → /eɪ/ ｜ se → /s/ ｜ b → /b/ ｜ <b>all</b> → /ɔːl/（卷舌收尾）</div></div>
+<div class="row"><span class="lab">开花</span>all 家族：ball 球、wall 墙、mall 商场、tall 高</div>
+<div class="row"><span class="lab">会说</span>I buy a ball in the tall mall, next to the wall. ｜ 动作：throw 扔 / hit 打 / catch 接 ｜ 一队 9 人；球 white and red 白底红线<button class="spk" data-t="I buy a ball in the tall mall next to the wall throw hit catch white and red" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏀</span><span><span class="wname">basketball</span><span class="phon">/ˈbɑːskɪtbɔːl/</span><button class="spk" data-t="basketball" title="播放发音">🔊</button><span class="wcn">n. 篮球</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈbɑːs·kɪt·bɔːl/</span><button class="spk" data-t="basketball" title="播放发音">🔊</button>　3 个音节，重音在 <i>BAS</i>
+<div class="ph">b → /b/ ｜ a → /ɑː/（"啊——"）｜ sk → /sk/ ｜ et → /ɪt/ ｜ b → /b/ ｜ all → /ɔːl/</div></div>
+<div class="row"><span class="lab">开花</span>basket 篮筐🧺；bounce 拍球、shoot 投篮、hold 抱球</div>
+<div class="row"><span class="lab">会说</span>She is playing basketball. ｜ 一队 5 人；球 orange 橙色<button class="spk" data-t="She is playing basketball orange" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">⚽</span><span><span class="wname">football</span><span class="phon">/ˈfʊtbɔːl/</span><button class="spk" data-t="football" title="播放发音">🔊</button><span class="wcn">n. 足球</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈfʊt·bɔːl/</span><button class="spk" data-t="football" title="播放发音">🔊</button>　2 个音节，重音在 <i>FOOT</i>
+<div class="ph">f → /f/ ｜ <b>oo</b> → /ʊ/（短"乌"，别拖长）｜ t → /t/ ｜ b → /b/ ｜ all → /ɔːl/</div></div>
+<div class="row"><span class="lab">开花</span>goal keeper 守门员🧤；kick 踢</div>
+<div class="row"><span class="lab">会说</span>kick the ball ｜ 一队 11 人；球 black and white 黑白块<br>⚠️ 在美国：<b>soccer 才是足球</b>，football 是橄榄球（American football）<button class="spk" data-t="kick the ball black and white soccer football American football" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏑</span><span><span class="wname">hockey</span><span class="phon">/ˈhɒki/</span><button class="spk" data-t="hockey" title="播放发音">🔊</button><span class="wcn">n. 曲棍球</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈhɒ·ki/</span><button class="spk" data-t="hockey" title="播放发音">🔊</button>　2 个音节，重音在 <i>HOC</i>
+<div class="ph">h → /h/（轻轻哈气）｜ o → /ɒ/（短"奥"）｜ <b>ck</b> → /k/ ｜ <b>ey</b> → /i/（两字母一音"衣"）</div></div>
+<div class="row"><span class="lab">开花</span>ey 家族：key 钥匙🔑、monkey 猴子🐒；ice hockey 冰球（在冰上）</div>
+<div class="row"><span class="lab">会说</span>hit the ball 击球 ｜ 一队 11 人<button class="spk" data-t="hit the ball" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🎾</span><span><span class="wname">tennis</span><span class="phon">/ˈtenɪs/</span><button class="spk" data-t="tennis" title="播放发音">🔊</button><span class="wcn">n. 网球</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈte·nɪs/</span><button class="spk" data-t="tennis" title="播放发音">🔊</button>　2 个音节，重音在 <i>TEN</i>
+<div class="ph">t → /t/ ｜ e → /e/（"哎"）｜ n → /n/ ｜ i → /ɪ/（短"衣"）｜ s → /s/　——双写 n 拆开，前后各归一个音节</div></div>
+<div class="row"><span class="lab">开花</span>表兄弟：table tennis 乒乓球</div>
+<div class="row"><span class="lab">会说</span>hit / catch ｜ 1 or 2 人一队；球 yellow 黄色<button class="spk" data-t="hit catch or yellow" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏓</span><span><span class="wname">table tennis</span><span class="phon">/ˈteɪbl ˈtenɪs/</span><button class="spk" data-t="table tennis" title="播放发音">🔊</button><span class="wcn">n. 乒乓球</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈteɪ·bl ˈte·nɪs/</span><button class="spk" data-t="table tennis" title="播放发音">🔊</button>　两个词都重读
+<div class="ph">ta → /teɪ/ ｜ ble → /bl/ ｜ ten → /ten/ ｜ nis → /nɪs/</div></div>
+<div class="row"><span class="lab">开花</span>球 white / orange 白色或橙色</div>
+<div class="row"><span class="lab">会说</span>play table tennis ｜ 1 or 2 人一队<button class="spk" data-t="play table tennis or" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏸</span><span><span class="wname">badminton</span><span class="phon">/ˈbædmɪntən/</span><button class="spk" data-t="badminton" title="播放发音">🔊</button><span class="wcn">n. 羽毛球</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈbæd·mɪn·tən/</span><button class="spk" data-t="badminton" title="播放发音">🔊</button>　3 个音节，重音在 <i>BAD</i>
+<div class="ph">b → /b/ ｜ a → /æ/（大嘴"哎"）｜ d → /d/ ｜ m → /m/ ｜ i → /ɪ/ ｜ n → /n/ ｜ t → /t/ ｜ o → /ə/ ｜ n → /n/</div></div>
+<div class="row"><span class="lab">开花</span>它的球叫 shuttlecock（带羽毛的小球）</div>
+<div class="row"><span class="lab">会说</span>play badminton ｜ 1 or 2 人一队<button class="spk" data-t="play badminton or" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏆</span><span><span class="wname">sport</span><span class="phon">/spɔːt/</span><button class="spk" data-t="sport" title="播放发音">🔊</button><span class="wcn">n. 运动（总称）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/spɔːt/</span><button class="spk" data-t="sport" title="播放发音">🔊</button>　1 个音节
+<div class="ph"><b>sp</b> → /sp/（⚠️ s 后面的 p 读"博"，不读"坡"）｜ or → /ɔː/ ｜ t → /t/</div></div>
+<div class="row"><span class="lab">开花</span>s 开头家族：sp→sport / spider；st→star / stop；sk→skirt；sch→school；str→street</div>
+<div class="row"><span class="lab">会说</span><b>What sport can you play? — I can play basketball. ｜ What's your favourite sport? — My favourite sport is football.</b><button class="spk" data-t="What sport can you play I can play basketball What's your favourite sport My favourite sport is football" title="播放发音">🔊</button></div>
+</div></details>
+
+</div>
+
+<h3>② 句型对对练</h3>
+<table>
+<tr><th>家长问</th><th>孩子答</th></tr>
+<tr><td>What sport can you play?<button class="spk" data-t="What sport can you play" title="播放发音">🔊</button></td><td>I can play ...（随便说学过的）<button class="spk" data-t="I can play" title="播放发音">🔊</button></td></tr>
+<tr><td>What's your favourite sport?<button class="spk" data-t="What's your favourite sport" title="播放发音">🔊</button></td><td>My favourite sport is ...<button class="spk" data-t="My favourite sport is" title="播放发音">🔊</button></td></tr>
+<tr><td>What is he/she doing?<button class="spk" data-t="What is he she doing" title="播放发音">🔊</button></td><td>He is playing football. / She is swimming.<button class="spk" data-t="He is playing football She is swimming" title="播放发音">🔊</button></td></tr>
+</table>
+
+<h3>③ 语法小灶：be + 动词 ing = "正在做"</h3>
+<div class="grammar">
+<h4>公式：谁 + be(am/is/are) + 动词ing → 谁正在做……</h4>
+<b>be 怎么选</b>（蜜蜂图）：I → am（一只蜜蜂🐝）；he/she/it/一个人 → is（一朵花🌹）；you/we/they/一群人 → are（三朵花🌹🌹🌹）<br><br>
+<b>ing 三条规则：</b><br>
+① 一般直接加：fly→flying、play→playing<br>
+② 结尾 e 不发音，去 e 加：ride→<b>rid</b>ing、drive→<b>driv</b>ing<br>
+③ 倒着数"辅音-元音-辅音"，双写尾字母加：run→run<b>n</b>ing、swim→swim<b>m</b>ing<br><br>
+<b>问句</b>：把 be 提到最前面 —— Is he running? Yes, he is. / No, he isn't. ｜ Are they swimming? Yes, they are. / No, they aren't.<br>
+<b>问"在干什么"</b>：What + be + 谁 + doing? —— What is he doing? He is reading.
+</div>
+<div class="game"><h4>🎮 小游戏：你做我猜</h4>家长做动作（run / swim / fly a kite / read / jump），孩子用"He/She is ...ing"猜；然后互换。答对 5 个奖励贴纸。</div>
+</section>
+
+<!-- ================= L3 ================= -->
+<section class="l3" id="l3">
+<h2>Lesson 3 <span class="tag">地点与方位</span> zoo · playground · street · shop · park · flat · school</h2>
+<div class="goals">本课收获：8 个地点 ｜ There is a ... 句型 ｜ 7 个方位词 ｜ 地点问答四连</div>
+
+<h3>① 单词拆解卡</h3>
+<div class="grid">
+
+<details class="card"><summary><span class="emoji">🦁</span><span><span class="wname">zoo</span><span class="phon">/zuː/</span><button class="spk" data-t="zoo" title="播放发音">🔊</button><span class="wcn">n. 动物园</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/zuː/</span><button class="spk" data-t="zoo" title="播放发音">🔊</button>　1 个音节
+<div class="ph">z → /z/（像蛇的"兹——"）｜ <b>oo</b> → /uː/（长"乌——"）</div></div>
+<div class="row"><span class="lab">开花</span>动物词：tiger 老虎、elephant 大象、zebra 斑马、giraffe 长颈鹿、panda 熊猫、monkey 猴子、hippo 河马、bear 熊、snake 蛇、rabbit 兔子</div>
+<div class="row"><span class="lab">会说</span><b>There is a ___ in the zoo.</b>（动物园里有一只……）<button class="spk" data-t="There is a in the zoo" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🛝</span><span><span class="wname">playground</span><span class="phon">/ˈpleɪɡraʊnd/</span><button class="spk" data-t="playground" title="播放发音">🔊</button><span class="wcn">n. 操场；游乐场</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈpleɪ·ɡraʊnd/</span><button class="spk" data-t="playground" title="播放发音">🔊</button>　2 个音节，重音在 <i>PLAY</i>
+<div class="ph">p → /p/ ｜ l → /l/ ｜ ay → /eɪ/ ｜ g → /ɡ/ ｜ r → /r/ ｜ <b>ou</b> → /aʊ/（两字母一音"奥"）｜ nd → /nd/</div></div>
+<div class="row"><span class="lab">开花</span>play football / play basketball / run / jump rope 跳绳</div>
+<div class="row"><span class="lab">会说</span><b>What can you do on the playground? — I can play football on the playground.</b><button class="spk" data-t="What can you do on the playground I can play football on the playground" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🛣️</span><span><span class="wname">street</span><span class="phon">/striːt/</span><button class="spk" data-t="street" title="播放发音">🔊</button><span class="wcn">n. 街道</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/striːt/</span><button class="spk" data-t="street" title="播放发音">🔊</button>　1 个音节
+<div class="ph"><b>str</b> → /str/（三字母一音"思戳"）｜ <b>ee</b> → /iː/ ｜ t → /t/</div></div>
+<div class="row"><span class="lab">开花</span>交通工具：car 汽车、bus 公交车、school bus 校车、bike 自行车、lorry/truck 卡车🚚、motorbike 摩托车、train 火车</div>
+<div class="row"><span class="lab">会说</span><b>What is on the street? — There is a ___ on the street.</b><button class="spk" data-t="What is on the street There is a on the street" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🛍️</span><span><span class="wname">shop</span><span class="phon">/ʃɒp/</span><button class="spk" data-t="shop" title="播放发音">🔊</button><span class="wcn">n. 商店 ｜ v. 购物</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ʃɒp/</span><button class="spk" data-t="shop" title="播放发音">🔊</button>　1 个音节
+<div class="ph"><b>sh</b> → /ʃ/（两字母一音"诗"）｜ o → /ɒ/ ｜ p → /p/</div></div>
+<div class="row"><span class="lab">开花</span>shoe shop 鞋店👟、bookshop 书店📚；shop 作动词：I can shop for books 我买书去</div>
+<div class="row"><span class="lab">会说</span>Let's go shopping! 我们去购物吧！<button class="spk" data-t="Let's go shopping" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">📚</span><span><span class="wname">bookshop</span><span class="phon">/ˈbʊkʃɒp/</span><button class="spk" data-t="bookshop" title="播放发音">🔊</button><span class="wcn">n. 书店</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈbʊk·ʃɒp/</span><button class="spk" data-t="bookshop" title="播放发音">🔊</button>　2 个音节，重音在 <i>BOOK</i>
+<div class="ph">b → /b/ ｜ <b>oo</b> → /ʊ/（短"乌"）｜ k → /k/ ｜ sh → /ʃ/ ｜ o → /ɒ/ ｜ p → /p/</div></div>
+<div class="row"><span class="lab">开花</span>书店规则 do：be quiet 保持安静🤫、no smoking 禁止吸烟🚭</div>
+<div class="row"><span class="lab">会说</span>Be quiet in the bookshop. ｜ I can shop for books in the bookshop.<button class="spk" data-t="Be quiet in the bookshop I can shop for books in the bookshop" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏞️</span><span><span class="wname">park</span><span class="phon">/pɑːk/</span><button class="spk" data-t="park" title="播放发音">🔊</button><span class="wcn">n. 公园</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/pɑːk/</span><button class="spk" data-t="park" title="播放发音">🔊</button>　1 个音节
+<div class="ph">p → /p/ ｜ <b>ar</b> → /ɑː/（两字母一音"啊——"）｜ k → /k/</div></div>
+<div class="row"><span class="lab">开花</span>Who 和谁：I go to the park with my family. ｜ See 看见：trees / flowers / a lake 湖 ｜ Do 能做：run / ride a bike / fly a kite / walk the dog / read a book / have a picnic 野餐</div>
+<div class="row"><span class="lab">会说</span><b>I go to the park with my ___. ｜ I can ___ in the park.</b><button class="spk" data-t="I go to the park with my I can in the park" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏢</span><span><span class="wname">flat</span><span class="phon">/flæt/</span><button class="spk" data-t="flat" title="播放发音">🔊</button><span class="wcn">n. 公寓</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/flæt/</span><button class="spk" data-t="flat" title="播放发音">🔊</button>　1 个音节
+<div class="ph">f → /f/ ｜ l → /l/ ｜ a → /æ/（嘴巴张最大"哎"）｜ t → /t/</div></div>
+<div class="row"><span class="lab">开花</span>🇬🇧 英式 flat = 🇺🇸 美式 apartment 公寓；house 是独栋房子🏠</div>
+<div class="row"><span class="lab">会说</span>I live in a flat. / I live in a house.<button class="spk" data-t="I live in a flat I live in a house" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🏫</span><span><span class="wname">school</span><span class="phon">/skuːl/</span><button class="spk" data-t="school" title="播放发音">🔊</button><span class="wcn">n. 学校</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/skuːl/</span><button class="spk" data-t="school" title="播放发音">🔊</button>　1 个音节
+<div class="ph"><b>sch</b> → /sk/（⚠️ ch 在这里发 /k/，不是"吃"！）｜ <b>oo</b> → /uː/ ｜ l → /l/</div></div>
+<div class="row"><span class="lab">开花</span>school 四件套：school bag 书包🎒、school uniform 校服、school cap 帽子🧢、school bus 校车🚌</div>
+<div class="row"><span class="lab">会说</span>四连问：How to go? <b>I go to school by bus.</b> ｜ Which school are you in? <b>I am in ___ school.</b> ｜ What can you do? <b>I can ___ at school.</b> ｜ Do you like your school? <b>I ❤ my school.</b><button class="spk" data-t="How to go I go to school by bus Which school are you in I am in school What can you do I can at school Do you like your school I my school" title="播放发音">🔊</button></div>
+</div></details>
+
+</div>
+
+<h3>② 句型对对练</h3>
+<table>
+<tr><th>家长问</th><th>孩子答</th></tr>
+<tr><td>What is on the street?<button class="spk" data-t="What is on the street" title="播放发音">🔊</button></td><td>There is a car on the street.<button class="spk" data-t="There is a car on the street" title="播放发音">🔊</button></td></tr>
+<tr><td>What's in the zoo?<button class="spk" data-t="What's in the zoo" title="播放发音">🔊</button></td><td>There is a tiger/elephant in the zoo.<button class="spk" data-t="There is a tiger elephant in the zoo" title="播放发音">🔊</button></td></tr>
+<tr><td>How do you go to school?<button class="spk" data-t="How do you go to school" title="播放发音">🔊</button></td><td>I go to school by bus / by bike.<button class="spk" data-t="I go to school by bus by bike" title="播放发音">🔊</button></td></tr>
+</table>
+
+<h3>③ 语法小灶：7 个方位词 + There is</h3>
+<div class="grammar">
+<h4>记机器人与纸箱的 7 张图，一张图一个词</h4>
+on 在…上面（贴着面）📦 ｜ in 在…里面 ｜ under 在…下面 ｜ in front of 在…前面 ｜ next to 紧挨着 ｜ behind 在…后面 ｜ <b>between 在两者之间（两边都要有东西）</b><br>
+公式：<b>A + be + 方位词 + B</b> → The robot is <u>on</u> the box.<br>
+实战：The motorbike is <u>between</u> the white car and the red car. ｜ The mirror is <u>next to</u> the TV. ｜ The cat is <u>in front of</u> the sofa. ｜ Grandma is <u>behind</u> the cat.<br>
+<b>There is a ___ in the zoo/on the street</b> = "这里有……"（公园里有什么、街上有什么都用它）
+</div>
+<div class="game"><h4>🎮 小游戏：藏东西找方位</h4>家长把玩具藏在桌上下前后旁边，孩子用英语指路："It's under the table / next to the sofa / behind the door"，找到后互换藏。</div>
+</section>
+
+<!-- ================= L4 ================= -->
+<section class="l4" id="l4">
+<h2>Lesson 4 <span class="tag">动作指令</span> 15 个动作动词 + 量词 + Let's</h2>
+<div class="goals">本课收获：15 个动作动词 ｜ 按身体部位归类记忆 ｜ a bottle/glass/cup of 量词 ｜ Let's 一起做</div>
+
+<h3>① 动作拆解卡（按身体部位归类）</h3>
+<div class="grid">
+
+<details class="card"><summary><span class="emoji">🙋</span><span><span class="wname">wave</span><span class="phon">/weɪv/</span><button class="spk" data-t="wave" title="播放发音">🔊</button><span class="wcn">v. 挥手（用手 hands）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/weɪv/</span><button class="spk" data-t="wave" title="播放发音">🔊</button>　1 个音节
+<div class="ph">w → /w/ ｜ a → /eɪ/（"诶"）｜ v → /v/（上牙咬下唇）｜结尾 e 不发音，只让 a 读"诶"</div></div>
+<div class="row"><span class="lab">开花</span>同音朋友：save 救、wave 挥，结尾读音一样</div>
+<div class="row"><span class="lab">会说</span>Wave your hand! 挥挥手👋（见面打招呼）<button class="spk" data-t="Wave your hand" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">👏</span><span><span class="wname">clap</span><span class="phon">/klæp/</span><button class="spk" data-t="clap" title="播放发音">🔊</button><span class="wcn">v. 拍手（用手 hands）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/klæp/</span><button class="spk" data-t="clap" title="播放发音">🔊</button>　1 个音节
+<div class="ph">cl → /kl/ ｜ a → /æ/（大嘴"哎"）｜ p → /p/</div></div>
+<div class="row"><span class="lab">开花</span>cl 家族：clap / clock / club</div>
+<div class="row"><span class="lab">会说</span>Clap your hands! 拍拍手<button class="spk" data-t="Clap your hands" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">✏️</span><span><span class="wname">draw</span><span class="phon">/drɔː/</span><button class="spk" data-t="draw" title="播放发音">🔊</button><span class="wcn">v. 画画（用笔 pen/pencil）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/drɔː/</span><button class="spk" data-t="draw" title="播放发音">🔊</button>　1 个音节
+<div class="ph">dr → /dr/（连在一起像"捉"）｜ <b>aw</b> → /ɔː/（两字母一音"奥——"）</div></div>
+<div class="row"><span class="lab">开花</span>draw 用 pen/pencil → 作品叫 drawing；paint 用 brush+colour → painting</div>
+<div class="row"><span class="lab">会说</span>Draw a cat! 画只猫<button class="spk" data-t="Draw a cat" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🖌️</span><span><span class="wname">paint</span><span class="phon">/peɪnt/</span><button class="spk" data-t="paint" title="播放发音">🔊</button><span class="wcn">v. 涂色画画（用颜料 colour）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/peɪnt/</span><button class="spk" data-t="paint" title="播放发音">🔊</button>　1 个音节
+<div class="ph">p → /p/ ｜ <b>ai</b> → /eɪ/ ｜ nt → /nt/</div></div>
+<div class="row"><span class="lab">开花</span>brush 画笔 + colour 颜料 → painting 一幅画（L1 学过）</div>
+<div class="row"><span class="lab">会说</span>Paint a flower! 画朵花<button class="spk" data-t="Paint a flower" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🧍</span><span><span class="wname">stand</span><span class="phon">/stænd/</span><button class="spk" data-t="stand" title="播放发音">🔊</button><span class="wcn">v. 站（全身 body）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/stænd/</span><button class="spk" data-t="stand" title="播放发音">🔊</button>　1 个音节
+<div class="ph">st → /st/ ｜ a → /æ/ ｜ nd → /nd/</div></div>
+<div class="row"><span class="lab">开花</span>反义词 sit 坐；stand up 起立</div>
+<div class="row"><span class="lab">会说</span>Stand up, please! 请起立<button class="spk" data-t="Stand up please" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🤸</span><span><span class="wname">jump</span><span class="phon">/dʒʌmp/</span><button class="spk" data-t="jump" title="播放发音">🔊</button><span class="wcn">v. 跳（双脚跳，全身 body）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/dʒʌmp/</span><button class="spk" data-t="jump" title="播放发音">🔊</button>　1 个音节
+<div class="ph">j → /dʒ/（"机"，像拼音 j）｜ u → /ʌ/ ｜ mp → /mp/</div></div>
+<div class="row"><span class="lab">开花</span>jump rope 跳绳；jump high 跳高</div>
+<div class="row"><span class="lab">会说</span>Jump three times! 跳三下<button class="spk" data-t="Jump three times" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🪑</span><span><span class="wname">sit</span><span class="phon">/sɪt/</span><button class="spk" data-t="sit" title="播放发音">🔊</button><span class="wcn">v. 坐（全身 body）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/sɪt/</span><button class="spk" data-t="sit" title="播放发音">🔊</button>　1 个音节
+<div class="ph">s → /s/ ｜ i → /ɪ/（短"衣"）｜ t → /t/　——三个字母三个音</div></div>
+<div class="row"><span class="lab">开花</span>sit down 坐下；Sit down, please.</div>
+<div class="row"><span class="lab">会说</span>Sit down, please! 请坐<button class="spk" data-t="Sit down please" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🦵</span><span><span class="wname">hop</span><span class="phon">/hɒp/</span><button class="spk" data-t="hop" title="播放发音">🔊</button><span class="wcn">v. 单脚跳（跳房子那种）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/hɒp/</span><button class="spk" data-t="hop" title="播放发音">🔊</button>　1 个音节
+<div class="ph">h → /h/（轻轻哈气，嗓子不振动）｜ o → /ɒ/ ｜ p → /p/</div></div>
+<div class="row"><span class="lab">开花</span><b>hop 单脚跳（跳房子🏠格子）</b> vs jump 双脚跳（跳过障碍）vs walk 走路🚶</div>
+<div class="row"><span class="lab">会说</span>Hop like a rabbit! 像兔子一样单脚跳🐰<button class="spk" data-t="Hop like a rabbit" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🚶</span><span><span class="wname">walk</span><span class="phon">/wɔːk/</span><button class="spk" data-t="walk" title="播放发音">🔊</button><span class="wcn">v. 走路（腿脚 legs/feet）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/wɔːk/</span><button class="spk" data-t="walk" title="播放发音">🔊</button>　1 个音节
+<div class="ph">w → /w/ ｜ <b>al</b> → /ɔː/（⚠️ l 不发音！）｜ k → /k/</div></div>
+<div class="row"><span class="lab">开花</span>walk the dog 遛狗🐕；walk to school 走路上学</div>
+<div class="row"><span class="lab">会说</span>Walk like a penguin! 像企鹅一样走路🐧<button class="spk" data-t="Walk like a penguin" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🥤</span><span><span class="wname">drink</span><span class="phon">/drɪŋk/</span><button class="spk" data-t="drink" title="播放发音">🔊</button><span class="wcn">v. 喝（用嘴 mouth）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/drɪŋk/</span><button class="spk" data-t="drink" title="播放发音">🔊</button>　1 个音节
+<div class="ph">dr → /dr/ ｜ i → /ɪ/ ｜ <b>nk</b> → /ŋk/（"嗯克"，鼻音）</div></div>
+<div class="row"><span class="lab">开花</span><b>量词搭配</b>：a bottle of juice 一瓶果汁 / a glass of milk 一杯牛奶 / a cup of tea 一杯茶</div>
+<div class="row"><span class="lab">会说</span>I can drink... ｜ Drink some water! 喝点水<button class="spk" data-t="I can drink Drink some water" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🎤</span><span><span class="wname">sing</span><span class="phon">/sɪŋ/</span><button class="spk" data-t="sing" title="播放发音">🔊</button><span class="wcn">v. 唱歌（用嘴 mouth）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/sɪŋ/</span><button class="spk" data-t="sing" title="播放发音">🔊</button>　1 个音节
+<div class="ph">s → /s/ ｜ i → /ɪ/ ｜ <b>ng</b> → /ŋ/（"嗯"，鼻音收尾，舌头别动）</div></div>
+<div class="row"><span class="lab">开花</span>sing a song 唱首歌🎵；singer 歌手</div>
+<div class="row"><span class="lab">会说</span>Sing ABC! 唱字母歌<button class="spk" data-t="Sing ABC" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🍎</span><span><span class="wname">eat</span><span class="phon">/iːt/</span><button class="spk" data-t="eat" title="播放发音">🔊</button><span class="wcn">v. 吃（用嘴 mouth）</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/iːt/</span><button class="spk" data-t="eat" title="播放发音">🔊</button>　1 个音节
+<div class="ph"><b>ea</b> → /iː/（"衣——"）｜ t → /t/</div></div>
+<div class="row"><span class="lab">开花</span>eat breakfast/lunch/dinner 吃早/午/晚饭（ea 在这里读"衣"）</div>
+<div class="row"><span class="lab">会说</span>Eat an apple! 吃个苹果<button class="spk" data-t="Eat an apple" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">😴</span><span><span class="wname">go to sleep</span><span class="phon">/ɡəʊ tuː sliːp/</span><button class="spk" data-t="go to sleep" title="播放发音">🔊</button><span class="wcn">v. 去睡觉</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ɡəʊ tuː sliːp/</span><button class="spk" data-t="go to sleep" title="播放发音">🔊</button>　三个词连读
+<div class="ph">go → /ɡəʊ/ ｜ to → /tuː/ ｜ sleep：sl → /sl/ ｜ <b>ee</b> → /iː/ ｜ p → /p/</div></div>
+<div class="row"><span class="lab">开花</span><b>go to + 动作 = 去做……</b>：go to swim 去游泳🏊、go to dance 去跳舞💃</div>
+<div class="row"><span class="lab">会说</span>Time to go to sleep. 该睡觉啦（晚安用）<button class="spk" data-t="Time to go to sleep" title="播放发音">🔊</button></div>
+</div></details>
+
+</div>
+
+<h3>② 句型对对练</h3>
+<table>
+<tr><th>家长问</th><th>孩子答</th></tr>
+<tr><td>What can you do with hands?<button class="spk" data-t="What can you do with hands" title="播放发音">🔊</button></td><td>I can wave / draw / clap / paint.<button class="spk" data-t="I can wave draw clap paint" title="播放发音">🔊</button></td></tr>
+<tr><td>What can you drink?<button class="spk" data-t="What can you drink" title="播放发音">🔊</button></td><td>I can drink a bottle of juice / a glass of milk / a cup of tea.<button class="spk" data-t="I can drink a bottle of juice a glass of milk a cup of tea" title="播放发音">🔊</button></td></tr>
+<tr><td>Let's ...（提议一起做）<button class="spk" data-t="Let's" title="播放发音">🔊</button></td><td>OK! / Let's have a picnic! Let's fly kites! Let's make a snowman! ⛄<button class="spk" data-t="OK Let's have a picnic Let's fly kites Let's make a snowman" title="播放发音">🔊</button></td></tr>
+</table>
+
+<h3>③ 语法小灶：按身体归类记动词 + 量词</h3>
+<div class="grammar">
+<h4>动词不用死记，挂在身体部位上</h4>
+✋ <b>手 hands</b>：wave 挥 / draw 画 / clap 拍 / paint 涂<br>
+🧍 <b>全身 body</b>：stand 站 / jump 跳 / sit 坐<br>
+👄 <b>嘴 mouth</b>：drink 喝 / sing 唱 / eat 吃<br>
+🦵 <b>腿脚 legs/feet</b>：walk 走 / hop 单脚跳 / jump / go to sleep 去睡觉<br><br>
+<b>量词三兄弟</b>：<br>
+🍼 a <u>bottle</u> of 一瓶（有瓶盖：water / juice）<br>
+🥛 a <u>glass</u> of 一玻璃杯（milk / juice）<br>
+☕ a <u>cup</u> of 一茶杯（tea / coffee）<br><br>
+<b>Let's + 动词原形</b> = 提议"我们一起……吧！"：Let's <u>have</u> a picnic. / Let's <u>fly</u> kites. / Let's <u>make</u> a snowman.
+</div>
+<div class="game"><h4>🎮 小游戏：听数字做动作</h4>给 13 个动作编号（1=wave 2=clap ...），家长喊数字，孩子立刻做动作并说出英文；喊 Let's ... 时两个人一起做。做错的人刮鼻子。</div>
+</section>
+
+<!-- ================= L5 ================= -->
+<section class="l5" id="l5">
+<h2>Lesson 5 <span class="tag">食物与点餐</span> 7 种食物 + Would you like...?</h2>
+<div class="goals">本课收获：7 种食物 ｜ a/some 与可数不可数 ｜ 点餐问答：Would you like...? / I'd like...</div>
+
+<h3>① 单词拆解卡</h3>
+<div class="grid">
+
+<details class="card"><summary><span class="emoji">🍔</span><span><span class="wname">burger</span><span class="phon">/ˈbɜːɡə/</span><button class="spk" data-t="burger" title="播放发音">🔊</button><span class="wcn">n. 汉堡</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈbɜː·ɡə/</span><button class="spk" data-t="burger" title="播放发音">🔊</button>　2 个音节，重音在 <i>BUR</i>
+<div class="ph">b → /b/ ｜ ur → /ɜː/（"厄——"）｜ g → /ɡ/ ｜ er → /ə/（轻轻"呃"）</div></div>
+<div class="row"><span class="lab">开花</span>汉堡里面：bread 面包 + lettuce 生菜🥬 + cheese 芝士🧀 + meat 肉；种类：chicken 鸡肉 / fish 鱼肉 / beef 牛肉 / egg 鸡蛋 burger</div>
+<div class="row"><span class="lab">会说</span><b>I'd like a burger, please.</b>（我要一个汉堡）｜ 可数名词：a burger / two burgers<button class="spk" data-t="I'd like a burger please a burger two burgers" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🌭</span><span><span class="wname">sausage</span><span class="phon">/ˈsɒsɪdʒ/</span><button class="spk" data-t="sausage" title="播放发音">🔊</button><span class="wcn">n. 香肠</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈsɒ·sɪdʒ/</span><button class="spk" data-t="sausage" title="播放发音">🔊</button>　2 个音节（也可读 3 个：sau-sa-ge），重音在 <i>SAU</i>
+<div class="ph">s → /s/ ｜ au → /ɒ/ ｜ s → /s/ ｜ i → /ɪ/ ｜ ge → /dʒ/（"只"）</div></div>
+<div class="row"><span class="lab">开花</span>烤香肠 BBQ sausage🍖；可数：a sausage 一根 / some sausages 几根</div>
+<div class="row"><span class="lab">会说</span>I'd like a sausage, please.<button class="spk" data-t="I'd like a sausage please" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🍞</span><span><span class="wname">bread</span><span class="phon">/bred/</span><button class="spk" data-t="bread" title="播放发音">🔊</button><span class="wcn">n. 面包</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/bred/</span><button class="spk" data-t="bread" title="播放发音">🔊</button>　1 个音节
+<div class="ph">b → /b/ ｜ <b>ea</b> → /e/（⚠️ 这里读"哎"，不读"衣"！）｜ d → /d/</div></div>
+<div class="row"><span class="lab">开花</span>对比 ea /iː/"衣"：sea 大海、tea 茶、read 读；great 很棒 ｜ 不可数：<b>a piece of bread 一片面包</b>（piece 片）</div>
+<div class="row"><span class="lab">会说</span>I'd like some bread, please.<button class="spk" data-t="I'd like some bread please" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🍫</span><span><span class="wname">chocolate</span><span class="phon">/ˈtʃɒklət/</span><button class="spk" data-t="chocolate" title="播放发音">🔊</button><span class="wcn">n. 巧克力</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈtʃɒk·lət/</span><button class="spk" data-t="chocolate" title="播放发音">🔊</button>　3 个音节（中间的 o 轻轻带过），重音在 <i>CHOC</i>
+<div class="ph">ch → /tʃ/（"吃"）｜ o → /ɒ/ ｜ c → /k/ ｜ o → /ə/ ｜ l → /l/ ｜ a → /ə/ ｜ t → /t/</div></div>
+<div class="row"><span class="lab">开花</span>不可数：a <b>bar</b> of chocolate 一条巧克力；hot chocolate 热巧克力☕</div>
+<div class="row"><span class="lab">会说</span>I'd like some chocolate, please.<button class="spk" data-t="I'd like some chocolate please" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🧅</span><span><span class="wname">onion</span><span class="phon">/ˈʌnjən/</span><button class="spk" data-t="onion" title="播放发音">🔊</button><span class="wcn">n. 洋葱</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/ˈʌ·njən/</span><button class="spk" data-t="onion" title="播放发音">🔊</button>　2 个音节，重音在 <i>O</i>
+<div class="ph">o → /ʌ/ ｜ ni → /nj/（"尼"快速滑过去）｜ on → /ən/</div></div>
+<div class="row"><span class="lab">开花</span>切洋葱会哭：It makes me cry.😢（生活小科普）</div>
+<div class="row"><span class="lab">会说</span>可数（元音开头用 an）：an onion / some onions<button class="spk" data-t="an an onion some onions" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🧃</span><span><span class="wname">juice</span><span class="phon">/dʒuːs/</span><button class="spk" data-t="juice" title="播放发音">🔊</button><span class="wcn">n. 果汁</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/dʒuːs/</span><button class="spk" data-t="juice" title="播放发音">🔊</button>　1 个音节
+<div class="ph">j → /dʒ/（"机"）｜ ui → /uː/（长"乌——"）｜ ce → /s/（⚠️ ce 读"斯"）</div></div>
+<div class="row"><span class="lab">开花</span>口味大家族：apple🍎 / orange🍊 / watermelon🍉 / grape🍇 / mango🥭 juice；不可数：a bottle of juice 一瓶 / a glass of juice 一杯</div>
+<div class="row"><span class="lab">会说</span>I'd like some juice, please. / a glass of juice<button class="spk" data-t="I'd like some juice please a glass of juice" title="播放发音">🔊</button></div>
+</div></details>
+
+<details class="card"><summary><span class="emoji">🥛</span><span><span class="wname">milk</span><span class="phon">/mɪlk/</span><button class="spk" data-t="milk" title="播放发音">🔊</button><span class="wcn">n. 牛奶 ｜ v. 挤奶</span></span><span class="hint">点开 ▸</span></summary>
+<div class="body">
+<div class="pron"><span class="ipa">/mɪlk/</span><button class="spk" data-t="milk" title="播放发音">🔊</button>　1 个音节
+<div class="ph">m → /m/ ｜ i → /ɪ/（短"衣"）｜ lk → /lk/（l 要读出来，别丢）</div></div>
+<div class="row"><span class="lab">开花</span>不可数：a <b>bottle</b> of milk 一瓶 / a <b>glass</b> of milk 一杯；<b>milk a cow 挤牛奶</b>（动词，农民叔叔的动作）🐄</div>
+<div class="row"><span class="lab">会说</span>I'd like some milk, please.<button class="spk" data-t="I'd like some milk please" title="播放发音">🔊</button></div>
+</div></details>
+
+</div>
+
+<h3>② 句型对对练</h3>
+<table>
+<tr><th>家长问</th><th>孩子答</th></tr>
+<tr><td>Would you like a burger?<button class="spk" data-t="Would you like a burger" title="播放发音">🔊</button></td><td>Yes, please. / No, thank you.<button class="spk" data-t="Yes please No thank you" title="播放发音">🔊</button></td></tr>
+<tr><td>What would you like to eat?<button class="spk" data-t="What would you like to eat" title="播放发音">🔊</button></td><td>I'd like a/some ..., please.<button class="spk" data-t="I'd like a some please" title="播放发音">🔊</button></td></tr>
+<tr><td>What would you like to drink?<button class="spk" data-t="What would you like to drink" title="播放发音">🔊</button></td><td>I'd like some juice/milk, please.<button class="spk" data-t="I'd like some juice milk please" title="播放发音">🔊</button></td></tr>
+</table>
+
+<h3>③ 语法小灶：点餐英语 + a/some 的规矩</h3>
+<div class="grammar">
+<h4>记住一条线：可数用 a，不可数找 some 帮忙，量词出面</h4>
+<b>问</b>：Would you like ...? = Would you like <u>to eat</u>/ <u>to drink</u> ...?（想要吃点/喝点什么吗？）<br>
+<b>答</b>：Yes, please. ✅ ｜ No, thank you. / No, thanks. ❌<br>
+<b>问</b>：What would you like (to eat / to drink)? 你想吃/喝什么？<br>
+<b>答</b>：I'd like <u>a</u>/ <u>some</u> ..., please. 请给我……<br><br>
+<b>a 还是 some？</b><br>
+🍔 可数名词（能数个数）：a burger / a sausage / an onion；复数用 some：some sausages<br>
+🍞 不可数名词（切开了还是它）：some bread / some chocolate / some juice / some milk<br>
+不可数想表达"一份"怎么办？量词来帮忙：<br>
+a <u>piece</u> of bread 一片 ｜ a <u>bar</u> of chocolate 一条 ｜ a <u>bottle</u> of juice/milk 一瓶 ｜ a <u>glass</u> of juice/milk 一杯 ｜ a <u>cup</u> of tea 一杯茶
+</div>
+<div class="game"><h4>🎮 小游戏：过家家点餐</h4>孩子当服务员，家长当客人点菜："I'd like a burger and some milk." 服务员要复述确认："A burger and some milk. OK!" 然后上菜（玩具代替）。角色互换再来一轮。</div>
+</section>
+
+</main>
+
+<footer>
+说明：本页内容全部来自上传的勤思寒假课件 5 课（Lesson 1 存在两个文件内容相同，已去重）。每张单词卡的"发音/开花/会说"三项：发音块（音标 + 字母↔音素逐个对应）依据课件拼读知识点整理，"开花""会说"取自课件原图内容。音标采用英式音标（与课件教学一致）。🔊 按钮点一下就能听发音（英音慢速）｜点每张卡片可展开/收起拆解，可浏览器直接打印（每课一页起）。
+</footer>
+<script>
+function pickVoice(){
+  var vs=speechSynthesis.getVoices();
+  return vs.find(function(v){return /^en(-|_| )?GB/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)})||null;
+}
+function speak(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(t);
+  u.lang='en-GB';u.rate=0.75;u.pitch=1.05;
+  var v=pickVoice();if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.spk');
+  if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.t);}
+});
+/* 顶部 L1–L5 导航：平滑滚动到对应课时 */
+var navLinks=document.querySelectorAll('nav a[href^="#"]');
+for(var i=0;i<navLinks.length;i++){
+  navLinks[i].addEventListener('click',function(e){
+    e.preventDefault();
+    var el=document.querySelector(this.getAttribute('href'));
+    if(el){el.scrollIntoView();window.scrollBy(0,-56);}
+  });
+}
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}
+</script>
+</body>
+</html>
