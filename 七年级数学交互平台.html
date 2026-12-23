@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>人教版七年级数学 · 交互式动态演示学习平台</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --primary-dark: #1d4ed8;
+      --accent-orange: #f97316;
+      --accent-orange-bg: #fff7ed;
+      --accent-green: #10b981;
+      --accent-green-bg: #ecfdf5;
+      --accent-purple: #8b5cf6;
+      --accent-purple-bg: #f5f3ff;
+      --accent-red: #ef4444;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* 顶部导航栏 */
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-badge {
+      font-size: 11px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 移动端专属：顶部横向滑动胶囊导航 */
+    .mobile-nav-wrap {
+      display: block;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: calc(55px + env(safe-area-inset-top, 0px));
+      z-index: 40;
+      padding: 8px 0;
+    }
+    .mobile-nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 0 14px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mobile-nav-scroll::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    /* 主体布局：默认移动端单列 */
+    .layout {
+      display: block;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 12px 24px 12px;
+      flex: 1;
+    }
+
+    /* PC 侧边栏（手机端隐藏） */
+    aside.sidebar {
+      display: none;
+    }
+
+    /* 内容区 */
+    main.content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      width: 100%;
+    }
+    .module-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .module-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .module-header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 4px 0;
+      line-height: 1.3;
+    }
+    .module-header p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Segmented Control 分段控制器 */
+    .segmented-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 6px 4px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.2;
+      transition: all 0.16s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+      width: 100%;
+    }
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 交互演示区 */
+    .demo-stage {
+      touch-action: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .demo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      width: 100%;
+    }
+    .control-group span.val-badge {
+      min-width: 38px;
+      text-align: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    /* 大拇指触控滑块（>=26px） */
+    input[type="range"] {
+      flex: 1;
+      height: 8px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+
+    /* 触控友好按钮（最小高度44px） */
+    .btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex: 1 1 auto;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-orange {
+      background: var(--accent-orange);
+      color: #fff;
+      border-color: var(--accent-orange);
+    }
+    .btn-green {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+    }
+
+    .readout {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      color: #1e3a8a;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .readout strong { color: #0f172a; }
+    .step-explain {
+      margin-top: 10px;
+      padding: 12px;
+      border-left: 4px solid var(--accent-orange);
+      background: var(--accent-orange-bg);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      color: #7c2d12;
+      line-height: 1.65;
+    }
+
+    /* 核心讲透卡片 */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .info-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-soft);
+    }
+    .info-card h3 {
+      font-size: 15.5px;
+      margin: 0 0 8px 0;
+      color: var(--primary-dark);
+    }
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+    .info-card li { margin-bottom: 6px; }
+    .pitfall { border-color: #fed7aa; background: var(--accent-orange-bg); }
+    .pitfall h3 { color: #c2410c; }
+    .formula-box { border-color: #ddd6fe; background: var(--accent-purple-bg); }
+    .formula-box h3 { color: #6d28d9; }
+
+    /* 生活应用 */
+    .life-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .life-card {
+      border: 1px solid #a7f3d0;
+      background: var(--accent-green-bg);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .life-card h3 {
+      color: #065f46;
+      font-size: 16px;
+      margin: 0 0 8px 0;
+    }
+    .life-card p { font-size: 14.5px; color: #064e3b; margin: 0 0 8px 0; }
+    .modeling-box {
+      background: #fff;
+      border: 1px solid #d1fae5;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* 题型延伸手风琴 */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .quiz-head {
+      padding: 14px;
+      min-height: 52px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-soft);
+    }
+    .quiz-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .quiz-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .b-basic { background: #dbeafe; color: #1d4ed8; }
+    .b-var { background: #ffedd5; color: #c2410c; }
+    .b-ext { background: #ede9fe; color: #6d28d9; }
+    .quiz-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .quiz-body {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      color: #334155;
+      display: none;
+    }
+    .quiz-card.open .quiz-body { display: block; }
+    .quiz-body strong { color: var(--primary-dark); }
+
+    /* 整式积木块 */
+    .blocks-arena {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .block-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-height: 54px;
+      padding: 10px;
+      background: #fff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+    .term-block {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+    .tb-x2 { background: #8b5cf6; padding: 10px 14px; }
+    .tb-x { background: #f97316; padding: 8px 15px; }
+    .tb-c { background: #10b981; border-radius: 999px; padding: 7px 12px; }
+    .tb-neg {
+      opacity: 0.92;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.24) 6px, rgba(255,255,255,0.24) 12px);
+    }
+
+    .sub-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* =====================================================================
+       桌面端适配（>= 768px）
+    ===================================================================== */
+    @media (min-width: 768px) {
+      .mobile-nav-wrap { display: none; }
+      header.topbar { padding: 12px 24px; }
+      .brand-title { font-size: 17px; }
+      .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+      aside.sidebar {
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+        height: fit-content;
+        position: sticky;
+        top: 82px;
+        box-shadow: var(--shadow);
+      }
+      .sidebar-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+        padding: 4px 10px 8px;
+      }
+      .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .nav-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 10px 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-family: inherit;
+        color: var(--text);
+        transition: all 0.16s ease;
+      }
+      .nav-btn:hover { background: var(--surface-soft); border-color: var(--border); }
+      .nav-btn.active { background: var(--primary-light); border-color: #bfdbfe; color: var(--primary-dark); }
+      .nav-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        background: #e2e8f0;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .nav-btn.active .nav-num { background: var(--primary); color: #fff; }
+      .nav-meta-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+      .nav-meta-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+      .module-header { padding: 18px 22px; }
+      .module-header h1 { font-size: 22px; }
+      .panel { padding: 20px; }
+      .controls { flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .control-group { width: auto; flex: 1 1 220px; }
+      .btn { flex: 0 0 auto; }
+      .readout { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .concept-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">∑</div>
+      <div class="brand-text">
+        <div class="brand-title">人教版七年级数学 · 动态交互</div>
+        <div class="brand-sub">动画演示 · 核心讲透 · 生活应用 · 题型延伸</div>
+      </div>
+    </div>
+    <div class="topbar-badge">双端自适应</div>
+  </header>
+
+  <!-- 手机端横向滑动胶囊导航 -->
+  <nav class="mobile-nav-wrap" aria-label="知识模块导航">
+    <div class="mobile-nav-scroll" id="mobileNav"></div>
+  </nav>
+
+  <div class="layout">
+    <!-- PC 端侧边栏目录 -->
+    <aside class="sidebar">
+      <div class="sidebar-label">知识模块目录</div>
+      <div class="nav-list" id="navList"></div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="content">
+      <section class="module-header">
+        <span class="module-tag" id="modTag">七年级上册</span>
+        <h1 id="modTitle">模块一：有理数与数轴</h1>
+        <p id="modDesc">直接用手指拖动数轴上的点 a 或 b，直观感受绝对值、相反数与有理数加法的平移规律。</p>
+      </section>
+
+      <!-- Segmented Control 分段切换栏 -->
+      <div class="segmented-tabs" id="mainTabs">
+        <button class="tab-btn active" data-tab="demo">🎬 演示</button>
+        <button class="tab-btn" data-tab="concept">💡 讲透</button>
+        <button class="tab-btn" data-tab="life">🌍 应用</button>
+        <button class="tab-btn" data-tab="quiz">🚀 延伸</button>
+      </div>
+
+      <!-- 4个内容面板 -->
+      <section class="panel active" id="panel-demo"></section>
+      <section class="panel" id="panel-concept"></section>
+      <section class="panel" id="panel-life"></section>
+      <section class="panel" id="panel-quiz"></section>
+    </main>
+  </div>
+
+  <script>
+    // ===== iOS 兼容补丁 =====
+    if (window.NodeList && !NodeList.prototype.forEach) NodeList.prototype.forEach = Array.prototype.forEach;
+    var IS_TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    function safeScroll(el){ try { el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); } catch(_) { try { el.scrollIntoView(); } catch(__) {} } }
+    // =========================================================================
+    // 1. 六大核心模块完整数据
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 'rational',
+        num: '1',
+        shortTitle: '有理数与数轴',
+        shortSub: '七上 · 绝对值/相反数/加减',
+        tag: '七年级上册 · 第一章',
+        title: '模块一：有理数与数轴',
+        desc: '直接用手指拖动数轴上的点 a、b，或拉动下方滑块，直观理解绝对值、相反数与加减平移。',
+        concepts: [
+          {
+            title: '🎯 概念本质', type: 'normal',
+            items: [
+              '<strong>数轴三要素：</strong>原点、正方向、单位长度，缺一不可。',
+              '<strong>相反数：</strong>只有符号不同的两个数，在数轴上<strong>关于原点对称</strong>，和为 0。',
+              '<strong>绝对值：</strong>数轴上表示数 a 的点到<strong>原点的距离</strong>，因此 |a| ≥ 0 永远成立。',
+              '<strong>有理数加法：</strong>本质是在数轴上“从起点出发，正数向右走、负数向左走”。'
+            ]
+          },
+          {
+            title: '⚠️ 易错避坑', type: 'pitfall',
+            items: [
+              '不要以为 -a 一定是负数！如果 a = -3，那么 -a = 3（正数）。',
+              '注意乘方符号：(-2)² = 4，而 -2² = -4（先算乘方再加负号）。',
+              '两个负数比较大小，<strong>绝对值大的反而小</strong>（如 -5 < -2）。'
+            ]
+          },
+          {
+            title: '📌 公式与口诀', type: 'formula',
+            items: [
+              '非负性模型：若 |x - m| + |y - n| = 0，则 x = m 且 y = n。',
+              '两点距离公式：数轴上 A(a) 与 B(b) 之间的距离为 <strong>|a - b|</strong>。',
+              '口诀：同号相加符号随，绝对值相加；异号相加取大号，大减小。'
+            ]
+          }
+        ],
+        life: [
+          {
+            name: '🌡️ 温度计升降与温差',
+            scene: '早晨气温为 -6℃，中午升高了 9℃，傍晚又下降了 4℃。如何快速知道傍晚气温及全天温差？',
+            modeling: '<strong>数学建模：</strong>把 0℃ 看作原点，升高记为正，下降记为负。傍晚气温 = (-6) + 9 + (-4) = <strong>-1℃</strong>；若全天最高 3℃、最低 -6℃，则温差 = 3 - (-6) = <strong>9℃</strong>。'
+          },
+          {
+            name: '🛗 电梯楼层与海拔高度',
+            scene: '商场地下 2 层记作 -2 层，小红从地下 2 层乘电梯上升 7 层去吃饭，她到了几楼？',
+            modeling: '<strong>数学建模：</strong>理解正负数表示“相反意义的量”：上升与下降、收入与支出、海平面以上与以下（珠峰 +8848.86m，吐鲁番盆地 -154.31m）。'
+          }
+        ],
+        quizzes: [
+          {
+            level: 'basic', badge: '基础题',
+            q: '在数轴上，点 A 表示 -3，到点 A 距离为 5 个单位长度的点表示的数是（  ）',
+            hint: '点 A 的左右两边都有可能哦！',
+            ans: '<strong>答案：-8 或 2。</strong><br>解析：向右移动 5 个单位是 -3 + 5 = 2；向左移动 5 个单位是 -3 - 5 = -8。'
+          },
+          {
+            level: 'var', badge: '易错变式',
+            q: '已知 |x - 2| + |y + 3| = 0，求 x² - y 的值。',
+            hint: '利用绝对值的非负性（≥ 0）。',
+            ans: '<strong>答案：7。</strong><br>解析：x-2=0 且 y+3=0，所以 x=2，y=-3。故 x² - y = 4 - (-3) = 7。'
+          },
+          {
+            level: 'ext', badge: '拓展拔高',
+            q: '当 x 取何值时，|x - 1| + |x - 5| 取得最小值？最小值是多少？',
+            hint: '把 |x - 1| + |x - 5| 看成数轴上点 x 到点 1 和点 5 的距离之和。',
+            ans: '<strong>答案：当 1 ≤ x ≤ 5 时，最小值为 4。</strong><br>解析：点 x 落在 1 和 5 之间（含端点）时，到两点的距离之和刚好等于线段长度 5 - 1 = 4。'
+          }
+        ]
+      },
+      {
+        id: 'poly',
+        num: '2',
+        shortTitle: '整式的加减',
+        shortSub: '七上 · 同类项积木合并',
+        tag: '七年级上册 · 第二章',
+        title: '模块二：整式的加减',
+        desc: '点击按钮把相同颜色和形状的“积木块”（x²、x、常数）合并，一眼看透合并同类项的本质。',
+        concepts: [
+          {
+            title: '🎯 概念本质', type: 'normal',
+            items: [
+              '<strong>同类项：</strong>所含<strong>字母相同</strong>，并且相同字母的<strong>指数也相同</strong>的项（与系数、字母顺序无关）。',
+              '<strong>合并同类项：</strong>只把<strong>系数相加减</strong>，字母和字母的指数保持不变。',
+              '<strong>代数式求值：</strong>一般先化简再代入，计算更简洁。'
+            ]
+          },
+          {
+            title: '⚠️ 易错避坑', type: 'pitfall',
+            items: [
+              '括号前面是 <strong>“-” 号</strong>，去掉括号时，括号里的<strong>每一项都要变号</strong>！',
+              '千万别把 x + x 写成 x²（那是乘法 x·x）。',
+              '常数项都是同类项，如 5 和 -2 可以合并为 3。'
+            ]
+          },
+          {
+            title: '📌 公式与口诀', type: 'formula',
+            items: [
+              '去括号口诀：<strong>正不变，负全变</strong>。',
+              '“与某字母无关”题型：化简后让该字母的<strong>系数 = 0</strong>。'
+            ]
+          }
+        ],
+        life: [
+          {
+            name: '🛒 网购凑单与水果账单',
+            scene: '购物车有 2 袋苹果(x元/袋)、3 盒牛奶(y元/盒)，又加 1 袋苹果、退 1 盒牛奶，总价怎么算？',
+            modeling: '<strong>数学建模：</strong>2x + 3y + x - y = <strong>3x + 2y</strong>。同类商品才能合并——这就是合并同类项！'
+          },
+          {
+            name: '🚕 出租车分段计费',
+            scene: '起步价 10 元（含 3 km），超过后每千米 2 元。行驶 s 千米（s > 3）需要多少钱？',
+            modeling: '<strong>数学建模：</strong>总费用 = 10 + 2(s - 3) = 10 + 2s - 6 = <strong>(2s + 4) 元</strong>。'
+          }
+        ],
+        quizzes: [
+          {
+            level: 'basic', badge: '基础题',
+            q: '下列各组中，属于同类项的是（  ） A. 2x 与 2y  B. 3x²y 与 -yx²  C. x² 与 x³',
+            hint: '关注“字母相同”且“相同字母指数相同”。',
+            ans: '<strong>答案：B。</strong><br>解析：3x²y 与 -yx² 字母相同、x 指数都是 2、y 指数都是 1。'
+          },
+          {
+            level: 'var', badge: '易错变式',
+            q: '化简：3(a² - 2ab) - 2(a² - 3ab + 1)',
+            hint: '括号前是 -2，乘进去时每一项都要变号！',
+            ans: '<strong>答案：a² - 2。</strong><br>解析：原式 = 3a² - 6ab - 2a² + 6ab - 2 = a² - 2。'
+          },
+          {
+            level: 'ext', badge: '拓展拔高',
+            q: '若 (2x² + ax - 5) - (2x² - 3x + 1) 的值与 x 无关，求 a。',
+            hint: '化简后让含 x 项的系数为 0。',
+            ans: '<strong>答案：a = -3。</strong><br>解析：化简得 (a + 3)x - 6，令 a + 3 = 0 得 a = -3。'
+          }
+        ]
+      },
+      {
+        id: 'equation',
+        num: '3',
+        shortTitle: '一元一次方程',
+        shortSub: '七上 · 等式天平动态平衡',
+        tag: '七年级上册 · 第三章',
+        title: '模块三：一元一次方程',
+        desc: '像玩天平一样解方程！点击步骤演示，观察每次“两边同减/同除”如何保持等式平衡。',
+        concepts: [
+          {
+            title: '🎯 概念本质', type: 'normal',
+            items: [
+              '<strong>等式性质 1：</strong>两边同时加（或减）同一个数或式子，结果仍相等。',
+              '<strong>等式性质 2：</strong>两边同时乘同一个数，或除以同一个<strong>不为 0</strong> 的数，结果仍相等。',
+              '<strong>移项本质：</strong>两边同时加/减同一个数，所以移项一定要<strong>变号</strong>。'
+            ]
+          },
+          {
+            title: '⚠️ 易错避坑', type: 'pitfall',
+            items: [
+              '去分母时，<strong>不含分母的整数项也必须乘最小公倍数</strong>！',
+              '移项要变号，不移项的项<strong>不要变号</strong>。'
+            ]
+          },
+          {
+            title: '📌 解题五步法', type: 'formula',
+            items: [
+              '① 去分母 → ② 去括号 → ③ 移项 → ④ 合并同类项 → ⑤ 系数化为 1。'
+            ]
+          }
+        ],
+        life: [
+          {
+            name: '🏷️ 商场打折算成本',
+            scene: '运动服按成本提高 40% 标价，再打 8 折出售，仍赚 15 元，成本是多少？',
+            modeling: '<strong>数学建模：</strong>设成本 x 元，0.8×1.4x - x = 15 → 0.12x = 15 → x = <strong>125 元</strong>。'
+          },
+          {
+            name: '📱 手机套餐对比',
+            scene: '套餐 A 月租 28 元 + 0.15元/分；套餐 B 月租 48 元 + 0.05元/分。通话多少分钟费用相同？',
+            modeling: '<strong>数学建模：</strong>28 + 0.15t = 48 + 0.05t → t = <strong>200 分钟</strong>。'
+          }
+        ],
+        quizzes: [
+          {
+            level: 'basic', badge: '基础题',
+            q: '解方程：3x - 5 = x + 3',
+            hint: '含 x 移左边，常数移右边。',
+            ans: '<strong>答案：x = 4。</strong><br>解析：3x - x = 3 + 5 → 2x = 8 → x = 4。'
+          },
+          {
+            level: 'var', badge: '易错变式',
+            q: '解方程：(x - 1)/2 - 1 = x/3',
+            hint: '两边同乘 6，别漏乘 -1！',
+            ans: '<strong>答案：x = 9。</strong><br>解析：3(x - 1) - 6 = 2x → 3x - 9 = 2x → x = 9。'
+          },
+          {
+            level: 'ext', badge: '拓展拔高',
+            q: '小明以 4km/h 步行，5 分钟后爸爸骑车以 12km/h 追赶，几分钟追上？',
+            hint: '追及等量关系：爸爸路程 = 小明总路程。',
+            ans: '<strong>答案：2.5 分钟。</strong><br>解析：12x = 4(x + 5) → 8x = 20 → x = 2.5 分钟。'
+          }
+        ]
+      },
+      {
+        id: 'geometry',
+        num: '4',
+        shortTitle: '平行线与相交线',
+        shortSub: '七下 · 旋转截线看 F/Z/U 角',
+        tag: '七上第四章 & 七下第五章',
+        title: '模块四：相交线与平行线',
+        desc: '滑动滑块旋转截线角度，切换查看同位角（F形）、内错角（Z形）、同旁内角（U形）的实时变化。',
+        concepts: [
+          {
+            title: '🎯 概念本质', type: 'normal',
+            items: [
+              '两点确定一条直线；两点之间<strong>线段最短</strong>；<strong>垂线段最短</strong>。',
+              '平行线被第三条直线所截形成“三线八角”。'
+            ]
+          },
+          {
+            title: '⚠️ 易错避坑', type: 'pitfall',
+            items: [
+              '只有两直线<strong>平行</strong>时，同位角、内错角才相等，同旁内角才互补！',
+              '区分：平行推角相等是<strong>性质</strong>；角相等推平行是<strong>判定</strong>。'
+            ]
+          },
+          {
+            title: '📌 图形记忆法', type: 'formula',
+            items: [
+              '<strong>同位角：</strong>“F”形（相等）；<strong>内错角：</strong>“Z”形（相等）；<strong>同旁内角：</strong>“U”形（互补 180°）。'
+            ]
+          }
+        ],
+        life: [
+          {
+            name: '🚄 高铁铁轨与斑马线',
+            scene: '为什么高铁两根铁轨必须严格平行？',
+            modeling: '<strong>数学建模：</strong>枕木同时垂直于两条铁轨，利用<strong>“同位角都是 90° 相等 ⇒ 两直线平行”</strong>保证铁轨等距。'
+          },
+          {
+            name: '🏃 跳远成绩测量',
+            scene: '为什么皮尺必须与起跳线垂直？',
+            modeling: '<strong>数学建模：</strong>利用<strong>“垂线段最短”</strong>，垂直距离才是脚后跟到起跳线的真实最短距离。'
+          }
+        ],
+        quizzes: [
+          {
+            level: 'basic', badge: '基础题',
+            q: '直线 a ∥ b，截线与 a 形成的锐角为 62°，其同旁内角为（  ）',
+            hint: '同旁内角互补（和为 180°）。',
+            ans: '<strong>答案：118°。</strong><br>解析：180° - 62° = 118°。'
+          },
+          {
+            level: 'var', badge: '易错变式',
+            q: '两个角的两边分别平行，一角为 50°，另一角是多少度？',
+            hint: '存在相等和互补两种情况。',
+            ans: '<strong>答案：50° 或 130°。</strong>'
+          },
+          {
+            level: 'ext', badge: '拓展拔高',
+            q: '“猪蹄模型”：AB ∥ CD，折线 A-P-C 在两线间，∠A=35°，∠C=45°，求 ∠APC。',
+            hint: '过拐点 P 作平行于 AB 的辅助线。',
+            ans: '<strong>答案：80°。</strong><br>解析：利用两组内错角相等得 ∠APC = 35° + 45° = 80°。'
+          }
+        ]
+      },
+      {
+        id: 'coord',
+        num: '5',
+        shortTitle: '平面直角坐标系',
+        shortSub: '七下 · 点击/拖拽看象限对称',
+        tag: '七年级下册 · 第七章',
+        title: '模块五：平面直角坐标系',
+        desc: '用手指直接点击或拖动网格上的蓝色点 P，实时观察象限、到坐标轴距离及三大对称点！',
+        concepts: [
+          {
+            title: '🎯 概念本质', type: 'normal',
+            items: [
+              '<strong>有序数对：</strong>先 x 后 y，记作 (x, y)。(2,3) ≠ (3,2)。',
+              '<strong>坐标轴上的点：</strong>x 轴上 y=0；y 轴上 x=0，不属于任何象限。',
+              '<strong>到轴距离：</strong>到 x 轴距离是 <strong>|y|</strong>，到 y 轴距离是 <strong>|x|</strong>。'
+            ]
+          },
+          {
+            title: '⚠️ 易错避坑', type: 'pitfall',
+            items: [
+              '到 x 轴距离看的是纵坐标绝对值 <strong>|y|</strong>，不是 |x|！'
+            ]
+          },
+          {
+            title: '📌 象限与对称口诀', type: 'formula',
+            items: [
+              '一全正(+,+)，二负正(-,+)，三全负(-,-)，四正负(+,-)。',
+              '平移：<strong>左减右加改 x，下减上加改 y</strong>。',
+              '对称：关于谁对称<strong>谁不变</strong>，另一个变相反数；原点对称<strong>全变号</strong>。'
+            ]
+          }
+        ],
+        life: [
+          {
+            name: '🎬 电影院座位与经纬度',
+            scene: '“5 排 8 座”和“8 排 5 座”是同一个座位吗？',
+            modeling: '<strong>数学建模：</strong>不是！有序数对强调顺序。地图经纬度也是同一套定位原理。'
+          },
+          {
+            name: '🎮 游戏角色移动',
+            scene: '角色在 (2, 1)，向右 3 步、向上 4 步后在哪？',
+            modeling: '<strong>数学建模：</strong>(2 + 3, 1 + 4) = <strong>(5, 5)</strong>。'
+          }
+        ],
+        quizzes: [
+          {
+            level: 'basic', badge: '基础题',
+            q: '点 P(-3, 4) 在第（  ）象限，到 x 轴距离是（  ）。',
+            hint: '横负纵正在第二象限；到 x 轴距离看 |y|。',
+            ans: '<strong>答案：第二象限；4。</strong>'
+          },
+          {
+            level: 'var', badge: '易错变式',
+            q: '点 M(a - 2, 2a + 8) 在 x 轴上，求 M 坐标。',
+            hint: 'x 轴上的点 y = 0。',
+            ans: '<strong>答案：(-6, 0)。</strong><br>解析：2a + 8 = 0 ⇒ a = -4 ⇒ a - 2 = -6。'
+          },
+          {
+            level: 'ext', badge: '拓展拔高',
+            q: 'A(1,-2) 左移 3、上移 5 得 B，求 B 关于原点的对称点 C。',
+            hint: '先算 B，再把 x、y 同时取相反数。',
+            ans: '<strong>答案：C(2, -3)。</strong><br>解析：B(-2, 3) ⇒ C(2, -3)。'
+          }
+        ]
+      },
+      {
+        id: 'system',
+        num: '6',
+        shortTitle: '方程组与不等式',
+        shortSub: '七下 · 直线交点 + 数轴解集',
+        tag: '七年级下册 · 第八、九章',
+        title: '模块六：二元一次方程组与不等式',
+        desc: '双模式切换：滑块调节两条直线截距看交点解，以及数轴空心/实心圆点展示不等式解集。',
+        concepts: [
+          {
+            title: '🎯 概念本质', type: 'normal',
+            items: [
+              '<strong>二元一次方程组：</strong>核心思想是<strong>“消元”</strong>（代入法、加减法）。',
+              '<strong>几何意义：</strong>方程组的解就是两条直线的<strong>交点坐标</strong>。',
+              '<strong>数轴解集：</strong>有“=”画<strong>实心点 ●</strong>，无“=”画<strong>空心圈 ○</strong>。'
+            ]
+          },
+          {
+            title: '⚠️ 易错避坑', type: 'pitfall',
+            items: [
+              '不等式两边同时乘或除以<strong>负数</strong>时，不等号方向<strong>必须改变</strong>！'
+            ]
+          },
+          {
+            title: '📌 取解口诀', type: 'formula',
+            items: [
+              '同大取大，同小取小，大小小大中间找，大大小小无处找。'
+            ]
+          }
+        ],
+        life: [
+          {
+            name: '🎫 景点门票组合',
+            scene: '成人票 30 元，儿童票 15 元，买 5 张花 120 元，各几张？',
+            modeling: '<strong>数学建模：</strong>x + y = 5 且 30x + 15y = 120，解得成人 <strong>3 张</strong>、儿童 <strong>2 张</strong>。'
+          },
+          {
+            name: '🚌 研学租车省钱方案',
+            scene: '285 人租 8 辆车，A 车 45 座(600元)，B 车 30 座(400元)，预算 ≤ 4000 元怎么租？',
+            modeling: '<strong>数学建模：</strong>45x + 30(8-x) ≥ 285 且 600x + 400(8-x) ≤ 4000 ⇒ 3 ≤ x ≤ 4。<strong>3 辆 A + 5 辆 B（3800元）最省钱。</strong>'
+          }
+        ],
+        quizzes: [
+          {
+            level: 'basic', badge: '基础题',
+            q: '解不等式：-2x + 4 > 8',
+            hint: '两边同除以 -2 要变号！',
+            ans: '<strong>答案：x < -2。</strong>'
+          },
+          {
+            level: 'var', badge: '易错变式',
+            q: '解方程组：{ 2x + y = 7, x - y = 2 }',
+            hint: '两式直接相加消去 y。',
+            ans: '<strong>答案：x = 3，y = 1。</strong>'
+          },
+          {
+            level: 'ext', badge: '拓展拔高',
+            q: '若不等式组 { x > a, x < 3 } 有解，则 a 的取值范围是？',
+            hint: '在数轴上画重叠区间。',
+            ans: '<strong>答案：a < 3。</strong>'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 状态与导航渲染（同时同步 PC 侧边栏 + 手机端横向胶囊栏）
+    // =========================================================================
+    let currentModId = 'rational';
+    let currentTab = 'demo';
+
+    const navList = document.getElementById('navList');
+    const mobileNav = document.getElementById('mobileNav');
+
+    function renderNavs() {
+      // PC 侧边栏
+      navList.innerHTML = MODULES.map(m => `
+        <button class="nav-btn ${m.id === currentModId ? 'active' : ''}" data-id="${m.id}">
+          <div class="nav-num">${m.num}</div>
+          <div>
+            <div class="nav-meta-title">${m.shortTitle}</div>
+            <div class="nav-meta-sub">${m.shortSub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      // 手机端横向胶囊栏
+      mobileNav.innerHTML = MODULES.map(m => `
+        <button class="pill-btn ${m.id === currentModId ? 'active' : ''}" data-id="${m.id}">
+          <span>${m.num}. ${m.shortTitle}</span>
+        </button>
+      `).join('');
+
+      const bindClick = (el) => {
+        el.querySelectorAll('[data-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentModId = btn.dataset.id;
+            renderAll();
+            // 手机端自动将选中胶囊平滑滚动到可视区中间
+            const activePill = mobileNav.querySelector('.pill-btn.active');
+            if (activePill) safeScroll(activePill);
+          });
+        });
+      };
+      bindClick(navList);
+      bindClick(mobileNav);
+    }
+
+    document.querySelectorAll('#mainTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll('#mainTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + currentTab).classList.add('active');
+      });
+    });
+
+    function renderAll() {
+      let mod = null;
+      for (let i = 0; i < MODULES.length; i++) { if (MODULES[i].id === currentModId) { mod = MODULES[i]; break; } }
+      if (!mod) mod = MODULES[0];
+      renderNavs();
+      document.getElementById('modTag').textContent = mod.tag;
+      document.getElementById('modTitle').textContent = mod.title;
+      document.getElementById('modDesc').textContent = mod.desc;
+
+      renderConcepts(mod);
+      renderLife(mod);
+      renderQuiz(mod);
+      renderDemo(mod);
+    }
+
+    function renderConcepts(mod) {
+      document.getElementById('panel-concept').innerHTML = `
+        <div class="concept-grid">
+          ${mod.concepts.map(c => `
+            <div class="info-card ${c.type === 'pitfall' ? 'pitfall' : c.type === 'formula' ? 'formula-box' : ''}">
+              <h3>${c.title}</h3>
+              <ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderLife(mod) {
+      const el = document.getElementById('panel-life');
+      el.innerHTML = `
+        <div class="life-tabs">
+          ${mod.life.map((l, i) => `<button class="btn ${i === 0 ? 'btn-green' : ''}" data-life="${i}">${l.name}</button>`).join('')}
+        </div>
+        <div class="life-card" id="lifeCardBox"></div>
+      `;
+      const showLife = (idx) => {
+        const item = mod.life[idx];
+        el.querySelectorAll('[data-life]').forEach((b, i) => b.classList.toggle('btn-green', i === idx));
+        document.getElementById('lifeCardBox').innerHTML = `
+          <h3>${item.name}</h3>
+          <p><strong>场景问题：</strong>${item.scene}</p>
+          <div class="modeling-box">${item.modeling}</div>
+        `;
+      };
+      el.querySelectorAll('[data-life]').forEach(b => b.addEventListener('click', () => showLife(+b.dataset.life)));
+      showLife(0);
+    }
+
+    function renderQuiz(mod) {
+      const el = document.getElementById('panel-quiz');
+      el.innerHTML = `
+        <div class="quiz-list">
+          ${mod.quizzes.map((q, idx) => `
+            <div class="quiz-card" data-q="${idx}">
+              <div class="quiz-head">
+                <div class="quiz-head-top">
+                  <span class="quiz-badge ${q.level === 'basic' ? 'b-basic' : q.level === 'var' ? 'b-var' : 'b-ext'}">${q.badge}</span>
+                  <span style="font-size:12px;color:#64748b;">点击看解析 ▾</span>
+                </div>
+                <div class="quiz-q">${q.q}</div>
+              </div>
+              <div class="quiz-body">
+                <p style="margin:0 0 6px 0;color:#b45309;"><strong>💡 思路提示：</strong>${q.hint}</p>
+                <p style="margin:0;">${q.ans}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      el.querySelectorAll('.quiz-head').forEach(head => {
+        head.addEventListener('click', () => head.parentElement.classList.toggle('open'));
+      });
+    }
+
+    // =========================================================================
+    // 3. 交互式演示引擎（全部采用 Pointer Events 完美兼容手机触控）
+    // =========================================================================
+    function renderDemo(mod) {
+      const box = document.getElementById('panel-demo');
+      if (mod.id === 'rational') initRationalDemo(box);
+      else if (mod.id === 'poly') initPolyDemo(box);
+      else if (mod.id === 'equation') initEquationDemo(box);
+      else if (mod.id === 'geometry') initGeometryDemo(box);
+      else if (mod.id === 'coord') initCoordDemo(box);
+      else if (mod.id === 'system') initSystemDemo(box);
+    }
+
+    // 模块一：有理数与数轴（支持手指直接拖动点 a、b）
+    function initRationalDemo(box) {
+      let a = -3, b = 5, dragging = null;
+      box.innerHTML = `
+        <div class="controls">
+          <div class="control-group">点 a <input type="range" id="rA" min="-8" max="8" step="1" value="${a}"> <span class="val-badge" id="rAVal">${a}</span></div>
+          <div class="control-group">点 b <input type="range" id="rB" min="-8" max="8" step="1" value="${b}"> <span class="val-badge" id="rBVal">${b}</span></div>
+          <div class="ctrl-row" style="width:100%">
+            <button class="btn" id="rSwap">互为相反数演示</button>
+          </div>
+        </div>
+        <div class="demo-stage">
+          <svg id="rSvg" class="demo-svg" viewBox="0 0 720 195"></svg>
+        </div>
+        <div class="readout" id="rReadout"></div>
+        <div class="step-explain" id="rExplain"></div>
+      `;
+
+      const svg = document.getElementById('rSvg');
+      const rA = document.getElementById('rA');
+      const rB = document.getElementById('rB');
+      const xOf = v => 360 + v * 36;
+
+      function draw() {
+        document.getElementById('rAVal').textContent = a;
+        document.getElementById('rBVal').textContent = b;
+        rA.value = a; rB.value = b;
+        const realSum = a + b;
+        const sum = Math.max(-9, Math.min(9, realSum));
+        const x0 = xOf(0), xa = xOf(a), xb = xOf(b), xs = xOf(sum);
+
+        let ticks = '';
+        for (let i = -9; i <= 9; i++) {
+          const x = xOf(i);
+          ticks += `<line x1="${x}" y1="108" x2="${x}" y2="122" stroke="${i === 0 ? '#ef4444' : '#64748b'}" stroke-width="${i === 0 ? 2.5 : 1.5}"/>`;
+          ticks += `<text x="${x}" y="142" font-size="13" text-anchor="middle" fill="${i === 0 ? '#ef4444' : '#334155'}" font-weight="${i === 0 ? 700 : 500}">${i}</text>`;
+        }
+        const arrowColor = b >= 0 ? '#10b981' : '#f97316';
+        svg.innerHTML = `
+          <defs>
+            <marker id="arrMain" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1e293b"/></marker>
+            <marker id="arrMove" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="${arrowColor}"/></marker>
+          </defs>
+          <line x1="20" y1="115" x2="700" y2="115" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrMain)"/>
+          ${ticks}
+          <path d="M ${x0} 115 Q ${(x0 + xa)/2} 170 ${xa} 115" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,3"/>
+          <text x="${(x0 + xa)/2}" y="182" font-size="13" text-anchor="middle" fill="#2563eb" font-weight="700">|a| = ${Math.abs(a)}</text>
+          ${b !== 0 ? `<path d="M ${xa} 92 Q ${(xa + xs)/2} 30 ${xs} 92" fill="none" stroke="${arrowColor}" stroke-width="3" marker-end="url(#arrMove)"/>
+          <text x="${(xa + xs)/2}" y="44" font-size="13.5" text-anchor="middle" fill="${arrowColor}" font-weight="700">${b >= 0 ? '向右移 ' + b : '向左移 ' + Math.abs(b)} ⇒ ${realSum}</text>` : ''}
+          <circle data-drag="a" cx="${xa}" cy="115" r="14" fill="#2563eb" stroke="#fff" stroke-width="2.5" style="cursor:ew-resize"/>
+          <text x="${xa}" y="120" font-size="13" text-anchor="middle" fill="#fff" font-weight="700" pointer-events="none">a</text>
+          <circle data-drag="b" cx="${xb}" cy="115" r="13" fill="#8b5cf6" stroke="#fff" stroke-width="2.5" style="cursor:ew-resize"/>
+          <text x="${xb}" y="120" font-size="13" text-anchor="middle" fill="#fff" font-weight="700" pointer-events="none">b</text>
+        `;
+        document.getElementById('rReadout').innerHTML = `
+          <div>点 a = <strong>${a}</strong>，相反数 <strong>${-a}</strong>，|a| = <strong>${Math.abs(a)}</strong></div>
+          <div>点 b = <strong>${b}</strong>，两点距离 |a-b| = <strong>${Math.abs(a - b)}</strong></div>
+          <div>加法结果：<strong>${a} + (${b}) = ${realSum}</strong></div>
+        `;
+        document.getElementById('rExplain').innerHTML = `<strong>提示：</strong>可直接用手指拖动数轴上的 <strong>a</strong> 或 <strong>b</strong> 圆点。从 a=${a} 出发${b >= 0 ? '向右' : '向左'}平移 ${Math.abs(b)} 个单位落在 <strong>${realSum}</strong>。`;
+      }
+
+      const toVal = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const sx = (clientX - rect.left) * (720 / rect.width);
+        return Math.max(-8, Math.min(8, Math.round((sx - 360) / 36)));
+      };
+      const applyPos = (clientX) => {
+        if (!dragging) return;
+        const v = toVal(clientX);
+        if (dragging === 'a') a = v; else b = v;
+        draw();
+      };
+      if (IS_TOUCH) {
+        let tid = null;
+        svg.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          const t = e.changedTouches[0];
+          if (e.target && e.target.dataset && e.target.dataset.drag) { dragging = e.target.dataset.drag; tid = t.identifier; }
+        }, { passive: false });
+        svg.addEventListener('touchmove', (e) => {
+          e.preventDefault();
+          if (tid === null) return;
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            if (e.changedTouches[i].identifier === tid) applyPos(e.changedTouches[i].clientX);
+          }
+        }, { passive: false });
+        const endT = () => { dragging = null; tid = null; };
+        svg.addEventListener('touchend', endT);
+        svg.addEventListener('touchcancel', endT);
+      } else {
+        svg.addEventListener('pointerdown', (e) => {
+          if (e.target.dataset && e.target.dataset.drag) {
+            dragging = e.target.dataset.drag;
+            if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch(_) {} }
+          }
+        });
+        svg.addEventListener('pointermove', (e) => { applyPos(e.clientX); });
+        svg.addEventListener('pointerup', () => { dragging = null; });
+        svg.addEventListener('pointercancel', () => { dragging = null; });
+      }
+
+      rA.addEventListener('input', () => { a = +rA.value; draw(); });
+      rB.addEventListener('input', () => { b = +rB.value; draw(); });
+      document.getElementById('rSwap').addEventListener('click', () => { b = -a; draw(); });
+      draw();
+    }
+
+    // 模块二：整式积木合并
+    function initPolyDemo(box) {
+      let c1 = 2, x1 = -1, k1 = 3, c2 = 1, x2 = 4, k2 = -2, merged = false;
+      box.innerHTML = `
+        <div class="controls">
+          <div class="ctrl-row" style="width:100%">
+            <button class="btn btn-primary" id="polyMergeBtn">✨ 合并同类项</button>
+            <button class="btn" id="polyRandBtn">🎲 随机换一组</button>
+            <button class="btn" id="polyResetBtn">↩ 还原</button>
+          </div>
+        </div>
+        <div class="demo-stage blocks-arena">
+          <div>
+            <div style="font-size:13px;color:#475569;margin-bottom:6px;font-weight:700;">合并前（展开式）：</div>
+            <div class="block-row" id="polyBefore"></div>
+          </div>
+          <div>
+            <div style="font-size:13px;color:#475569;margin-bottom:6px;font-weight:700;">合并结果（同类归类）：</div>
+            <div class="block-row" id="polyAfter"></div>
+          </div>
+        </div>
+        <div class="readout" id="polyReadout"></div>
+        <div class="step-explain">🟣紫色=<strong>x²</strong>，🟠橙色=<strong>x</strong>，🟢绿色=<strong>常数1</strong>；斜纹=<strong>负项</strong>。形状颜色相同才能相加减！</div>
+      `;
+      const makeBlocks = (cx2, cx, ck) => {
+        let html = '';
+        for (let i = 0; i < Math.abs(cx2); i++) html += `<span class="term-block tb-x2 ${cx2 < 0 ? 'tb-neg' : ''}">${cx2 < 0 ? '-' : '+'}x²</span>`;
+        for (let i = 0; i < Math.abs(cx); i++) html += `<span class="term-block tb-x ${cx < 0 ? 'tb-neg' : ''}">${cx < 0 ? '-' : '+'}x</span>`;
+        for (let i = 0; i < Math.abs(ck); i++) html += `<span class="term-block tb-c ${ck < 0 ? 'tb-neg' : ''}">${ck < 0 ? '-1' : '+1'}</span>`;
+        return html || '<span style="color:#94a3b8;font-size:13px;">0（全部抵消）</span>';
+      };
+      const fmtPoly = (a, b, c) => {
+        const parts = [];
+        if (a !== 0) parts.push(`${a === 1 ? '' : a === -1 ? '-' : a}x²`);
+        if (b !== 0) parts.push(`${b > 0 && parts.length ? '+ ' : ''}${b === -1 ? '-' : b === 1 ? '' : b}x`);
+        if (c !== 0) parts.push(`${c > 0 && parts.length ? '+ ' : ''}${c}`);
+        return parts.join(' ') || '0';
+      };
+      function draw() {
+        document.getElementById('polyBefore').innerHTML = makeBlocks(c1, x1, k1) + '<span style="font-weight:800;font-size:18px;margin:0 2px;">+</span>' + makeBlocks(c2, x2, k2);
+        document.getElementById('polyAfter').innerHTML = merged ? makeBlocks(c1 + c2, x1 + x2, k1 + k2) : '<span style="color:#94a3b8;font-size:13px;">点击【✨ 合并同类项】观看积木自动合并</span>';
+        document.getElementById('polyReadout').innerHTML = `
+          <div>式子 1：<strong>(${fmtPoly(c1, x1, k1)})</strong></div>
+          <div>式子 2：<strong>(${fmtPoly(c2, x2, k2)})</strong></div>
+          <div>结果：<strong>${merged ? fmtPoly(c1 + c2, x1 + x2, k1 + k2) : '待合并...'}</strong></div>
+        `;
+      }
+      document.getElementById('polyMergeBtn').addEventListener('click', () => { merged = true; draw(); });
+      document.getElementById('polyResetBtn').addEventListener('click', () => { merged = false; draw(); });
+      document.getElementById('polyRandBtn').addEventListener('click', () => {
+        const r = () => Math.floor(Math.random() * 5) - 2;
+        c1 = r() || 1; x1 = r() || -1; k1 = r() || 2;
+        c2 = r() || 1; x2 = r() || 2; k2 = r() || -1;
+        merged = false; draw();
+      });
+      draw();
+    }
+
+    // 模块三：一元一次方程动态天平
+    function initEquationDemo(box) {
+      let step = 0;
+      const steps = [
+        { left: '2x + 3', right: '9', desc: '初始状态：左盘 2x + 3，右盘 9，天平平衡！', lx: 2, lk: 3, rk: 9 },
+        { left: '2x', right: '6', desc: '第 1 步（等式性质1）：两边同时减去 3，天平依然平衡！得到 2x = 6。', lx: 2, lk: 0, rk: 6 },
+        { left: 'x', right: '3', desc: '第 2 步（等式性质2）：两边同时除以 2，得出唯一解 x = 3！', lx: 1, lk: 0, rk: 3 }
+      ];
+      box.innerHTML = `
+        <div class="controls">
+          <div class="ctrl-row" style="width:100%">
+            <button class="btn btn-primary" id="eqPrev">◀ 上一步</button>
+            <button class="btn btn-orange" id="eqNext">下一步 ▶</button>
+            <button class="btn" id="eqReset">重置</button>
+          </div>
+        </div>
+        <div class="demo-stage"><svg id="eqSvg" class="demo-svg" viewBox="0 0 680 220"></svg></div>
+        <div class="readout">
+          <div>当前方程：<strong id="eqText">2x + 3 = 9</strong></div>
+          <div>步骤：<strong id="eqStepBadge">1 / 3</strong>（⚖ 保持平衡）</div>
+        </div>
+        <div class="step-explain" id="eqExplain"></div>
+      `;
+      function draw() {
+        const s = steps[step];
+        document.getElementById('eqStepBadge').textContent = `${step + 1} / 3`;
+        document.getElementById('eqText').textContent = `${s.left} = ${s.right}`;
+        document.getElementById('eqExplain').innerHTML = `<strong>讲解：</strong>${s.desc}`;
+        let leftItems = '', rightItems = '';
+        for (let i = 0; i < s.lx; i++) leftItems += `<rect x="${135 + i * 40}" y="82" width="34" height="34" rx="7" fill="#2563eb"/><text x="${152 + i * 40}" y="105" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">x</text>`;
+        for (let i = 0; i < s.lk; i++) leftItems += `<circle cx="${225 + i * 26}" cy="105" r="11" fill="#10b981"/><text x="${225 + i * 26}" y="109" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">1</text>`;
+        for (let i = 0; i < s.rk; i++) {
+          const row = Math.floor(i / 5), col = i % 5;
+          rightItems += `<circle cx="${450 + col * 26}" cy="${105 - row * 24}" r="11" fill="#10b981"/><text x="${450 + col * 26}" y="${109 - row * 24}" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">1</text>`;
+        }
+        document.getElementById('eqSvg').innerHTML = `
+          <polygon points="340,126 320,196 360,196" fill="#475569"/>
+          <rect x="290" y="196" width="100" height="10" rx="5" fill="#1e293b"/>
+          <rect x="170" y="120" width="340" height="10" rx="5" fill="#64748b"/>
+          <rect x="115" y="118" width="175" height="8" rx="4" fill="#1e293b"/>
+          <text x="202" y="158" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="700">${s.left}</text>
+          ${leftItems}
+          <rect x="430" y="118" width="150" height="8" rx="4" fill="#1e293b"/>
+          <text x="505" y="158" font-size="15" text-anchor="middle" fill="#047857" font-weight="700">${s.right}</text>
+          ${rightItems}
+        `;
+      }
+      document.getElementById('eqPrev').addEventListener('click', () => { step = Math.max(0, step - 1); draw(); });
+      document.getElementById('eqNext').addEventListener('click', () => { step = Math.min(2, step + 1); draw(); });
+      document.getElementById('eqReset').addEventListener('click', () => { step = 0; draw(); });
+      draw();
+    }
+
+    // 模块四：平行线与旋转截线
+    function initGeometryDemo(box) {
+      let deg = 62, mode = 'corresp';
+      box.innerHTML = `
+        <div class="controls">
+          <div class="control-group">角度 <input type="range" id="geoDeg" min="30" max="150" value="${deg}"> <span class="val-badge" id="geoDegVal">${deg}°</span></div>
+          <div class="ctrl-row" style="width:100%">
+            <button class="btn btn-primary" data-gmode="corresp">同位角(F)</button>
+            <button class="btn" data-gmode="alt">内错角(Z)</button>
+            <button class="btn" data-gmode="cointer">同旁内角(U)</button>
+          </div>
+        </div>
+        <div class="demo-stage"><svg id="geoSvg" class="demo-svg" viewBox="0 0 680 230"></svg></div>
+        <div class="readout" id="geoReadout"></div>
+        <div class="step-explain" id="geoExplain"></div>
+      `;
+      const degInput = document.getElementById('geoDeg');
+      function draw() {
+        document.getElementById('geoDegVal').textContent = deg + '°';
+        const rad = deg * Math.PI / 180;
+        const dx = Math.cos(rad) * 140, dy = Math.sin(rad) * 140;
+        const cx = 340, cy = 115;
+        const c1 = mode === 'corresp' ? '#ef4444' : mode === 'alt' ? '#10b981' : '#8b5cf6';
+        const pairName = mode === 'corresp' ? '同位角相等' : mode === 'alt' ? '内错角相等' : '同旁内角互补';
+        const a2 = mode === 'cointer' ? 180 - deg : deg;
+        const xTop = cx + (68 - cy) / Math.tan(rad);
+        const xBot = cx + (162 - cy) / Math.tan(rad);
+        document.getElementById('geoSvg').innerHTML = `
+          <line x1="60" y1="68" x2="620" y2="68" stroke="#1e293b" stroke-width="3.5"/>
+          <line x1="60" y1="162" x2="620" y2="162" stroke="#1e293b" stroke-width="3.5"/>
+          <text x="40" y="73" font-size="16" font-weight="700" fill="#1e293b">a</text>
+          <text x="40" y="167" font-size="16" font-weight="700" fill="#1e293b">b</text>
+          <line x1="${cx - dx}" y1="${cy + dy}" x2="${cx + dx}" y2="${cy - dy}" stroke="#2563eb" stroke-width="3.5"/>
+          <circle cx="${xTop + 26}" cy="50" r="16" fill="${c1}" opacity="0.24"/>
+          <text x="${xTop + 26}" y="55" font-size="13" text-anchor="middle" fill="${c1}" font-weight="700">∠1</text>
+          ${mode === 'alt'
+            ? `<circle cx="${xBot - 26}" cy="180" r="16" fill="${c1}" opacity="0.24"/><text x="${xBot - 26}" y="185" font-size="13" text-anchor="middle" fill="${c1}" font-weight="700">∠2</text>`
+            : `<circle cx="${xBot + 26}" cy="144" r="16" fill="${c1}" opacity="0.24"/><text x="${xBot + 26}" y="149" font-size="13" text-anchor="middle" fill="${c1}" font-weight="700">∠2</text>`}
+          <text x="610" y="122" font-size="14" fill="#475569" font-weight="700" text-anchor="end">a ∥ b</text>
+        `;
+        document.getElementById('geoReadout').innerHTML = `
+          <div>∠1 = <strong>${deg}°</strong></div>
+          <div>∠2 = <strong>${a2}°</strong></div>
+          <div>关系：<strong style="color:${c1};">${pairName}</strong></div>
+        `;
+        document.getElementById('geoExplain').innerHTML = `只要 <strong>a ∥ b</strong>，无论截线怎么转，${mode === 'cointer' ? `∠1 + ∠2 = <strong>180°</strong>` : `∠1 = ∠2 = <strong>${deg}°</strong>`}。`;
+      }
+      degInput.addEventListener('input', () => { deg = +degInput.value; draw(); });
+      box.querySelectorAll('[data-gmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.gmode;
+          box.querySelectorAll('[data-gmode]').forEach(b => b.classList.toggle('btn-primary', b === btn));
+          draw();
+        });
+      });
+      draw();
+    }
+
+    // 模块五：平面直角坐标系（支持手指点击/拖动）
+    function initCoordDemo(box) {
+      let px = 3, py = 2, isDown = false;
+      box.innerHTML = `
+        <div class="controls">
+          <div class="ctrl-row" style="width:100%;justify-content:space-between;">
+            <span style="font-size:13.5px;font-weight:700;color:#2563eb;">👆 点击/拖动网格移动点 P</span>
+            <button class="btn" id="cRand" style="flex:0 0 auto;">随机跳点</button>
+          </div>
+        </div>
+        <div class="demo-stage"><svg id="cSvg" class="demo-svg" viewBox="0 0 600 320" style="cursor:crosshair"></svg></div>
+        <div class="readout" id="cReadout"></div>
+        <div class="step-explain">🔵 <strong>P</strong> 当前点；🟠 <strong>P₁</strong> x轴对称；🟢 <strong>P₂</strong> y轴对称；🟣 <strong>P₃</strong> 原点对称。</div>
+      `;
+      const svg = document.getElementById('cSvg');
+      const ox = 300, oy = 160, unit = 26;
+      const getQuad = (x, y) => {
+        if (x === 0 && y === 0) return '原点';
+        if (x === 0) return 'y 轴上';
+        if (y === 0) return 'x 轴上';
+        if (x > 0 && y > 0) return '第一象限';
+        if (x < 0 && y > 0) return '第二象限';
+        if (x < 0 && y < 0) return '第三象限';
+        return '第四象限';
+      };
+      function draw() {
+        let grid = '';
+        for (let i = -8; i <= 8; i++) grid += `<line x1="${ox + i * unit}" y1="20" x2="${ox + i * unit}" y2="300" stroke="#e2e8f0" stroke-width="1"/>`;
+        for (let j = -5; j <= 5; j++) grid += `<line x1="80" y1="${oy - j * unit}" x2="520" y2="${oy - j * unit}" stroke="#e2e8f0" stroke-width="1"/>`;
+        const pt = (x, y, c, lbl) => `<circle cx="${ox + x * unit}" cy="${oy - y * unit}" r="8.5" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${ox + x * unit + 11}" y="${oy - y * unit - 9}" font-size="12.5" font-weight="700" fill="${c}">${lbl}(${x},${y})</text>`;
+        svg.innerHTML = `
+          ${grid}
+          <line x1="70" y1="${oy}" x2="535" y2="${oy}" stroke="#1e293b" stroke-width="2"/>
+          <line x1="${ox}" y1="308" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="2"/>
+          <text x="542" y="${oy + 5}" font-size="14" font-weight="700">x</text>
+          <text x="${ox + 8}" y="18" font-size="14" font-weight="700">y</text>
+          ${pt(px, -py, '#f97316', 'P₁')}
+          ${pt(-px, py, '#10b981', 'P₂')}
+          ${pt(-px, -py, '#8b5cf6', 'P₃')}
+          ${pt(px, py, '#2563eb', 'P')}
+        `;
+        document.getElementById('cReadout').innerHTML = `
+          <div>P <strong>(${px}, ${py})</strong> · <strong>${getQuad(px, py)}</strong></div>
+          <div>到 x 轴距离：<strong>${Math.abs(py)}</strong>，到 y 轴：<strong>${Math.abs(px)}</strong></div>
+          <div>对称点：P₁(${px},${-py}) / P₂(${-px},${py}) / P₃(${-px},${-py})</div>
+        `;
+      }
+      const updatePos = (e) => {
+        const rect = svg.getBoundingClientRect();
+        const sx = (e.clientX - rect.left) * (600 / rect.width);
+        const sy = (e.clientY - rect.top) * (320 / rect.height);
+        px = Math.max(-7, Math.min(7, Math.round((sx - ox) / unit)));
+        py = Math.max(-4, Math.min(4, Math.round((oy - sy) / unit)));
+        draw();
+      };
+      if (IS_TOUCH) {
+        svg.addEventListener('touchstart', (e) => { e.preventDefault(); isDown = true; updatePos(e.changedTouches[0]); }, { passive: false });
+        svg.addEventListener('touchmove', (e) => { if (!isDown) return; e.preventDefault(); updatePos(e.changedTouches[0]); }, { passive: false });
+        const endC = () => { isDown = false; };
+        svg.addEventListener('touchend', endC);
+        svg.addEventListener('touchcancel', endC);
+      } else {
+        svg.addEventListener('pointerdown', (e) => { isDown = true; if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch(_) {} } updatePos(e); });
+        svg.addEventListener('pointermove', (e) => { if (isDown) updatePos(e); });
+        svg.addEventListener('pointerup', () => { isDown = false; });
+        svg.addEventListener('pointercancel', () => { isDown = false; });
+      }
+      document.getElementById('cRand').addEventListener('click', () => {
+        px = Math.floor(Math.random() * 11) - 5 || 2;
+        py = Math.floor(Math.random() * 7) - 3 || 2;
+        draw();
+      });
+      draw();
+    }
+
+    // 模块六：方程组与不等式
+    function initSystemDemo(box) {
+      let sub = 'sys', m1 = 1, b1 = 1, m2 = -1, b2 = 3, val = 2, op = 'ge';
+      box.innerHTML = `
+        <div class="sub-switcher">
+          <button class="btn btn-primary" data-sub="sys">📈 直线交点</button>
+          <button class="btn" data-sub="ineq">📏 不等式数轴</button>
+        </div>
+        <div id="sysBody"></div>
+      `;
+      const sysBody = document.getElementById('sysBody');
+      function drawSys() {
+        sysBody.innerHTML = `
+          <div class="controls">
+            <div class="control-group">b₁ <input type="range" id="sB1" min="-4" max="4" value="${b1}"> <span class="val-badge">${b1}</span></div>
+            <div class="control-group">b₂ <input type="range" id="sB2" min="-4" max="5" value="${b2}"> <span class="val-badge">${b2}</span></div>
+          </div>
+          <div class="demo-stage"><svg id="sSvg" class="demo-svg" viewBox="0 0 600 240"></svg></div>
+          <div class="readout" id="sReadout"></div>
+          <div class="step-explain">两条直线的<strong>交点坐标 (x, y)</strong>，就是该二元一次方程组的唯一解！</div>
+        `;
+        const ox = 300, oy = 130, u = 28;
+        const ix = (b2 - b1) / (m1 - m2), iy = m1 * ix + b1;
+        document.getElementById('sSvg').innerHTML = `
+          <line x1="60" y1="${oy}" x2="540" y2="${oy}" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="${ox}" y1="15" x2="${ox}" y2="228" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="${ox - 6 * u}" y1="${oy - (m1 * -6 + b1) * u}" x2="${ox + 6 * u}" y2="${oy - (m1 * 6 + b1) * u}" stroke="#2563eb" stroke-width="3.5"/>
+          <line x1="${ox - 6 * u}" y1="${oy - (m2 * -6 + b2) * u}" x2="${ox + 6 * u}" y2="${oy - (m2 * 6 + b2) * u}" stroke="#f97316" stroke-width="3.5"/>
+          <circle cx="${ox + ix * u}" cy="${oy - iy * u}" r="8.5" fill="#10b981" stroke="#fff" stroke-width="2.5"/>
+          <text x="${ox + ix * u + 12}" y="${oy - iy * u - 8}" font-size="14" font-weight="700" fill="#047857">(${ix}, ${iy})</text>
+        `;
+        document.getElementById('sReadout').innerHTML = `
+          <div>方程1：<strong style="color:#2563eb;">y = x ${b1 >= 0 ? '+ ' + b1 : b1}</strong></div>
+          <div>方程2：<strong style="color:#f97316;">y = -x ${b2 >= 0 ? '+ ' + b2 : b2}</strong></div>
+          <div>交点解：<strong style="color:#047857;">x = ${ix}, y = ${iy}</strong></div>
+        `;
+        document.getElementById('sB1').addEventListener('input', e => { b1 = +e.target.value; drawSys(); });
+        document.getElementById('sB2').addEventListener('input', e => { b2 = +e.target.value; drawSys(); });
+      }
+      function drawIneq() {
+        const isSolid = op === 'ge' || op === 'le', isRight = op === 'gt' || op === 'ge';
+        const sym = op === 'gt' ? '>' : op === 'ge' ? '≥' : op === 'lt' ? '<' : '≤';
+        sysBody.innerHTML = `
+          <div class="controls">
+            <div class="control-group">数值 a <input type="range" id="iVal" min="-5" max="5" value="${val}"> <span class="val-badge">${val}</span></div>
+            <div class="ctrl-row" style="width:100%">
+              <button class="btn ${op === 'gt' ? 'btn-primary' : ''}" data-op="gt">x &gt; a</button>
+              <button class="btn ${op === 'ge' ? 'btn-primary' : ''}" data-op="ge">x ≥ a</button>
+              <button class="btn ${op === 'lt' ? 'btn-primary' : ''}" data-op="lt">x &lt; a</button>
+              <button class="btn ${op === 'le' ? 'btn-primary' : ''}" data-op="le">x ≤ a</button>
+            </div>
+          </div>
+          <div class="demo-stage"><svg id="iSvg" class="demo-svg" viewBox="0 0 660 150"></svg></div>
+          <div class="readout">
+            <div>解集：<strong>x ${sym} ${val}</strong></div>
+            <div>端点：<strong>${isSolid ? '● 实心（含端点）' : '○ 空心（不含）'}</strong></div>
+          </div>
+          <div class="step-explain">口诀：有“=”画<strong>实心点 ●</strong>，没“=”画<strong>空心圈 ○</strong>；大于向右、小于向左！</div>
+        `;
+        const xOf = v => 330 + v * 46;
+        let ticks = '';
+        for (let i = -6; i <= 6; i++) ticks += `<line x1="${xOf(i)}" y1="84" x2="${xOf(i)}" y2="96" stroke="#64748b" stroke-width="1.5"/><text x="${xOf(i)}" y="116" font-size="13" text-anchor="middle" fill="#334155">${i}</text>`;
+        const px = xOf(val), endX = isRight ? 620 : 40;
+        document.getElementById('iSvg').innerHTML = `
+          <line x1="25" y1="90" x2="635" y2="90" stroke="#1e293b" stroke-width="2.5"/>
+          ${ticks}
+          <rect x="${Math.min(px, endX)}" y="44" width="${Math.abs(endX - px)}" height="46" fill="#2563eb" opacity="0.16"/>
+          <polyline points="${px},90 ${px},44 ${endX},44" fill="none" stroke="#2563eb" stroke-width="4"/>
+          <circle cx="${px}" cy="90" r="9" fill="${isSolid ? '#2563eb' : '#ffffff'}" stroke="#2563eb" stroke-width="3.5"/>
+        `;
+        document.getElementById('iVal').addEventListener('input', e => { val = +e.target.value; drawIneq(); });
+        sysBody.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { op = b.dataset.op; drawIneq(); }));
+      }
+      box.querySelectorAll('[data-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sub = btn.dataset.sub;
+          box.querySelectorAll('[data-sub]').forEach(b => b.classList.toggle('btn-primary', b === btn));
+          sub === 'sys' ? drawSys() : drawIneq();
+        });
+      });
+      drawSys();
+    }
+
+    renderAll();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4655f3c58dd6497fb7ddb85b68480db7","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
